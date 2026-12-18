@@ -1,3 +1,222 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-text: var(--brand-text);
+  --color-content-muted: var(--content-muted);
+  --color-logo-end: var(--logo-end);
+  --color-success-surface: var(--success-surface);
+  --color-success-text: var(--success-text);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-text: var(--danger-text);
+  --color-weather-sunny: var(--weather-sunny);
+  --color-weather-rain: var(--weather-rain);
+  --color-weather-cloud: var(--weather-cloud);
+  --color-weather-storm: var(--weather-storm);
+  --color-weather-snow: var(--weather-snow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f8fc;
+  --secondary-foreground: #344661;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #edf4ff;
+  --accent-foreground: #1749af;
+  --destructive: #b51e38;
+  --destructive-foreground: #ffffff;
+  --border: #dce5f0;
+  --input: #7c8ea8;
+  --ring: #2563eb;
+  --overlay: #0f172a80;
+  --brand-cyan: #06b6d4;
+  --brand-emerald: #10b981;
+  --brand-text: #1d4ed8;
+  --brand-wordmark-end: #0e7490;
+  --content-muted: #52647c;
+  --logo-end: #0e7490;
+  --success-surface: #ecfdf5;
+  --success-text: #116048;
+  --danger-surface: #fff1f2;
+  --danger-text: #a41630;
+  --weather-sunny: #a35308;
+  --weather-rain: #1d4ed8;
+  --weather-cloud: #52647c;
+  --weather-storm: #6d28d9;
+  --weather-snow: #0e7490;
+  --glow-strength: 6%;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f3f6fc;
+  --card: #151f34;
+  --muted: #1b2941;
+  --muted-foreground: #adbed5;
+  --secondary: #202d44;
+  --secondary-foreground: #e0e9f7;
+  --accent: #233658;
+  --accent-foreground: #d9e8ff;
+  --destructive: #b51e38;
+  --border: rgb(238 244 255 / 12%);
+  --input: #6c819e;
+  --ring: #85b2ff;
+  --overlay: #02061199;
+  --brand-text: #a4c5ff;
+  --brand-wordmark-end: #67e8f9;
+  --content-muted: #b3c2d9;
+  --success-surface: #12372f;
+  --success-text: #93e4c5;
+  --danger-surface: #432131;
+  --danger-text: #ffc6ce;
+  --weather-sunny: #fcd080;
+  --weather-rain: #9fc4ff;
+  --weather-cloud: #b5c5dd;
+  --weather-storm: #cfb8ff;
+  --weather-snow: #8ee9f5;
+  --glow-strength: 10%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Type scale: 26–32px page titles, 20–24px section titles, 14px body, 12px metadata. */
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[role^='menuitem']:focus-visible {
+  outline-offset: -2px;
+}
+
+[data-sonner-toast] [data-button] {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.app-canvas {
+  background:
+    radial-gradient(
+      ellipse 42rem 24rem at 82% 0%,
+      color-mix(in srgb, var(--primary) var(--glow-strength), transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 28rem 19rem at 100% 14%,
+      color-mix(in srgb, var(--brand-cyan) 5%, transparent),
+      transparent
+    );
+}
+
+.placeholder-art {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--primary) var(--glow-strength), transparent),
+    transparent 70%
+  );
+}
+
+.brand-wordmark {
+  color: var(--brand-text);
+  background: linear-gradient(100deg, var(--brand-text), var(--brand-wordmark-end));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .brand-wordmark {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='sheet-overlay'],
+  [data-slot='tooltip-content'],
+  [data-slot='dropdown-menu-content'],
+  [data-slot='dropdown-menu-sub-content'] {
+    transition: opacity 160ms ease-out;
+  }
+
+  [data-slot='sheet-content'] {
+    transition: translate 180ms ease-out;
+  }
+
+  @starting-style {
+    [data-slot='sheet-overlay'],
+    [data-slot='tooltip-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'] {
+      opacity: 0;
+    }
+
+    [data-slot='sheet-content'][data-side='left'] {
+      translate: -1rem 0;
+    }
+
+    [data-slot='sheet-content'][data-side='right'] {
+      translate: 1rem 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

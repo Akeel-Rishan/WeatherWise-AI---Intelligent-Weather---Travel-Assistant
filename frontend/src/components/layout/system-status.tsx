@@ -1,0 +1,79 @@
+'use client';
+
+import { useQuery } from '@tanstack/react-query';
+import { Activity, Check, CircleAlert } from 'lucide-react';
+import { z } from 'zod';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { apiFetch } from '@/lib/api';
+
+const healthSchema = z.object({
+  status: z.literal('ok'),
+  service: z.literal('weatherwise-api'),
+  uptime: z.number().nonnegative(),
+  timestamp: z.iso.datetime(),
+});
+
+export function SystemStatus() {
+  const health = useQuery({
+    queryKey: ['backend-health'],
+    queryFn: ({ signal }) => apiFetch('/api/health', healthSchema, signal),
+    networkMode: 'always',
+    retry: false,
+    refetchInterval: (query) => (query.state.status === 'success' ? 30_000 : false),
+  });
+  const isChecking = health.isPending || (health.isError && health.isFetching);
+
+  return (
+    <Card
+      aria-labelledby="system-status-heading"
+      className="gap-0 rounded-2xl p-4 shadow-xs sm:px-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+        <div className="flex items-center gap-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-muted text-muted-foreground">
+            <Activity aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          </span>
+          <div>
+            <h2 id="system-status-heading" className="text-sm font-semibold">
+              System status
+            </h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">WeatherWise API</p>
+          </div>
+        </div>
+        <div role="status" className="flex flex-wrap items-center gap-2.5">
+          {isChecking ? (
+            <span className="flex items-center gap-2">
+              <Skeleton aria-hidden="true" className="h-5 w-8 rounded-full" />
+              <span className="text-xs text-muted-foreground">Checking…</span>
+            </span>
+          ) : health.isError ? (
+            <Badge className="gap-1 border border-danger-text/20 bg-danger-surface text-danger-text">
+              <CircleAlert aria-hidden="true" /> Disconnected
+            </Badge>
+          ) : (
+            <>
+              <Badge className="gap-1 border border-success-text/20 bg-success-surface text-success-text">
+                <Check aria-hidden="true" /> Connected
+              </Badge>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                Uptime {Math.floor(health.data.uptime)}s
+              </span>
+            </>
+          )}
+        </div>
+      </div>
+      {health.isError && !health.isFetching && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+          <p className="text-sm wrap-break-word text-muted-foreground">{health.error.message}</p>
+          <Button variant="outline" className="h-10" onClick={() => void health.refetch()}>
+            Retry
+          </Button>
+        </div>
+      )}
+    </Card>
+  );
+}

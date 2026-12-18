@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   agentRules: false,
+  devIndicators: false,
   experimental: {
     agentUpgrade: false,
   },

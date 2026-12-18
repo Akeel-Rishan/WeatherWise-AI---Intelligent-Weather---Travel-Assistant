@@ -13,7 +13,7 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'WeatherWise AI',
+  title: { default: 'WeatherWise AI', template: '%s · WeatherWise AI' },
   description: 'Know the Weather. Plan Smarter. Travel Better.',
 };
 

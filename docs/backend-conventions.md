@@ -148,6 +148,13 @@ Open-Meteo-only typeahead. When displaying Nominatim results, show
 Run one API process for the public service or coordinate the limit and cache across processes.
 Use a suitable alternate service for larger deployments. [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/)
 
+## Deterministic weather helpers
+
+Pure unit conversions, local-time arithmetic, derived values, and WMO code interpretation
+live in `backend/src/modules/weather/lib/`. Keep provider field names in the adapter and
+mapper. Future AI tools can call the typed weather services and reuse these helpers so the
+API and tools report the same units, times, and condition labels.
+
 ## New module checklist
 
 - [ ] Define Zod request and response schemas and derive types from them.

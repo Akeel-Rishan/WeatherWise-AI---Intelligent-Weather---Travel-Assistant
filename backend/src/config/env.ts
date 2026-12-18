@@ -43,6 +43,13 @@ const envSchema = z.object({
   GEOCODE_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(1_000),
   ENABLE_NOMINATIM_FALLBACK: z.stringbool().default(true),
   LOCATION_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
+  OPEN_METEO_FORECAST_URL: z
+    .url({ protocol: /^https?$/ })
+    .default('https://api.open-meteo.com/v1/forecast'),
+  WEATHER_CACHE_TTL_MS: z.coerce.number().int().positive().default(600_000),
+  WEATHER_STALE_MAX_MS: z.coerce.number().int().nonnegative().default(21_600_000),
+  WEATHER_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(500),
+  WEATHER_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
 });
 
 const result = envSchema.safeParse(process.env);

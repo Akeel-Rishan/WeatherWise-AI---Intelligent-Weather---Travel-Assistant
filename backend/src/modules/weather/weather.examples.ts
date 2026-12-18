@@ -1,0 +1,85 @@
+import { getUvLevel } from './lib/derive.js';
+import { unitsFor } from './lib/units.js';
+import { getWeatherCondition } from './lib/weather-codes.js';
+import { WEATHER_ATTRIBUTION, WEATHER_SOURCE } from './weather.schemas.js';
+import type { WeatherOverview } from './weather.types.js';
+
+// Values from the Colombo provider fixture, with one hourly and daily item for Swagger.
+export const colomboExample = {
+  location: {
+    latitude: 6.924429,
+    longitude: 79.90725,
+    requestedLatitude: 6.9271,
+    requestedLongitude: 79.8612,
+    elevation: 9,
+    timezone: 'Asia/Colombo',
+    timezoneAbbreviation: 'GMT+5:30',
+    utcOffsetSeconds: 19800,
+  },
+  current: {
+    observedAt: '2026-12-19T01:45',
+    observedAtUtc: '2026-12-18T20:15:00.000Z',
+    isDay: false,
+    temperature: 25.6,
+    feelsLike: 28.6,
+    humidity: 86,
+    precipitation: 0,
+    precipitationProbability: 0,
+    cloudCover: 97,
+    pressure: 1012,
+    visibilityKm: 15.8,
+    uvIndex: 0,
+    uvLevel: getUvLevel(0),
+    wind: { speed: 17.6, gusts: 38.2, directionDegrees: 18, directionCompass: 'NNE' },
+    condition: getWeatherCondition(3, false),
+    sunrise: '2026-12-19T06:15',
+    sunset: '2026-12-19T17:59',
+    daylightHours: 11.7,
+  },
+  hourly: [
+    {
+      time: '2026-12-19T01:00',
+      isDay: false,
+      temperature: 25.6,
+      feelsLike: 28.6,
+      humidity: 86,
+      precipitationProbability: 0,
+      precipitation: 0,
+      cloudCover: 98,
+      windSpeed: 17.9,
+      windGusts: 38.2,
+      uvIndex: 0,
+      visibilityKm: 15.8,
+      condition: getWeatherCondition(3, false),
+    },
+  ],
+  daily: [
+    {
+      date: '2026-12-19',
+      weekday: 'Sat',
+      isToday: true,
+      temperatureMax: 29.2,
+      temperatureMin: 25,
+      feelsLikeMax: 32.3,
+      feelsLikeMin: 27.8,
+      precipitationSum: 1,
+      precipitationProbabilityMax: 51,
+      windSpeedMax: 19.8,
+      windGustsMax: 47.2,
+      uvIndexMax: 5.65,
+      uvLevel: getUvLevel(5.65),
+      sunrise: '2026-12-19T06:15',
+      sunset: '2026-12-19T17:59',
+      daylightHours: 11.7,
+      condition: getWeatherCondition(51, true),
+    },
+  ],
+  meta: {
+    source: WEATHER_SOURCE,
+    attribution: WEATHER_ATTRIBUTION,
+    fetchedAt: '2026-12-18T20:19:00.000Z',
+    cached: false,
+    stale: false,
+    units: unitsFor('celsius'),
+  },
+} satisfies WeatherOverview;

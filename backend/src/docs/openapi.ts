@@ -53,7 +53,9 @@ export const commonErrors = {
   404: registerErrorResponse('NotFound', 'The route or requested resource was not found.'),
   429: registerErrorResponse('RateLimited', 'The request rate limit was exceeded.'),
   500: registerErrorResponse('InternalError', 'The API could not complete the request.'),
+  502: registerErrorResponse('UpstreamError', 'An upstream service failed.'),
   503: registerErrorResponse('ServiceUnavailable', 'The API or a dependency is unavailable.'),
+  504: registerErrorResponse('UpstreamTimeout', 'An upstream service timed out.'),
 };
 
 export function jsonResponse<T extends z.ZodType>(description: string, schema: T) {

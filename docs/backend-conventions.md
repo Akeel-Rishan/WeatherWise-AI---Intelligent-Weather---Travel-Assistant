@@ -125,6 +125,29 @@ opaque identifiers. Use `warn` for 4xx and `error` for 5xx responses. Keep crede
 authorization headers, request bodies, raw query strings, and precise user coordinates out
 of logs. Development Prisma logs record query duration.
 
+## Upstream clients & caching
+
+Use `fetchJson(url, { schema })` from `src/lib/http-client.ts` in provider modules.
+Supply the Zod response schema and handle provider-specific mapping there. The client caps
+response bodies, times out each attempt, and retries once on a network error, 5xx, or 429.
+When a provider requests a longer cooldown than the short retry window, return the upstream
+error so it can back off.
+
+Use `cache.getOrSet(key, ttlMs, loader, { staleIfError: true })` when stale data is
+appropriate. It shares an in-flight loader for identical keys and reports `HIT`, `MISS`,
+or `STALE`. Include request dimensions that affect provider results in cache keys. Pick TTLs
+based on data freshness. Location matches are fresh for 24 hours by default, and empty
+results expire after five minutes. Retain positive search results for up to seven additional
+days for stale-if-error. Failed provider calls are never stored.
+
+For public Nominatim, use the shared request queue for every HTTP attempt, identify the
+application with a monitored contact, and cache repeated requests. Keep the public service
+to moderate, submitted user searches and reverse lookups. Pass `autocomplete=true` for
+Open-Meteo-only typeahead. When displaying Nominatim results, show
+© OpenStreetMap contributors with the [copyright link](https://www.openstreetmap.org/copyright).
+Run one API process for the public service or coordinate the limit and cache across processes.
+Use a suitable alternate service for larger deployments. [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/)
+
 ## New module checklist
 
 - [ ] Define Zod request and response schemas and derive types from them.

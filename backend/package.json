@@ -20,7 +20,8 @@
     "db:migrate": "node ./node_modules/prisma/build/index.js migrate dev",
     "db:deploy": "node ./node_modules/prisma/build/index.js migrate deploy",
     "db:reset": "node ./node_modules/prisma/build/index.js migrate reset",
-    "db:studio": "node ./node_modules/prisma/build/index.js studio"
+    "db:studio": "node ./node_modules/prisma/build/index.js studio",
+    "smoke:geocoding": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-geocoding.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "9.3.0",
@@ -31,6 +32,7 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
+    "lru-cache": "^11.6.2",
     "pg": "8.23.1",
     "pino": "^10.1.0",
     "pino-http": "^11.0.0",

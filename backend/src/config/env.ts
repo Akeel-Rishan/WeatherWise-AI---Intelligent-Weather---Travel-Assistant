@@ -27,6 +27,22 @@ const envSchema = z.object({
   API_SERVER_URL: z.url({ protocol: /^https?$/ }).optional(),
   DATABASE_URL: postgresUrl,
   DIRECT_URL: postgresUrl.optional(),
+  OPEN_METEO_GEOCODING_URL: z
+    .url({ protocol: /^https?$/ })
+    .default('https://geocoding-api.open-meteo.com/v1/search'),
+  NOMINATIM_URL: z.url({ protocol: /^https?$/ }).default('https://nominatim.openstreetmap.org'),
+  NOMINATIM_USER_AGENT: z
+    .string()
+    .max(256)
+    .regex(
+      /^WeatherWiseAI\/[\d.]+ \(contact: (?:https:\/\/[^\s()]+|[^\s()@]+@[^\s()@]+\.[^\s()@]+)\)$/,
+      'Use WeatherWiseAI/1.0 (contact: your-email-or-HTTPS-url).',
+    ),
+  UPSTREAM_TIMEOUT_MS: z.coerce.number().int().positive().max(60_000).default(5_000),
+  GEOCODE_CACHE_TTL_MS: z.coerce.number().int().positive().default(86_400_000),
+  GEOCODE_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(1_000),
+  ENABLE_NOMINATIM_FALLBACK: z.stringbool().default(true),
+  LOCATION_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
 });
 
 const result = envSchema.safeParse(process.env);

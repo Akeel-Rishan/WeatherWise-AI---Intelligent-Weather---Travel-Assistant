@@ -1,0 +1,69 @@
+{
+  "results": [
+    {
+      "id": 2643743,
+      "name": "London",
+      "latitude": 51.50853,
+      "longitude": -0.12574,
+      "elevation": 25,
+      "country_code": "GB",
+      "timezone": "Europe/London",
+      "population": 8961989,
+      "country": "United Kingdom",
+      "admin1": "England",
+      "admin2": "Greater London"
+    },
+    {
+      "id": 6058560,
+      "name": "London",
+      "latitude": 42.98339,
+      "longitude": -81.23304,
+      "elevation": 252,
+      "country_code": "CA",
+      "timezone": "America/Toronto",
+      "population": 422324,
+      "country": "Canada",
+      "admin1": "Ontario",
+      "admin2": "Middlesex County"
+    },
+    {
+      "id": 4517009,
+      "name": "London",
+      "latitude": 39.88645,
+      "longitude": -83.44825,
+      "elevation": 321,
+      "country_code": "US",
+      "timezone": "America/New_York",
+      "population": 10060,
+      "country": "United States",
+      "admin1": "Ohio",
+      "admin2": "Madison"
+    },
+    {
+      "id": 4298960,
+      "name": "London",
+      "latitude": 37.12898,
+      "longitude": -84.08326,
+      "elevation": 378,
+      "country_code": "US",
+      "timezone": "America/New_York",
+      "population": 8126,
+      "country": "United States",
+      "admin1": "Kentucky",
+      "admin2": "Laurel"
+    },
+    {
+      "id": 4119617,
+      "name": "London",
+      "latitude": 35.32897,
+      "longitude": -93.25296,
+      "elevation": 116,
+      "country_code": "US",
+      "timezone": "America/Chicago",
+      "population": 1046,
+      "country": "United States",
+      "admin1": "Arkansas",
+      "admin2": "Pope"
+    }
+  ]
+}

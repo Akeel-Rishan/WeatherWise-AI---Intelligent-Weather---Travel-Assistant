@@ -34,7 +34,7 @@ export function createApp() {
     }),
   );
   app.use(helmet());
-  app.use(cors({ origin: env.CORS_ORIGIN, exposedHeaders: [REQUEST_ID_HEADER] }));
+  app.use(cors({ origin: env.CORS_ORIGIN, exposedHeaders: [REQUEST_ID_HEADER, 'X-Cache'] }));
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(
     rateLimit({

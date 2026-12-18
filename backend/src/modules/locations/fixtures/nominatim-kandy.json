@@ -1,0 +1,20 @@
+{
+  "place_id": 252843250,
+  "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+  "osm_type": "node",
+  "osm_id": 2908772560,
+  "lat": "7.2931208",
+  "lon": "80.6350358",
+  "name": "Kandy",
+  "display_name": "Kandy, Kandy District, Central Province, 20000, Sri Lanka",
+  "address": {
+    "city": "Kandy",
+    "state_district": "Kandy District",
+    "ISO3166-2-lvl5": "LK-21",
+    "state": "Central Province",
+    "ISO3166-2-lvl4": "LK-2",
+    "postcode": "20000",
+    "country": "Sri Lanka",
+    "country_code": "lk"
+  }
+}

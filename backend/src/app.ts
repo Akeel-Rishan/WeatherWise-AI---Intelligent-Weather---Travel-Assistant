@@ -1,41 +1,53 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
 import cors from 'cors';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
-import { pino } from 'pino';
 import { pinoHttp } from 'pino-http';
 
-import { env } from './config/env';
-import { errorHandler } from './middleware/errorHandler';
-import { notFound } from './middleware/notFound';
-import { apiRouter } from './routes';
-import { AppError } from './utils/AppError';
-import { sendError } from './utils/response';
-
-export const logger = pino({ level: env.NODE_ENV === 'test' ? 'silent' : 'info' });
+import { API_PREFIX, JSON_BODY_LIMIT, REQUEST_ID_HEADER } from './config/constants.js';
+import { env } from './config/env.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { notFound } from './middleware/notFound.js';
+import { requestId } from './middleware/requestId.js';
+import { apiRouter } from './routes/index.js';
+import { AppError } from './utils/AppError.js';
+import { logger } from './utils/logger.js';
 
 export function createApp() {
   const app = express();
 
-  app.use(pinoHttp({ logger }));
+  app.use(requestId);
+  app.use(
+    pinoHttp({
+      logger,
+      wrapSerializers: false,
+      serializers: {
+        req: (req: IncomingMessage) => ({ id: req.id, method: req.method }),
+        res: (res: ServerResponse) => ({ statusCode: res.statusCode }),
+        err: () => ({ type: 'HttpError' }),
+      },
+      customProps: (req) => ({ requestId: req.id }),
+      // Error responses are logged with their normalized code by errorHandler.
+      customLogLevel: (_req, res) => (res.statusCode >= 400 ? 'silent' : 'info'),
+    }),
+  );
   app.use(helmet());
-  app.use(cors({ origin: env.CORS_ORIGIN }));
-  app.use(express.json({ limit: '1mb' }));
+  app.use(cors({ origin: env.CORS_ORIGIN, exposedHeaders: [REQUEST_ID_HEADER] }));
+  app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(
     rateLimit({
       windowMs: env.RATE_LIMIT_WINDOW_MS,
       limit: env.RATE_LIMIT_MAX,
       standardHeaders: 'draft-8',
       legacyHeaders: false,
-      handler: (_req, res) => {
-        sendError(
-          res,
-          new AppError(429, 'RATE_LIMIT_EXCEEDED', 'Too many requests. Try again later.'),
-        );
+      handler: (_req, _res, next) => {
+        next(new AppError('RATE_LIMITED', 'Too many requests. Try again later.'));
       },
     }),
   );
-  app.use('/api', apiRouter);
+  app.use(API_PREFIX, apiRouter);
   app.use(notFound);
   app.use(errorHandler);
 

@@ -1,0 +1,41 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TemperatureUnit {
+  CELSIUS
+  FAHRENHEIT
+
+  @@map("temperature_unit")
+}
+
+model SavedWeatherRecord {
+  id           String          @id @default(uuid()) @db.Uuid
+  locationName String          @map("location_name")
+  country      String?
+  admin1       String?
+  latitude     Float
+  longitude    Float
+  startDate    DateTime        @map("start_date") @db.Date
+  endDate      DateTime        @map("end_date") @db.Date
+  unit         TemperatureUnit
+  notes        String?
+  weatherData  Json            @map("weather_data")
+  stats        Json?
+  dataSource   String          @default("Open-Meteo") @map("data_source")
+  fetchedAt    DateTime        @map("fetched_at")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+
+  @@index([createdAt])
+  @@index([locationName])
+  @@index([startDate, endDate])
+  @@map("saved_weather_records")
+}

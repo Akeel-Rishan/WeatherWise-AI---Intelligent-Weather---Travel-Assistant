@@ -1,0 +1,20 @@
+export const API_PREFIX = '/api';
+export const REQUEST_ID_HEADER = 'X-Request-Id';
+export const JSON_BODY_LIMIT = '1mb';
+export const READINESS_TIMEOUT_MS = 1_000;
+
+export const ERROR_STATUS = {
+  VALIDATION_ERROR: 400,
+  BAD_REQUEST: 400,
+  NOT_FOUND: 404,
+  CONFLICT: 409,
+  PAYLOAD_TOO_LARGE: 413,
+  RATE_LIMITED: 429,
+  DATABASE_ERROR: 500,
+  INTERNAL_ERROR: 500,
+  UPSTREAM_ERROR: 502,
+  SERVICE_UNAVAILABLE: 503,
+  UPSTREAM_TIMEOUT: 504,
+} as const;
+
+export type ErrorCode = keyof typeof ERROR_STATUS;

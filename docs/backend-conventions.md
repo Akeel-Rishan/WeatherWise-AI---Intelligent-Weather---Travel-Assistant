@@ -1,0 +1,135 @@
+# WeatherWise AI backend conventions
+
+## Modules and names
+
+Keep each feature in `backend/src/modules/<feature>/`. Routes wire validation and register
+OpenAPI operations, controllers translate HTTP inputs and outputs, services implement business
+logic, and repositories or database modules handle data access. Controllers call services.
+Services accept typed values and return typed data or throw `AppError`.
+
+Use dotted names such as `health.routes.ts`, `health.controller.ts`, `health.service.ts`, and
+`health.schemas.ts` for module files. Use kebab-case for new multiword file bases, camelCase
+for values, and PascalCase for types and classes. Backend TypeScript uses Node ESM with
+`.js` specifiers for relative imports. Mount module routers in `src/routes/index.ts` under
+the shared `/api` prefix.
+
+## Responses and errors
+
+Use `sendSuccess(res, data)` for JSON success responses. Throw a typed `AppError`, such as
+`AppError.notFound('The record was not found.')`, and let Express 5 forward it to
+`errorHandler`. Responses include `X-Request-Id`. Error bodies echo that ID.
+
+```json
+{ "success": true, "data": { "status": "ok" } }
+```
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request",
+    "details": [{ "path": "filters.name", "message": "Name is required", "source": "body" }]
+  },
+  "requestId": "client-request-123"
+}
+```
+
+| Status | Code                  | Use                                                     |
+| ------ | --------------------- | ------------------------------------------------------- |
+| 400    | `VALIDATION_ERROR`    | A Zod schema rejected input                             |
+| 400    | `BAD_REQUEST`         | Malformed JSON or another invalid request               |
+| 404    | `NOT_FOUND`           | Unknown route or missing record, including Prisma P2025 |
+| 409    | `CONFLICT`            | A state conflict, including Prisma P2002                |
+| 413    | `PAYLOAD_TOO_LARGE`   | The JSON body exceeds 1 MB                              |
+| 429    | `RATE_LIMITED`        | The request rate limit was exceeded                     |
+| 500    | `DATABASE_ERROR`      | Another known Prisma error                              |
+| 500    | `INTERNAL_ERROR`      | Unexpected server error                                 |
+| 502    | `UPSTREAM_ERROR`      | An upstream service failed                              |
+| 503    | `SERVICE_UNAVAILABLE` | The API or a dependency is unavailable                  |
+| 504    | `UPSTREAM_TIMEOUT`    | An upstream service exceeded its timeout                |
+
+Use a short, actionable, public message. The error handler exposes stack frames in
+development for unexpected errors. Production responses use a generic message.
+
+## Request validation
+
+Define Zod schemas in the module's `*.schemas.ts` file. Pass `body`, `query`, and `params`
+schemas as needed. A controller reads parsed values from `res.locals.validated`. Express 5
+exposes `req.query` as a getter.
+
+```ts
+const schema = { query: z.object({ limit: z.coerce.number().int().positive().default(10) }) };
+
+const controller: ValidatedHandler<typeof schema> = (_req, res) => {
+  const { limit } = res.locals.validated.query;
+  sendSuccess(res, { limit });
+};
+
+router.get('/example', validate(schema), controller);
+```
+
+The validator reports dotted issue paths and identifies the rejected request source.
+Use `z.infer<typeof schema>` or `z.output<typeof schema>` for derived types.
+
+## OpenAPI registration
+
+Register each HTTP operation in its module's routes file. Share the request schemas with
+the validator and build response schemas with `successEnvelope(dataSchema)`. Use the
+common error references where they apply. Express route parameters use `:id` and their
+OpenAPI paths use `{id}`.
+
+The liveness module follows this pattern.
+
+```ts
+healthRouter.get('/health', validate(healthValidation), liveness);
+
+openApiRegistry.registerPath({
+  method: 'get',
+  path: '/api/health',
+  summary: 'Check API liveness',
+  request: healthRequest,
+  responses: {
+    200: jsonResponse('The API is running.', livenessResponse),
+    400: commonErrors[400],
+    429: commonErrors[429],
+    500: commonErrors[500],
+  },
+});
+```
+
+`healthRequest` includes the same query schema and the optional correlation header.
+Check the generated operation at `/api/docs.json` and exercise it in `/api/docs`.
+
+## Database changes
+
+Update `backend/prisma/schema.prisma`, start the local database, and run
+`npm run db:migrate -- --name describe_change` from the root. Review and commit the
+generated SQL and schema together. Apply committed migrations in deployment with
+`npm run db:deploy --prefix backend`. Run `npm run db:generate --prefix backend` to
+regenerate the client after schema edits. The API build, development startup, and tests
+also generate it automatically. Reserve `db:reset` for a disposable local database.
+
+Prisma 7 uses `prisma7.config.ts` for CLI settings and `@prisma/adapter-pg` for runtime
+connections. `DATABASE_URL` is the application connection. For a provider that separates
+pooled traffic from migration traffic, `DIRECT_URL` selects the migration-safe connection.
+Keep the provider's TLS settings. Prisma Studio uses the CLI connection.
+
+## Environment and logs
+
+Validate new environment variables with Zod in `src/config/env.ts`, and give each a safe
+example in `backend/.env.example`. Keep real credentials and local `.env` files out of Git.
+
+Use the structured Pino logger and correlate requests by their request ID. Request IDs are
+opaque identifiers. Use `warn` for 4xx and `error` for 5xx responses. Keep credentials,
+authorization headers, request bodies, raw query strings, and precise user coordinates out
+of logs. Development Prisma logs record query duration.
+
+## New module checklist
+
+- [ ] Define Zod request and response schemas and derive types from them.
+- [ ] Route validated requests through controllers and services before database access.
+- [ ] Reuse the response envelope and map expected failures to an error code.
+- [ ] Register the OpenAPI operation and verify it in Swagger UI.
+- [ ] Add Supertest coverage for valid requests and expected errors with a mocked database.
+- [ ] Run formatting, lint, tests, and build. Review any migration SQL before committing.

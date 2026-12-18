@@ -1,9 +1,18 @@
 import 'dotenv/config';
 
-import { createApp, logger } from './app';
-import { env } from './config/env';
+import { createServer } from 'node:http';
 
-const server = createApp().listen(env.PORT, () => {
+import { createApp } from './app.js';
+import { env } from './config/env.js';
+import { prisma } from './db/prisma.js';
+import { logger } from './utils/logger.js';
+
+const server = createServer(
+  { headersTimeout: 10_000, requestTimeout: 30_000, keepAliveTimeout: 5_000 },
+  createApp(),
+);
+
+server.listen(env.PORT, () => {
   logger.info({ port: env.PORT }, 'WeatherWise API listening');
 });
 
@@ -15,18 +24,30 @@ function shutdown(signal: NodeJS.Signals) {
   logger.info({ signal }, 'Shutting down WeatherWise API');
 
   const timeout = setTimeout(() => {
-    logger.error('Graceful shutdown timed out. Closing remaining connections.');
-    process.exitCode = 1;
-    server.closeAllConnections();
+    logger.fatal('Graceful shutdown timed out.');
+    process.exit(1);
   }, 10_000).unref();
 
   server.close((error) => {
-    clearTimeout(timeout);
-    if (error) {
-      logger.error({ err: error }, 'Failed to close the server');
-      process.exitCode = 1;
-    }
+    void finishShutdown(error, timeout);
   });
+}
+
+async function finishShutdown(serverError: Error | undefined, timeout: NodeJS.Timeout) {
+  if (serverError) {
+    logger.error('Failed to close the HTTP server.');
+    process.exitCode = 1;
+  }
+
+  try {
+    await prisma.$disconnect();
+    logger.info('Database client disconnected.');
+  } catch {
+    logger.error('Failed to disconnect the database client.');
+    process.exitCode = 1;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 process.on('SIGINT', shutdown);

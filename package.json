@@ -11,7 +11,10 @@
     "lint": "npm run lint --prefix backend && npm run lint --prefix frontend",
     "test": "npm run test --prefix backend && npm run test --prefix frontend",
     "format": "npm run format --prefix backend && npm run format --prefix frontend",
-    "install:all": "npm install && cd backend && npm install && cd .. && cd frontend && npm install"
+    "install:all": "npm install && cd backend && npm install && cd .. && cd frontend && npm install",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate --prefix backend --"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

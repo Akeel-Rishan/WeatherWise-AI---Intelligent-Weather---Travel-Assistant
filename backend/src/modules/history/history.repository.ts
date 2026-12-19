@@ -30,7 +30,9 @@ export function escapeContains(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
 }
 
-export function recordListOptions(query: ListRecordsQuery) {
+export type ExportRecordFilters = Omit<ListRecordsQuery, 'page' | 'pageSize'>;
+
+export function recordListOptions(query: ExportRecordFilters) {
   const contains = query.q
     ? { contains: escapeContains(query.q), mode: 'insensitive' as const }
     : undefined;
@@ -53,6 +55,25 @@ export function recordListOptions(query: ListRecordsQuery) {
     orderBy: [{ [query.sortBy]: query.order }, { id: query.order }],
     select: summarySelect,
   } satisfies Prisma.SavedWeatherRecordFindManyArgs;
+}
+
+export async function readRecordExport(query: ExportRecordFilters, maximum: number) {
+  const options = recordListOptions(query);
+  return prisma.$transaction(
+    async (tx) => {
+      const totalItems = await tx.savedWeatherRecord.count({ where: options.where });
+      const items =
+        totalItems > 0 && totalItems <= maximum
+          ? await tx.savedWeatherRecord.findMany({
+              ...options,
+              select: { ...options.select, weatherData: true },
+              take: maximum,
+            })
+          : [];
+      return { items, totalItems };
+    },
+    { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
+  );
 }
 
 function uniqueQuery(query: StoredQuery): Prisma.SavedWeatherRecordWhereUniqueInput {

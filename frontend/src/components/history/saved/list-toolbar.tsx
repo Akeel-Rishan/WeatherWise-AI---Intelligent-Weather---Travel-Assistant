@@ -4,6 +4,7 @@ import { Plus, Search, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 
+import { ListExportMenu } from '@/components/export/list-export-menu';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -26,12 +27,14 @@ export function ListToolbar({
   onSearch,
   onChange,
   count,
+  exportUpdating,
 }: {
   params: ListParams;
   search: string;
   onSearch: (value: string) => void;
   onChange: (patch: Partial<ListParams>) => void;
   count?: number;
+  exportUpdating?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const active = countActiveFilters(params);
@@ -117,7 +120,7 @@ export function ListToolbar({
             ])}
           </select>
         </label>
-        {/* Phase 3.4: add list Export actions beside New search. */}
+        <ListExportMenu params={params} count={count} updating={exportUpdating} />
         <Button asChild className="min-h-11">
           <Link href="/history">
             <Plus aria-hidden />

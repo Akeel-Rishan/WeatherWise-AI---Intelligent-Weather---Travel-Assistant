@@ -1,7 +1,9 @@
 import type { Ref } from 'react';
 
+import { ExportMenu } from '@/components/export/export-menu';
 import { Badge } from '@/components/ui/badge';
 import { LastUpdated } from '@/components/weather/last-updated';
+import { exportExplorerUrl } from '@/lib/api/export';
 import { cn } from '@/lib/utils';
 import type { HistoricalWeatherResult } from '@/types/historical';
 import type { Location } from '@/types/location';
@@ -18,6 +20,7 @@ export function ExplorerResults({
   headingRef,
   updating = false,
   saveDisabled = false,
+  exportDisabled = false,
   hideStaleBadge = false,
 }: {
   result: HistoricalWeatherResult;
@@ -25,6 +28,7 @@ export function ExplorerResults({
   headingRef?: Ref<HTMLHeadingElement>;
   updating?: boolean;
   saveDisabled?: boolean;
+  exportDisabled?: boolean;
   hideStaleBadge?: boolean;
 }) {
   if (result.stats.coverage.daysWithData === 0) {
@@ -48,12 +52,20 @@ export function ExplorerResults({
         location={location}
         headingRef={headingRef}
         actions={
-          <SaveRecordButton
-            key={`${dateKey}:${result.unit}`}
-            result={result}
-            location={location}
-            disabled={saveDisabled || updating}
-          />
+          <>
+            <SaveRecordButton
+              key={`${dateKey}:${result.unit}`}
+              result={result}
+              location={location}
+              disabled={saveDisabled || updating}
+            />
+            <ExportMenu
+              urlFor={(options) =>
+                exportExplorerUrl({ ...result.range, location, unit: result.unit, ...options })
+              }
+              disabledReason={exportDisabled ? 'Waiting for updated data' : undefined}
+            />
+          </>
         }
       />
       <HistoricalReadings key={dateKey} result={result} />

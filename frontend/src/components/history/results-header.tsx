@@ -55,10 +55,7 @@ export function ResultsHeader({
           </p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-        {actions}
-        {/* Phase 3.4: place the Export action beside Save. */}
-      </div>
+      <div className="flex flex-wrap items-center gap-2 sm:justify-end">{actions}</div>
     </Card>
   );
 }

@@ -97,28 +97,37 @@ const positiveInteger = (max: number) =>
     z.number().int().min(1).max(max),
   );
 
+const recordFilters = {
+  q: z
+    .preprocess(
+      (value) => (typeof value === 'string' ? sanitizeText(value) : value),
+      z.string().min(1).max(100),
+    )
+    .optional(),
+  unit: temperatureUnit.optional(),
+  dateFrom: date.optional(),
+  dateTo: date.optional(),
+  sortBy: z
+    .enum(['createdAt', 'updatedAt', 'locationName', 'startDate', 'endDate'])
+    .default('createdAt'),
+  order: z.enum(['asc', 'desc']).default('desc'),
+};
+const validOverlap = ({ dateFrom, dateTo }: { dateFrom?: string; dateTo?: string }) =>
+  !dateFrom || !dateTo || dateFrom <= dateTo;
+const overlapError = {
+  path: ['dateFrom'],
+  message: 'Date from must be on or before date to',
+};
+
+export const recordFiltersQuery = z.object(recordFilters).refine(validOverlap, overlapError);
+
 export const listRecordsQuery = z
   .object({
     page: positiveInteger(Number.MAX_SAFE_INTEGER).default(1),
     pageSize: positiveInteger(50).default(10),
-    q: z
-      .preprocess(
-        (value) => (typeof value === 'string' ? sanitizeText(value) : value),
-        z.string().min(1).max(100),
-      )
-      .optional(),
-    unit: temperatureUnit.optional(),
-    dateFrom: date.optional(),
-    dateTo: date.optional(),
-    sortBy: z
-      .enum(['createdAt', 'updatedAt', 'locationName', 'startDate', 'endDate'])
-      .default('createdAt'),
-    order: z.enum(['asc', 'desc']).default('desc'),
+    ...recordFilters,
   })
-  .refine(({ dateFrom, dateTo }) => !dateFrom || !dateTo || dateFrom <= dateTo, {
-    path: ['dateFrom'],
-    message: 'Date from must be on or before date to',
-  });
+  .refine(validOverlap, overlapError);
 
 export const recordParams = z.object({ id });
 

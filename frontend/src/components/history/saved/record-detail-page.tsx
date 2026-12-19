@@ -92,6 +92,7 @@ export function RecordDetailContent({ record, back }: { record: SavedRecordDetai
         record={record}
         blocked={busy}
         offline={!online}
+        onRefreshExport={() => void refresh.refresh(fetchedAgain)}
         onEdit={(event) => {
           trigger.current = event.currentTarget;
           setDialog('edit');

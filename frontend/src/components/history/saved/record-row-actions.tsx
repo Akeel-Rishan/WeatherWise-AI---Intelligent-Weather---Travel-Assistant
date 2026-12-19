@@ -13,6 +13,7 @@ import {
 import Link from 'next/link';
 import { useRef } from 'react';
 
+import { ExportMenu } from '@/components/export/export-menu';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -23,8 +24,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useOnlineStatus } from '@/hooks/use-online-status';
+import { useExport } from '@/hooks/use-export';
 import { useRefreshRecord } from '@/hooks/use-refresh-record';
+import { exportRecordUrl } from '@/lib/api/export';
 import { buildExplorerHref } from '@/lib/history/explorer-link';
+import { isDegraded } from '@/lib/history/format-record';
 import { historyKeys } from '@/lib/query-keys';
 import type { SavedRecordSummary } from '@/types/history';
 
@@ -51,6 +55,7 @@ export function RecordRowActions({
   const openingDialog = useRef(false);
   const online = useOnlineStatus();
   const refresh = useRefreshRecord(record);
+  const download = useExport();
   const busy = useRecordBusy(record.id);
   const blocked = !online || busy;
   const detail = `/history/saved/${record.id}`;
@@ -71,10 +76,10 @@ export function RecordRowActions({
               size="icon"
               variant="ghost"
               aria-label={`Actions for ${record.location.name}`}
-              aria-busy={busy}
+              aria-busy={busy || download.preparing}
               className="relative z-10 size-11"
             >
-              {refresh.pending ? (
+              {refresh.pending || download.preparing ? (
                 <LoaderCircle aria-hidden className="motion-safe:animate-spin" />
               ) : (
                 <MoreHorizontal aria-hidden />
@@ -121,7 +126,14 @@ export function RecordRowActions({
           <RefreshCw aria-hidden />
           Refresh data
         </DropdownMenuItem>
-        {/* Phase 3.4: add Export for this record. */}
+        <DropdownMenuSeparator />
+        <ExportMenu
+          variant="menu-items"
+          download={download}
+          disabled={preview}
+          disabledReason={isDegraded(record) ? 'Refresh the record to enable export' : undefined}
+          urlFor={(options) => exportRecordUrl(record.id, options)}
+        />
         <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={blocked}

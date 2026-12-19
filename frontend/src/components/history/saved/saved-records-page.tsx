@@ -139,6 +139,7 @@ export function SavedRecordsPage() {
         onSearch={setSearch}
         onChange={change}
         count={data?.pagination.totalItems}
+        exportUpdating={query.isPlaceholderData || !query.data}
       />
       {!online && !data && (
         <ErrorState

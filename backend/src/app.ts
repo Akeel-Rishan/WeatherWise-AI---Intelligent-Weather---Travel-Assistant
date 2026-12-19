@@ -33,12 +33,20 @@ export function createApp() {
       customLogLevel: (_req, res) => (res.statusCode >= 400 ? 'silent' : 'info'),
     }),
   );
-  app.use(`${API_PREFIX}/history`, (_req, res, next) => {
-    res.set('Cache-Control', 'no-store');
-    next();
-  });
+  app.use(
+    [`${API_PREFIX}/history`, `${API_PREFIX}/weather/historical/export`],
+    (_req, res, next) => {
+      res.set('Cache-Control', 'no-store');
+      next();
+    },
+  );
   app.use(helmet());
-  app.use(cors({ origin: env.CORS_ORIGIN, exposedHeaders: [REQUEST_ID_HEADER, 'X-Cache'] }));
+  app.use(
+    cors({
+      origin: env.CORS_ORIGIN,
+      exposedHeaders: [REQUEST_ID_HEADER, 'X-Cache', 'Content-Disposition', 'Retry-After'],
+    }),
+  );
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(
     rateLimit({

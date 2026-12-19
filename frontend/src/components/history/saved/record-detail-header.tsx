@@ -2,10 +2,13 @@ import { ArrowLeft, ExternalLink, Pencil, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import type { MouseEvent, ReactNode } from 'react';
 
+import { ExportMenu } from '@/components/export/export-menu';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { exportRecordUrl } from '@/lib/api/export';
 import { buildExplorerHref } from '@/lib/history/explorer-link';
+import { isDegraded } from '@/lib/history/format-record';
 import type { SavedRecordSummary } from '@/types/history';
 
 import { RecordBadges, RecordPlace } from './record-labels';
@@ -29,6 +32,7 @@ export function RecordDetailHeader({
   onEdit,
   onDelete,
   refresh,
+  onRefreshExport,
 }: {
   record: SavedRecordSummary;
   loading?: boolean;
@@ -37,6 +41,7 @@ export function RecordDetailHeader({
   onEdit?: (event: MouseEvent<HTMLButtonElement>) => void;
   onDelete?: (event: MouseEvent<HTMLButtonElement>) => void;
   refresh?: ReactNode;
+  onRefreshExport?: () => void;
 }) {
   const block = (button: ReactNode) => (
     <Tooltip>
@@ -82,7 +87,13 @@ export function RecordDetailHeader({
                 Open in Explorer
               </Link>
             </Button>
-            {/* Phase 3.4: add the Export menu to these detail actions. */}
+            <ExportMenu
+              urlFor={(options) => exportRecordUrl(record.id, options)}
+              disabledReason={
+                isDegraded(record) ? 'Refresh the record to enable export' : undefined
+              }
+              onRefreshRecord={onRefreshExport}
+            />
             {block(
               <Button
                 type="button"

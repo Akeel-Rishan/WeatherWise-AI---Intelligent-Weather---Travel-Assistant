@@ -31,6 +31,52 @@ const base = {
   notes: 'Example notes',
 };
 
+it('exports exactly the stored readings and all filtered summaries while the provider is unavailable', async () => {
+  const first = await request(app)
+    .post(history)
+    .send({ ...base, notes: '=1+2' })
+    .expect(201);
+  await request(app)
+    .post(history)
+    .send({ ...base, unit: 'fahrenheit' })
+    .expect(201);
+  await request(app)
+    .post(history)
+    .send({ ...base, location: { ...base.location, name: 'Ella', latitude: 6.86 } })
+    .expect(201);
+  const id = first.body.data.id;
+  getWeather.mockReset().mockRejectedValue(AppError.upstream());
+  const data = (await request(app).get(`${history}/${id}`).expect(200)).body.data;
+  const csv = await request(app)
+    .get(`${history}/${id}/export`)
+    .query({ format: 'csv' })
+    .expect(200);
+  const rows = csv.text.trimEnd().split('\r\n');
+  const keys = rows[0].split(',');
+  expect(
+    rows.slice(1).map((row) => Number(row.split(',')[keys.indexOf('temperature_max_c')])),
+  ).toEqual(data.daily.map((day: { temperatureMax: number }) => day.temperatureMax));
+  const json = await request(app)
+    .get(`${history}/${id}/export`)
+    .query({ format: 'json' })
+    .expect(200);
+  expect(json.body).toMatchObject({ daily: data.daily, stats: data.stats });
+  const filter = { dateFrom: base.endDate, unit: 'celsius', sortBy: 'locationName', order: 'desc' };
+  const list = await request(app)
+    .get(history)
+    .query({ ...filter, pageSize: 50 })
+    .expect(200);
+  const exported = await request(app)
+    .get(`${history}/export`)
+    .query({ ...filter, format: 'json', pageSize: 1 })
+    .expect(200);
+  expect(exported.body.count).toBe(list.body.data.pagination.totalItems);
+  expect(exported.body.records.map((row: { record: { id: string } }) => row.record.id)).toEqual(
+    list.body.data.items.map((row: { id: string }) => row.id),
+  );
+  expect(getWeather).not.toHaveBeenCalled();
+});
+
 const connection = new pg.Client({ connectionString: process.env.DATABASE_URL_TEST });
 const truncate = () => connection.query('TRUNCATE TABLE "public"."saved_weather_records"');
 let app: ReturnType<typeof createApp>;

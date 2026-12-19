@@ -177,6 +177,7 @@ export function ExplorerPage() {
               headingRef={heading}
               updating={updating}
               saveDisabled={query.isPlaceholderData || query.mismatchedUnit || updating}
+              exportDisabled={query.isPlaceholderData}
               hideStaleBadge={Boolean(failure) || !online}
             />
           </SectionErrorBoundary>

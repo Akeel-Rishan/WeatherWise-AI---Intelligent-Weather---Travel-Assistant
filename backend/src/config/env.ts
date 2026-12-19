@@ -29,6 +29,8 @@ const envSchema = z.object({
   DIRECT_URL: postgresUrl.optional(),
   DATABASE_URL_TEST: postgresUrl.optional(),
   MAX_SAVED_RECORDS: z.coerce.number().int().positive().default(500),
+  MAX_EXPORT_RECORDS: z.coerce.number().int().positive().default(500),
+  EXPORT_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
   HISTORY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
   HISTORY_WRITE_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
   OPEN_METEO_GEOCODING_URL: z

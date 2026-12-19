@@ -1,6 +1,7 @@
 import { Router } from 'express';
 
 import { swaggerRouter } from '../docs/swagger.routes.js';
+import { createExportRouter } from '../modules/export/export.routes.js';
 import { healthRouter } from '../modules/health/health.routes.js';
 import { createHistoryRouter } from '../modules/history/history.routes.js';
 import { locationsRouter } from '../modules/locations/locations.routes.js';
@@ -10,6 +11,8 @@ import { weatherRouter } from '../modules/weather/weather.routes.js';
 export function createApiRouter() {
   const router = Router();
   router.use(healthRouter);
+  // Put literal export paths before the history router matches /:id.
+  router.use(createExportRouter());
   router.use('/history', createHistoryRouter());
   router.use('/locations', locationsRouter);
   router.use('/weather/historical', historicalRouter);

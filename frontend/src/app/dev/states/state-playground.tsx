@@ -10,6 +10,7 @@ import { StaleDataBanner } from '@/components/feedback/stale-data-banner';
 import { showUnitSwitchFailure } from '@/components/feedback/unit-switch-toast';
 import { ChartPanelSkeleton } from '@/components/forecast/chart-skeleton';
 import { ForecastSection } from '@/components/forecast/forecast-section';
+import { ExportPlayground } from '@/components/export/export-playground';
 import { ForecastSkeleton } from '@/components/forecast/forecast-skeleton';
 import { ExplorerResults } from '@/components/history/explorer-results';
 import { ExplorerSkeleton } from '@/components/history/explorer-skeleton';
@@ -199,6 +200,7 @@ export function StatePlayground() {
           />
         </section>
         <SavedHistoryPlayground />
+        <ExportPlayground />
       </div>
     </AppShell>
   );

@@ -30,11 +30,40 @@ function readRetryAfter(header: string | null) {
 
 const requestTimeoutMs = 15_000;
 
-export async function apiFetch<T>(
+export async function readApiJson(response: Response, signal: AbortSignal): Promise<unknown> {
+  return response.json().catch((error: unknown) => {
+    if (error instanceof SyntaxError && !signal.aborted) return undefined;
+    throw error;
+  });
+}
+
+export function readApiError(
+  response: Response,
+  body: unknown,
+  fallback = 'Unexpected response from server',
+) {
+  const failed = errorEnvelope.safeParse(body);
+  const error = failed.success ? failed.data.error : undefined;
+  const requestId =
+    (failed.success ? failed.data.requestId : undefined) ??
+    error?.requestId ??
+    response.headers?.get('X-Request-Id') ??
+    undefined;
+  const retryAfterSeconds =
+    readRetryAfter(response.headers?.get('Retry-After') ?? null) ??
+    (failed.success ? failed.data.retryAfterSeconds : undefined) ??
+    error?.retryAfterSeconds;
+  return new ApiError(
+    { ...(error ?? { code: 'INVALID_RESPONSE', message: fallback }), requestId, retryAfterSeconds },
+    response.status,
+  );
+}
+
+export async function requestApi<T>(
   path: string,
-  schema: z.ZodType<T>,
-  signal?: AbortSignal,
-  init?: Omit<RequestInit, 'signal'>,
+  read: (response: Response, signal: AbortSignal) => Promise<T>,
+  signal: AbortSignal | undefined,
+  init: Omit<RequestInit, 'signal'> | undefined,
 ) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
@@ -43,38 +72,9 @@ export async function apiFetch<T>(
   try {
     signal?.throwIfAborted();
     const response = await fetch(`${apiUrl}${path}`, { ...init, signal: controller.signal });
-    const body: unknown = await response.json().catch((error: unknown) => {
-      if (error instanceof SyntaxError && !controller.signal.aborted) return undefined;
-      throw error;
-    });
+    const result = await read(response, controller.signal);
     controller.signal.throwIfAborted();
-    const failed = errorEnvelope.safeParse(body);
-    const error = failed.success ? failed.data.error : undefined;
-    const requestId =
-      (failed.success ? failed.data.requestId : undefined) ??
-      error?.requestId ??
-      response.headers?.get('X-Request-Id') ??
-      undefined;
-    const retryAfterSeconds =
-      readRetryAfter(response.headers?.get('Retry-After') ?? null) ??
-      (failed.success ? failed.data.retryAfterSeconds : undefined) ??
-      error?.retryAfterSeconds;
-    if (error) throw new ApiError({ ...error, requestId, retryAfterSeconds }, response.status);
-
-    const success = z.object({ success: z.literal(true), data: schema }) satisfies z.ZodType<
-      ApiSuccess<T>
-    >;
-    const result = success.safeParse(body);
-    if (result.success && response.ok) return result.data.data;
-    throw new ApiError(
-      {
-        code: 'INVALID_RESPONSE',
-        message: 'Unexpected response from server',
-        requestId,
-        retryAfterSeconds,
-      },
-      response.status,
-    );
+    return result;
   } catch (error) {
     if (signal?.aborted || (isAborted(error) && !controller.signal.aborted))
       throw new ApiError({ code: 'ABORTED', message: 'Request canceled' });
@@ -86,4 +86,26 @@ export async function apiFetch<T>(
     clearTimeout(timer);
     signal?.removeEventListener('abort', cancel);
   }
+}
+
+export function apiFetch<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  signal?: AbortSignal,
+  init?: Omit<RequestInit, 'signal'>,
+) {
+  return requestApi(
+    path,
+    async (response, requestSignal) => {
+      const body = await readApiJson(response, requestSignal);
+      const success = z.object({ success: z.literal(true), data: schema }) satisfies z.ZodType<
+        ApiSuccess<T>
+      >;
+      const result = success.safeParse(body);
+      if (result.success && response.ok) return result.data.data;
+      throw readApiError(response, body);
+    },
+    signal,
+    init,
+  );
 }

@@ -38,10 +38,17 @@ export const historicalCache: Cache<HistoricalBundle> = new LruTtlCache(
   env.HISTORICAL_STALE_MAX_MS,
 );
 
+type HistoricalOptions = { forceRefresh?: boolean; staleIfError?: boolean; now?: () => Date };
+
 export async function getHistorical(
   input: HistoricalQuery,
-  now: () => Date = () => new Date(),
+  options: HistoricalOptions | (() => Date) = {},
 ): Promise<HistoricalWeatherResult> {
+  const {
+    forceRefresh = false,
+    staleIfError = true,
+    now = () => new Date(),
+  } = typeof options === 'function' ? { now: options } : options;
   const requestedAt = now();
   const utcToday = requestedAt.toISOString().slice(0, 10);
   let status = 200;
@@ -67,56 +74,59 @@ export async function getHistorical(
     const recentStart = parts.archive?.endDate ?? parts.recent?.startDate ?? startDate;
     const pastDays = Math.max(1, Math.min(92, daysBetweenInclusive(recentStart, utcToday)));
 
-    const match = await historicalCache.getOrSet(
-      key,
-      (bundle) => bundle.ttlMs,
-      async () => {
-        const startedAt = performance.now();
-        try {
-          const [archive, recent] = await Promise.all([
-            parts.archive && fetchArchive(roundedLat, roundedLon, parts.archive),
-            needsRecent ? fetchRecent(roundedLat, roundedLon, pastDays) : null,
-          ]);
-          const fetchedAt = now().toISOString();
-          if (recent) {
-            const issue = validateCompletedDays(endDate, recent.current.time.slice(0, 10));
-            if (issue) {
-              throw new AppError('VALIDATION_ERROR', issue.message, [
-                { ...issue, source: 'query' },
-              ]);
-            }
+    async function loadBundle(): Promise<HistoricalBundle> {
+      const startedAt = performance.now();
+      try {
+        const [archive, recent] = await Promise.all([
+          parts.archive && fetchArchive(roundedLat, roundedLon, parts.archive),
+          needsRecent ? fetchRecent(roundedLat, roundedLon, pastDays) : null,
+        ]);
+        const fetchedAt = now().toISOString();
+        if (recent) {
+          const issue = validateCompletedDays(endDate, recent.current.time.slice(0, 10));
+          if (issue) {
+            throw new AppError('VALIDATION_ERROR', issue.message, [{ ...issue, source: 'query' }]);
           }
-          const grid = archive ?? recent;
-          if (!grid) throw AppError.upstream();
-          const daily = mergeHistoricalRows(range, cutoff, archive?.daily, recent?.daily);
-          const usesRecent = parts.recent !== null || daily.some((day) => day.provisional);
-          const bundleSources: Sources = [];
-          if (archive) bundleSources.push(ARCHIVE_SOURCE);
-          if (usesRecent) bundleSources.push(RECENT_SOURCE);
-          const ttlMs = daily.some(hasWeatherData)
-            ? usesRecent
-              ? env.HISTORICAL_RECENT_CACHE_TTL_MS
-              : env.HISTORICAL_CACHE_TTL_MS
-            : 0;
-          logger.debug(
-            { endpoint: 'historical', days, ttlMs, sources: bundleSources },
-            'Historical cache lifetime selected',
-          );
-          return {
-            location: mapWeatherGrid(grid),
-            daily,
-            sources: bundleSources,
-            fetchedAt,
-            ttlMs,
-          };
-        } finally {
-          upstreamLatencyMs = Math.round(performance.now() - startedAt);
         }
-      },
-      { staleIfError: true },
-    );
-    cache = match.status;
-    const bundle = match.value;
+        const grid = archive ?? recent;
+        if (!grid) throw AppError.upstream();
+        const daily = mergeHistoricalRows(range, cutoff, archive?.daily, recent?.daily);
+        const usesRecent = parts.recent !== null || daily.some((day) => day.provisional);
+        const bundleSources: Sources = [];
+        if (archive) bundleSources.push(ARCHIVE_SOURCE);
+        if (usesRecent) bundleSources.push(RECENT_SOURCE);
+        const ttlMs = daily.some(hasWeatherData)
+          ? usesRecent
+            ? env.HISTORICAL_RECENT_CACHE_TTL_MS
+            : env.HISTORICAL_CACHE_TTL_MS
+          : 0;
+        logger.debug(
+          { endpoint: 'historical', days, ttlMs, sources: bundleSources },
+          'Historical cache lifetime selected',
+        );
+        return {
+          location: mapWeatherGrid(grid),
+          daily,
+          sources: bundleSources,
+          fetchedAt,
+          ttlMs,
+        };
+      } finally {
+        upstreamLatencyMs = Math.round(performance.now() - startedAt);
+      }
+    }
+
+    let bundle: HistoricalBundle;
+    if (forceRefresh) {
+      bundle = await loadBundle();
+      await historicalCache.set(key, bundle, bundle.ttlMs);
+    } else {
+      const match = await historicalCache.getOrSet(key, (value) => value.ttlMs, loadBundle, {
+        staleIfError,
+      });
+      cache = match.status;
+      bundle = match.value;
+    }
     sources = [...bundle.sources];
     const units = { ...unitsFor(unit), snowfall: 'cm' } as const;
     const stats = buildHistoricalStats(bundle.daily, {

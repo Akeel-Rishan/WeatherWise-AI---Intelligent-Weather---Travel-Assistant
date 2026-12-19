@@ -115,6 +115,15 @@ connections. `DATABASE_URL` is the application connection. For a provider that s
 pooled traffic from migration traffic, `DIRECT_URL` selects the migration-safe connection.
 Keep the provider's TLS settings. Prisma Studio uses the CLI connection.
 
+In the history module, only the repository accesses Prisma. For date-only
+columns, append `T00:00:00.000Z` before constructing a Date, and use
+`toISOString().slice(0, 10)` on reads. The normal backend tests mock
+external services and do not need PostgreSQL. Set `DATABASE_URL_TEST` to a
+separate test database and run `npm run test:integration --prefix backend`
+to deploy migrations and exercise real queries. The suite truncates the
+test history table and refuses production and the configured application
+database.
+
 ## Environment and logs
 
 Validate new environment variables with Zod in `src/config/env.ts`, and give each a safe

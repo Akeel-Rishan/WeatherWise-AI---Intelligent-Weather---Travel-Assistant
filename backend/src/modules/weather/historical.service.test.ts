@@ -148,6 +148,27 @@ it('loads only enough recent days, excludes today and uses the one-hour cache li
   );
 });
 
+it('bypasses a fresh bundle on force refresh, then writes the replacement back to the cache', async () => {
+  await getHistorical(oldRange, now);
+  const refreshedAt = new Date('2026-12-19T05:01:00Z');
+  const refresh = await getHistorical(oldRange, { forceRefresh: true, now: () => refreshedAt });
+  expect(refresh.meta).toMatchObject({
+    cached: false,
+    stale: false,
+    fetchedAt: refreshedAt.toISOString(),
+  });
+  expect(archiveMock).toHaveBeenCalledTimes(2);
+  const again = await getHistorical(oldRange, now);
+  expect(again.meta).toMatchObject({ cached: true, fetchedAt: refreshedAt.toISOString() });
+  expect(archiveMock).toHaveBeenCalledTimes(2);
+
+  archiveMock.mockRejectedValueOnce(AppError.upstream());
+  await expect(getHistorical(oldRange, { forceRefresh: true, now })).rejects.toMatchObject({
+    code: 'UPSTREAM_ERROR',
+  });
+  expect((await getHistorical(oldRange, now)).meta.fetchedAt).toBe(refreshedAt.toISOString());
+});
+
 it('coalesces ten mixed requests while archive and recent run in parallel', async () => {
   const archiveAtCutoff = {
     ...archive,

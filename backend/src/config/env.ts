@@ -27,6 +27,10 @@ const envSchema = z.object({
   API_SERVER_URL: z.url({ protocol: /^https?$/ }).optional(),
   DATABASE_URL: postgresUrl,
   DIRECT_URL: postgresUrl.optional(),
+  DATABASE_URL_TEST: postgresUrl.optional(),
+  MAX_SAVED_RECORDS: z.coerce.number().int().positive().default(500),
+  HISTORY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
+  HISTORY_WRITE_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
   OPEN_METEO_GEOCODING_URL: z
     .url({ protocol: /^https?$/ })
     .default('https://geocoding-api.open-meteo.com/v1/search'),

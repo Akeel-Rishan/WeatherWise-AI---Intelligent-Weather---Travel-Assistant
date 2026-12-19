@@ -11,7 +11,7 @@ import { env } from './config/env.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
 import { requestId } from './middleware/requestId.js';
-import { apiRouter } from './routes/index.js';
+import { createApiRouter } from './routes/index.js';
 import { AppError } from './utils/AppError.js';
 import { logger } from './utils/logger.js';
 
@@ -33,6 +33,10 @@ export function createApp() {
       customLogLevel: (_req, res) => (res.statusCode >= 400 ? 'silent' : 'info'),
     }),
   );
+  app.use(`${API_PREFIX}/history`, (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
   app.use(helmet());
   app.use(cors({ origin: env.CORS_ORIGIN, exposedHeaders: [REQUEST_ID_HEADER, 'X-Cache'] }));
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
@@ -47,7 +51,7 @@ export function createApp() {
       },
     }),
   );
-  app.use(API_PREFIX, apiRouter);
+  app.use(API_PREFIX, createApiRouter());
   app.use(notFound);
   app.use(errorHandler);
 

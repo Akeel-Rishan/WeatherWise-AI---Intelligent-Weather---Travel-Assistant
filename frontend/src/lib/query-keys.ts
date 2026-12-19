@@ -19,6 +19,10 @@ export const historicalKeys = {
   ) => ['historical', 'result', lat4, lon4, startDate, endDate, unit] as const,
 };
 
+export const locationKeys = {
+  reverse: (lat: number | null, lon: number | null) => ['locations', 'reverse', lat, lon] as const,
+};
+
 export const historyKeys = {
   all: ['history'] as const,
   lists: ['history', 'list'] as const,

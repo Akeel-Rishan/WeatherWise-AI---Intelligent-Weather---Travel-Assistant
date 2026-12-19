@@ -7,35 +7,18 @@ import { formatCoordinates, roundCoordinate } from '@/lib/format-location';
 import {
   checkGeolocationSupport,
   GeolocationError,
+  geolocationMessage,
   getCurrentPosition,
-  type GeolocationErrorCode,
+  permissionDenied,
 } from '@/lib/geolocation';
 import { useLocationStore } from '@/stores/location-store';
 import type { Location } from '@/types/location';
-
-const unsupported = "Your browser doesn't support location access here.";
-const messages: Record<GeolocationErrorCode, string> = {
-  unsupported,
-  'insecure-context': unsupported,
-  denied:
-    'Location permission was blocked. You can search for a place instead, or allow location access in your browser’s site settings.',
-  timeout: "Couldn't get your location in time. Please try again.",
-  unavailable: "Your device couldn't determine its location.",
-};
 
 type State =
   | { status: 'idle' | 'requesting' | 'resolving' }
   | { status: 'success'; location: Location }
   | { status: 'error'; message: string };
 type Outcome = Extract<State, { status: 'success' | 'error' }>;
-
-async function permissionDenied() {
-  try {
-    return (await navigator.permissions?.query({ name: 'geolocation' }))?.state === 'denied';
-  } catch {
-    return false;
-  }
-}
 
 function fallbackLocation(latitude: number, longitude: number): Location {
   return {
@@ -95,7 +78,7 @@ export function useGeolocate(commitToGlobal = true) {
       return result;
     } catch (error) {
       if (controller.signal.aborted) return null;
-      const message = messages[error instanceof GeolocationError ? error.code : 'unavailable'];
+      const message = geolocationMessage(error);
       const result = { status: 'error', message } as const;
       setState(result);
       return result;

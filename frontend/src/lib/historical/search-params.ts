@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { roundCoordinate } from '@/lib/format-location';
 import type { Location } from '@/types/location';
 
-import { type RangeFields, isValidDateString, validateRange } from './date-range';
+import { type RangeFields, validateRange } from './date-range';
 
 export type ExplorerDraft = RangeFields & { location: Location | null };
 export type ExplorerSearch = RangeFields & { location: Location };
@@ -31,56 +31,63 @@ const timezone = z
   })
   .nullable();
 
-const query = z.object({
+const locationQuery = z.object({
   lat: coordinates(-90, 90),
   lon: coordinates(-180, 180),
   name: z.string().trim().min(1).max(120),
   admin1: nullableLabel,
   country: nullableLabel,
   tz: timezone,
-  start: z.string().refine(isValidDateString),
-  end: z.string().refine(isValidDateString),
 });
 
-export function parseExplorerParams(params: Pick<URLSearchParams, 'get'>): ExplorerSearch | null {
-  const result = query.safeParse({
+export function parseExplorerLocation(params: Pick<URLSearchParams, 'get'>): Location | null {
+  const result = locationQuery.safeParse({
     lat: params.get('lat'),
     lon: params.get('lon'),
     name: params.get('name'),
     admin1: params.get('admin1'),
     country: params.get('country'),
     tz: params.get('tz'),
-    start: params.get('start'),
-    end: params.get('end'),
   });
   if (!result.success) return null;
-  const { lat, lon, name, admin1, country, tz, start, end } = result.data;
-  if (validateRange({ startDate: start, endDate: end, maxEndDate: '9999-12-31' }).length)
-    return null;
+  const { lat, lon, name, admin1, country, tz } = result.data;
   const latitude = roundCoordinate(lat);
   const longitude = roundCoordinate(lon);
   return {
-    location: {
-      id: `history:${latitude},${longitude}`,
-      name,
-      admin1,
-      country,
-      latitude,
-      longitude,
-      timezone: tz,
-      admin2: null,
-      countryCode: null,
-      elevation: null,
-      population: null,
-      source: 'coordinates',
-      displayName: [name, admin1, country].filter(Boolean).join(', '),
-    },
-    startDate: start,
-    endDate: end,
+    id: `history:${latitude},${longitude}`,
+    name,
+    admin1,
+    country,
+    latitude,
+    longitude,
+    timezone: tz,
+    admin2: null,
+    countryCode: null,
+    elevation: null,
+    population: null,
+    source: 'coordinates',
+    displayName: [name, admin1, country].filter(Boolean).join(', '),
   };
 }
 
-export function buildExplorerParams({ location, startDate, endDate }: ExplorerSearch) {
+export function parseExplorerParams(params: Pick<URLSearchParams, 'get'>): ExplorerSearch | null {
+  const location = parseExplorerLocation(params);
+  const startDate = params.get('start') ?? '';
+  const endDate = params.get('end') ?? '';
+  if (!location || validateRange({ startDate, endDate, maxEndDate: '9999-12-31' }).length)
+    return null;
+  return { location, startDate, endDate };
+}
+
+export function buildExplorerParams({
+  location,
+  startDate,
+  endDate,
+}: {
+  location: Location;
+  startDate?: string;
+  endDate?: string;
+}) {
   const params = new URLSearchParams({
     lat: String(roundCoordinate(location.latitude)),
     lon: String(roundCoordinate(location.longitude)),
@@ -89,7 +96,7 @@ export function buildExplorerParams({ location, startDate, endDate }: ExplorerSe
   if (location.admin1) params.set('admin1', location.admin1.trim().slice(0, 120));
   if (location.country) params.set('country', location.country.trim().slice(0, 120));
   if (location.timezone) params.set('tz', location.timezone);
-  params.set('start', startDate);
-  params.set('end', endDate);
+  if (startDate) params.set('start', startDate);
+  if (endDate) params.set('end', endDate);
   return params;
 }

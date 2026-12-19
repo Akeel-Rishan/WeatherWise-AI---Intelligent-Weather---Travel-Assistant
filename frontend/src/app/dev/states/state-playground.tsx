@@ -21,6 +21,7 @@ import {
   LocationRowsSkeleton,
 } from '@/components/location/location-search-skeleton';
 import { SelectedLocationBadge } from '@/components/location/selected-location-badge';
+import { MapStatePlayground } from '@/components/map/map-state-playground';
 import { Button } from '@/components/ui/button';
 import { HeroCard } from '@/components/weather/hero-card';
 import { SavedDataBadge } from '@/components/weather/last-updated';
@@ -201,6 +202,7 @@ export function StatePlayground() {
         </section>
         <SavedHistoryPlayground />
         <ExportPlayground />
+        <MapStatePlayground />
       </div>
     </AppShell>
   );

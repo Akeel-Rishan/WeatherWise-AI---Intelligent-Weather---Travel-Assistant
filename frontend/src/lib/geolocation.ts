@@ -8,6 +8,28 @@ export class GeolocationError extends Error {
   }
 }
 
+const unsupported = "Your browser doesn't support location access here.";
+const messages: Record<GeolocationErrorCode, string> = {
+  unsupported,
+  'insecure-context': unsupported,
+  denied:
+    'Location permission was blocked. You can search for a place instead, or allow location access in your browser’s site settings.',
+  timeout: "Couldn't get your location in time. Please try again.",
+  unavailable: "Your device couldn't determine its location.",
+};
+
+export function geolocationMessage(error: unknown) {
+  return messages[error instanceof GeolocationError ? error.code : 'unavailable'];
+}
+
+export async function permissionDenied() {
+  try {
+    return (await navigator.permissions?.query({ name: 'geolocation' }))?.state === 'denied';
+  } catch {
+    return false;
+  }
+}
+
 const timeout = 10_000;
 const positionErrors = { 1: 'denied', 2: 'unavailable', 3: 'timeout' } as const;
 
@@ -20,15 +42,21 @@ export function checkGeolocationSupport(): void {
   }
 }
 
-export async function getCurrentPosition(): Promise<{ latitude: number; longitude: number }> {
+export function getCurrentPosition(): Promise<{ latitude: number; longitude: number }>;
+export function getCurrentPosition(options: {
+  includeAccuracy: true;
+}): Promise<{ latitude: number; longitude: number; accuracy: number }>;
+export async function getCurrentPosition(options?: {
+  includeAccuracy: true;
+}): Promise<{ latitude: number; longitude: number; accuracy?: number }> {
   checkGeolocationSupport();
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new GeolocationError('timeout')), timeout);
     try {
       navigator.geolocation.getCurrentPosition(
-        ({ coords: { latitude, longitude } }) => {
+        ({ coords: { latitude, longitude, accuracy } }) => {
           clearTimeout(timer);
-          resolve({ latitude, longitude });
+          resolve({ latitude, longitude, ...(options?.includeAccuracy ? { accuracy } : {}) });
         },
         ({ code }) => {
           clearTimeout(timer);

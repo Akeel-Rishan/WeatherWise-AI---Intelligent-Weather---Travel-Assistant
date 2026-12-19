@@ -12,6 +12,7 @@ export class SectionErrorBoundary extends Component<
     label: string;
     resetKey?: string;
     onReset?: () => void;
+    retryLabel?: string;
   },
   { failed: boolean }
 > {
@@ -40,7 +41,7 @@ export class SectionErrorBoundary extends Component<
           title: `Couldn't display ${this.props.label}`,
           message: 'Reload this section to try again.',
         })}
-        retryLabel="Reload this section"
+        retryLabel={this.props.retryLabel ?? 'Reload this section'}
         onRetry={() => {
           this.setState({ failed: false });
           this.props.onReset?.();

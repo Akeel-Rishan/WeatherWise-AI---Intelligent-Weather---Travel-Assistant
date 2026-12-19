@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { ForecastSection } from '@/components/forecast/forecast-section';
 import { ForecastSkeleton } from '@/components/forecast/forecast-skeleton';
 import { PageHeader } from '@/components/layout/page-header';
+import { MapPreviewCard } from '@/components/map/map-preview-card';
 import { SystemStatus } from '@/components/layout/system-status';
 import { GeolocateButton } from '@/components/location/geolocate-button';
 import { LocationAttribution } from '@/components/location/location-attribution';
@@ -316,6 +317,7 @@ export function DashboardContent() {
                 onReload={() => retry()}
               />
             </SectionErrorBoundary>
+            <MapPreviewCard location={selected} />
             <footer className="border-t pt-2 text-xs leading-5 text-content-muted">
               <SystemStatus compact />
               <p>
@@ -356,6 +358,7 @@ export function DashboardContent() {
             </Button>
           </Card>
         )}
+        {hydrated && selected && !weather && <MapPreviewCard location={selected} />}
       </div>
     </>
   );

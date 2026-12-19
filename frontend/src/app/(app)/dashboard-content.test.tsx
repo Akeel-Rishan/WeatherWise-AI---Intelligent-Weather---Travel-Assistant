@@ -21,6 +21,7 @@ import type { WeatherOverview } from '@/types/weather';
 import { DashboardContent } from './dashboard-content';
 
 const commits = vi.hoisted(() => ({ chart: vi.fn(), stats: vi.fn() }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/components/weather/stats-grid', async (original) => {
   const actual = await original<typeof import('@/components/weather/stats-grid')>();
   return {

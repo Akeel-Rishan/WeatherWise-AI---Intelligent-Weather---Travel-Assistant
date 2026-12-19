@@ -1,0 +1,115 @@
+.wx-leaflet {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  background: var(--muted);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.dark .wx-leaflet .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.8);
+}
+
+.wx-leaflet:focus-visible,
+.wx-leaflet .wx-marker:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
+}
+
+.wx-leaflet .leaflet-control-attribution {
+  padding: 1px 5px;
+  border-top-left-radius: 5px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  color: var(--foreground);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.wx-leaflet .leaflet-control-attribution a,
+.wx-leaflet .wx-point-popup a {
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wx-leaflet .wx-point-popup .leaflet-popup-content-wrapper,
+.wx-leaflet .wx-point-popup .leaflet-popup-tip {
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.wx-leaflet .wx-point-popup .leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  padding: 0;
+}
+.wx-leaflet .wx-point-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 12px;
+  max-width: min(280px, calc(100vw - 96px));
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  font-size: 12px;
+}
+.wx-leaflet .wx-point-popup .leaflet-popup-content p {
+  margin: 0;
+}
+
+.wx-marker svg {
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--foreground) 28%, transparent));
+}
+.wx-marker path {
+  stroke-width: 2px;
+}
+.wx-marker-selected path {
+  fill: var(--primary);
+  stroke: var(--primary-foreground);
+}
+.wx-marker-selected circle {
+  fill: var(--primary-foreground);
+}
+.wx-marker-pin path {
+  fill: var(--card);
+  stroke: var(--primary);
+}
+.wx-marker-pin circle {
+  fill: var(--primary);
+}
+.wx-marker-user circle {
+  fill: var(--primary);
+  stroke: var(--primary-foreground);
+  stroke-width: 3px;
+}
+.wx-marker-selected::before,
+.wx-marker-user::before {
+  position: absolute;
+  border-radius: 50%;
+  content: '';
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+.wx-marker-selected::before {
+  width: 38px;
+  height: 16px;
+  bottom: -4px;
+  left: -3px;
+}
+.wx-marker-user::before {
+  inset: -5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wx-marker-user::before {
+    animation: wx-map-pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes wx-map-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}

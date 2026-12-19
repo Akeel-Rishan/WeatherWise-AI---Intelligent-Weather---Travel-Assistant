@@ -8,6 +8,7 @@ import { getMaxEndDate } from '@/lib/historical/limits';
 import { getPresets } from '@/lib/historical/presets';
 import {
   buildExplorerParams,
+  parseExplorerLocation,
   parseExplorerParams,
   type ExplorerDraft,
   type ExplorerSearch,
@@ -35,7 +36,11 @@ export function useExplorerState() {
       ? { ...search, location: { ...search.location, countryCode: known.countryCode } }
       : search;
   }, [encoded, recents]);
-  const initialLocation = locationReady ? dashboardLocation : null;
+  const linkedLocation = useMemo(() => {
+    const params = new URLSearchParams(encoded);
+    return params.has('start') || params.has('end') ? null : parseExplorerLocation(params);
+  }, [encoded]);
+  const initialLocation = linkedLocation ?? (locationReady ? dashboardLocation : null);
   const defaultRange = initialLocation
     ? getPresets(getMaxEndDate(initialLocation).maxEndDate)[0]
     : undefined;

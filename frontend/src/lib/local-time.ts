@@ -42,7 +42,10 @@ export function formatLocalTime(iso: string | null, { hour12 = true } = {}): str
 export function formatLocalDateLong(iso: string): string {
   const parts = parseLocalIso(iso);
   if (!parts) return '—';
-  const { year, month, day } = parts;
+  return `${weekdayOf(parts.year, parts.month, parts.day)}, ${parts.day} ${months[parts.month - 1]}`;
+}
+
+function weekdayOf(year: number, month: number, day: number): string {
   // January and February belong to the prior year in Sakamoto's weekday formula.
   const y = month < 3 ? year - 1 : year;
   const index =
@@ -53,7 +56,43 @@ export function formatLocalDateLong(iso: string): string {
       weekdayOffsets[month - 1] +
       day) %
     7;
-  return `${weekdays[index]}, ${day} ${months[month - 1]}`;
+  return weekdays[index];
+}
+
+export function getWeekdayName(date: string): string {
+  const parts = parseLocalIso(`${date}T00:00`);
+  return parts ? weekdayOf(parts.year, parts.month, parts.day) : '—';
+}
+
+export function addDaysToDateString(date: string, days: number): string {
+  const parts = parseLocalIso(`${date}T00:00`);
+  if (!parts || !Number.isSafeInteger(days)) return '—';
+  const result = new Date(0);
+  result.setUTCFullYear(parts.year, parts.month - 1, parts.day + days);
+  const year = result.getUTCFullYear();
+  return year >= 1 && year <= 9999 ? result.toISOString().slice(0, 10) : '—';
+}
+
+export function getRelativeDayLabel(date: string, todayDate: string): string {
+  if (date === todayDate) return 'Today';
+  if (date === addDaysToDateString(todayDate, 1)) return 'Tomorrow';
+  return getWeekdayName(date);
+}
+
+export function formatShortDate(date: string): string {
+  const parts = parseLocalIso(`${date}T00:00`);
+  return parts ? `${parts.day} ${months[parts.month - 1].slice(0, 3)}` : '—';
+}
+
+export function formatHourLabel(iso: string, { hour12 = true } = {}): string {
+  const parts = parseLocalIso(iso);
+  if (!parts) return '—';
+  if (!hour12) return `${String(parts.hour).padStart(2, '0')}:00`;
+  return `${parts.hour % 12 || 12} ${parts.hour < 12 ? 'AM' : 'PM'}`;
+}
+
+export function isMidnightHour(iso: string): boolean {
+  return localIsoToMinutesOfDay(iso) === 0;
 }
 
 export function getNowInTimezone(timeZone: string, now = new Date()): { dateIso: string } {

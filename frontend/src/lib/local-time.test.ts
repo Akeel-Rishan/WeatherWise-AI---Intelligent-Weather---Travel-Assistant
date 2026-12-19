@@ -1,13 +1,41 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
 import {
+  addDaysToDateString,
+  formatHourLabel,
   formatLocalDateLong,
   formatLocalTime,
+  formatShortDate,
   formatUtcOffset,
   getNowInTimezone,
+  getRelativeDayLabel,
+  isMidnightHour,
   localIsoToMinutesOfDay,
   parseLocalIso,
 } from './local-time';
+
+it('adds calendar days across years, months and leap days without browser timezone parsing', () => {
+  expect(addDaysToDateString('2026-12-31', 1)).toBe('2027-01-01');
+  expect(addDaysToDateString('2024-02-28', 1)).toBe('2024-02-29');
+  expect(addDaysToDateString('2025-03-01', -1)).toBe('2025-02-28');
+  expect(addDaysToDateString('2026-02-30', 1)).toBe('—');
+});
+
+it('uses the supplied local today even when the viewer is on another date', () => {
+  const now = new Date('2026-12-19T08:00:00Z');
+  const local = getNowInTimezone('Pacific/Auckland', now).dateIso.slice(0, 10);
+  expect(getNowInTimezone('Pacific/Honolulu', now).dateIso.slice(0, 10)).toBe('2026-12-18');
+  expect(getRelativeDayLabel('2026-12-19', local)).toBe('Today');
+  expect(getRelativeDayLabel('2026-12-20', local)).toBe('Tomorrow');
+  expect(getRelativeDayLabel('2026-12-21', local)).toBe('Monday');
+  expect(formatShortDate('2026-12-19')).toBe('19 Dec');
+  expect(formatHourLabel('2026-12-19T00:00')).toBe('12 AM');
+  expect(formatHourLabel('2026-12-19T12:00')).toBe('12 PM');
+  expect(formatHourLabel('2026-12-19T13:00')).toBe('1 PM');
+  expect(formatHourLabel('2026-12-19T13:00', { hour12: false })).toBe('13:00');
+  expect(isMidnightHour('2026-12-19T00:00')).toBe(true);
+  expect(isMidnightHour('2026-12-19T00:30')).toBe(false);
+});
 
 afterEach(() => vi.useRealTimers());
 

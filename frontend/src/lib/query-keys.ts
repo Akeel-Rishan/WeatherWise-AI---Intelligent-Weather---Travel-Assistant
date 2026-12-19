@@ -15,4 +15,6 @@ export const weatherKeys = {
     days: number,
     hours: number,
   ) => ['weather', 'overview', lat2, lon2, unit, days, hours] as const,
+  hourly: (lat2: number | null, lon2: number | null, unit: TemperatureUnit, date: string | null) =>
+    ['weather', 'hourly', lat2, lon2, unit, date] as const,
 } as const;

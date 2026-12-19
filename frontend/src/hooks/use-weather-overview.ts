@@ -14,7 +14,10 @@ export const WEATHER_OVERVIEW_DAYS = 5;
 export const WEATHER_OVERVIEW_HOURS = 24;
 type Point = Pick<Location, 'latitude' | 'longitude'>;
 
-export function isWeatherForLocation(weather: WeatherOverview, point: Point): boolean {
+export function isWeatherForLocation(
+  weather: Pick<WeatherOverview, 'location'>,
+  point: Point,
+): boolean {
   return (
     roundCoordinate(weather.location.requestedLatitude, 2) === roundCoordinate(point.latitude, 2) &&
     roundCoordinate(weather.location.requestedLongitude, 2) === roundCoordinate(point.longitude, 2)

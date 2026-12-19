@@ -4,6 +4,8 @@ import { CircleAlert, LayoutDashboard, MapPin } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 
+import { ForecastSection } from '@/components/forecast/forecast-section';
+import { ForecastSkeleton } from '@/components/forecast/forecast-skeleton';
 import { PageHeader } from '@/components/layout/page-header';
 import { SystemStatus } from '@/components/layout/system-status';
 import { GeolocateButton } from '@/components/location/geolocate-button';
@@ -214,6 +216,12 @@ export function DashboardContent() {
                 timeZone={weather.location.timezone}
               />
             </div>
+            <ForecastSection
+              key={selected.id}
+              location={selected}
+              weather={weather}
+              pending={forecast.isPlaceholderData}
+            />
             <footer className="border-t pt-2 text-xs leading-5 text-content-muted">
               <SystemStatus compact />
               <p>
@@ -237,7 +245,10 @@ export function DashboardContent() {
             fetching={forecast.isFetching}
           />
         ) : (
-          <WeatherSkeleton />
+          <>
+            <WeatherSkeleton />
+            <ForecastSkeleton />
+          </>
         )}
       </div>
     </>

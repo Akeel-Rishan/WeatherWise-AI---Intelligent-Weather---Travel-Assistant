@@ -144,6 +144,13 @@ export const weatherOverviewSchema = z.object({
   meta: weatherMetaSchema,
 });
 
+export const hourlyWeatherSchema = z.object({
+  location: weatherLocationSchema,
+  date: z.iso.date().nullable(),
+  hourly: z.array(hourlyForecastItemSchema),
+  meta: weatherMetaSchema,
+});
+
 export type WeatherCondition = z.infer<typeof weatherConditionSchema>;
 export type WeatherLocation = z.infer<typeof weatherLocationSchema>;
 export type WeatherUnits = z.infer<typeof weatherUnitsSchema>;
@@ -152,3 +159,4 @@ export type CurrentWeather = z.infer<typeof currentWeatherSchema>;
 export type HourlyForecastItem = z.infer<typeof hourlyForecastItemSchema>;
 export type DailyForecastItem = z.infer<typeof dailyForecastItemSchema>;
 export type WeatherOverview = z.infer<typeof weatherOverviewSchema>;
+export type HourlyWeather = z.infer<typeof hourlyWeatherSchema>;

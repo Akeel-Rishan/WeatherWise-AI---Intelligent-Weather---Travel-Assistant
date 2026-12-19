@@ -21,6 +21,9 @@ vi.mock('@/components/layout/system-status', () => ({
     <div>{compact ? 'API connected' : 'System status'}</div>
   ),
 }));
+vi.mock('@/components/forecast/forecast-section', () => ({
+  ForecastSection: () => <div>Forecast section</div>,
+}));
 vi.mock('@/lib/api/weather', () => ({ getWeatherOverview: vi.fn() }));
 const getOverview = vi.mocked(getWeatherOverview);
 const [colombo, kandy] = popularLocations;

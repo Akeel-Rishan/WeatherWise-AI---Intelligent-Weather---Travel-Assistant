@@ -189,6 +189,21 @@
   );
 }
 
+.forecast-scroll {
+  scrollbar-width: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .forecast-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
+  }
+}
+
+.forecast-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
 .weather-hero[data-updating='true']::before {
   position: absolute;
   inset: 0 auto auto 0;

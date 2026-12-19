@@ -1,10 +1,14 @@
-import { weatherOverviewSchema } from '@/types/weather';
+import { hourlyWeatherSchema, weatherOverviewSchema } from '@/types/weather';
 
 import aucklandResponse from './auckland.json';
+import aucklandHourlyResponse from './auckland-hourly.json';
 import colomboResponse from './colombo.json';
+import colomboHourlyResponse from './colombo-hourly.json';
 
 export const colomboWeather = weatherOverviewSchema.parse(colomboResponse.data);
 export const aucklandWeather = weatherOverviewSchema.parse(aucklandResponse.data);
+export const colomboHourly = hourlyWeatherSchema.parse(colomboHourlyResponse.data);
+export const aucklandHourly = hourlyWeatherSchema.parse(aucklandHourlyResponse.data);
 export const colomboFahrenheit = weatherOverviewSchema.parse({
   ...colomboWeather,
   current: { ...colomboWeather.current, temperature: 83.1, feelsLike: 87.3 },
@@ -23,4 +27,23 @@ export const nullWeather = weatherOverviewSchema.parse({
     precipitationProbability: null,
     wind: { speed: null, gusts: null, directionDegrees: null, directionCompass: null },
   },
+});
+
+export const nullForecast = weatherOverviewSchema.parse({
+  ...colomboWeather,
+  hourly: colomboWeather.hourly.map((hour) => ({
+    ...hour,
+    temperature: null,
+    feelsLike: null,
+    precipitationProbability: null,
+    precipitation: null,
+    windSpeed: null,
+  })),
+  daily: colomboWeather.daily.map((day) => ({
+    ...day,
+    temperatureMin: null,
+    temperatureMax: null,
+    precipitationProbabilityMax: null,
+    precipitationSum: null,
+  })),
 });

@@ -24,6 +24,7 @@
     "radix-ui": "^1.9.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "recharts": "3.11.3",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.4.0",
     "zod": "^4.2.1",
@@ -44,5 +45,10 @@
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "vitest": "~4.1.12"
+  },
+  "overrides": {
+    "recharts": {
+      "react-is": "19.3.1"
+    }
   }
 }

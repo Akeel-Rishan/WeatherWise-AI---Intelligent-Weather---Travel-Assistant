@@ -18,14 +18,18 @@ export function DateRangeFields({
   errors,
   onChange,
   onBlur,
+  idPrefix,
+  disabled = false,
 }: RangeFields & {
   maxEndDate: string;
   errors: ExplorerErrors;
   onChange: (field: keyof RangeFields, value: string) => void;
   onBlur: (field: keyof RangeFields) => void;
+  idPrefix?: string;
+  disabled?: boolean;
 }) {
   return (['startDate', 'endDate'] as const).map((field) => {
-    const id = explorerFields[field];
+    const id = idPrefix ? `${idPrefix}-${field}` : explorerFields[field];
     return (
       <div key={id} className="grid min-w-0 content-start gap-1.5">
         <label htmlFor={id} className="text-sm font-medium">
@@ -38,6 +42,7 @@ export function DateRangeFields({
           max={field === 'startDate' && endDate && endDate < maxEndDate ? endDate : maxEndDate}
           value={field === 'startDate' ? startDate : endDate}
           required
+          disabled={disabled}
           onChange={(event) => onChange(field, event.target.value)}
           onBlur={() => onBlur(field)}
           aria-invalid={Boolean(errors[field]) || undefined}

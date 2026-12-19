@@ -1,0 +1,2310 @@
+{
+  "pages": [
+    {
+      "items": [
+        {
+          "id": "56b6aaac-b798-426c-b5b8-ebe600f8582e",
+          "location": {
+            "name": "Kandy",
+            "admin1": "Central Province",
+            "country": "Sri Lanka",
+            "latitude": 7.2906,
+            "longitude": 80.6337,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-17",
+          "days": 5,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 13 Dec 2026 and 17 Dec 2026, temperatures ranged from 20.5°C to 30.1°C with an average of 24.3°C. Precipitation reached the rainy-day threshold on 4 of 5 days, totalling 15.6 mm, with the wettest day on 14 Dec 2026 (8.3 mm). The most recent 5 days are provisional model data and may be revised.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 20.5,
+                "date": "2026-12-17"
+              },
+              "max": {
+                "value": 30.1,
+                "date": "2026-12-15"
+              },
+              "mean": 24.3,
+              "meanMax": 29.5,
+              "meanMin": 21.3
+            },
+            "precipitation": {
+              "total": 15.6,
+              "rainyDays": 4,
+              "dryDays": 1,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 8.3,
+                "date": "2026-12-14"
+              },
+              "averagePerDay": 3.12
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 14.3,
+                "date": "2026-12-15"
+              },
+              "maxGust": {
+                "value": 33.8,
+                "date": "2026-12-16"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 2
+              },
+              {
+                "category": "rain",
+                "days": 2
+              },
+              {
+                "category": "fog",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 5
+          },
+          "containsProvisionalData": true,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:31.796Z",
+          "createdAt": "2026-12-19T15:41:31.800Z",
+          "updatedAt": "2026-12-19T15:41:31.800Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "b8ade57b-e9c2-46a0-a027-c093c53d2ab1",
+          "location": {
+            "name": "Kandy",
+            "admin1": "Central Province",
+            "country": "Sri Lanka",
+            "latitude": 7.2906,
+            "longitude": 80.6337,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-06",
+          "days": 4,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 3 Oct 2026 and 6 Oct 2026, temperatures ranged from 72.5°F to 89.2°F with an average of 78.2°F. Precipitation reached the rainy-day threshold on 3 of 4 days, totalling 56.8 mm, with the wettest day on 3 Oct 2026 (27.1 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 72.5,
+                "date": "2026-10-05"
+              },
+              "max": {
+                "value": 89.2,
+                "date": "2026-10-06"
+              },
+              "mean": 78.2,
+              "meanMax": 87.6,
+              "meanMin": 73
+            },
+            "precipitation": {
+              "total": 56.8,
+              "rainyDays": 3,
+              "dryDays": 1,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 27.1,
+                "date": "2026-10-03"
+              },
+              "averagePerDay": 14.2
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 9.3,
+                "date": "2026-10-06"
+              },
+              "maxGust": {
+                "value": 29.2,
+                "date": "2026-10-06"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 2
+              },
+              {
+                "category": "rain",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:31.393Z",
+          "createdAt": "2026-12-19T15:41:31.398Z",
+          "updatedAt": "2026-12-19T15:41:31.398Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "b4b2902b-100e-40f4-be76-94bdb2c885b1",
+          "location": {
+            "name": "Kandy",
+            "admin1": "Central Province",
+            "country": "Sri Lanka",
+            "latitude": 7.2906,
+            "longitude": 80.6337,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-08-17",
+          "endDate": "2026-08-20",
+          "days": 4,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 17 Aug 2026 and 20 Aug 2026, temperatures ranged from 22.1°C to 30.9°C with an average of 26.3°C. Precipitation reached the rainy-day threshold on 1 of 4 days, totalling 2.7 mm, with the wettest day on 17 Aug 2026 (2 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 22.1,
+                "date": "2026-08-19"
+              },
+              "max": {
+                "value": 30.9,
+                "date": "2026-08-19"
+              },
+              "mean": 26.3,
+              "meanMax": 30.4,
+              "meanMin": 23.1
+            },
+            "precipitation": {
+              "total": 2.7,
+              "rainyDays": 1,
+              "dryDays": 3,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 2,
+                "date": "2026-08-17"
+              },
+              "averagePerDay": 0.68
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 19.5,
+                "date": "2026-08-19"
+              },
+              "maxGust": {
+                "value": 59,
+                "date": "2026-08-20"
+              }
+            },
+            "conditions": [
+              {
+                "category": "cloudy",
+                "days": 2
+              },
+              {
+                "category": "drizzle",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:30.883Z",
+          "createdAt": "2026-12-19T15:41:30.888Z",
+          "updatedAt": "2026-12-19T15:41:30.888Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "ee89c57e-c42c-435b-a619-a8e97a4a6d1d",
+          "location": {
+            "name": "Kandy",
+            "admin1": "Central Province",
+            "country": "Sri Lanka",
+            "latitude": 7.2906,
+            "longitude": 80.6337,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-05",
+          "days": 5,
+          "unit": "fahrenheit",
+          "notes": "Planning notes",
+          "summary": "Between 1 Nov 2026 and 5 Nov 2026, temperatures ranged from 70.9°F to 85.6°F with an average of 77.0°F. Precipitation reached the rainy-day threshold on 5 of 5 days, totalling 21.2 mm, with the wettest day on 3 Nov 2026 (12 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 70.9,
+                "date": "2026-11-04"
+              },
+              "max": {
+                "value": 85.6,
+                "date": "2026-11-02"
+              },
+              "mean": 77,
+              "meanMax": 84.3,
+              "meanMin": 72
+            },
+            "precipitation": {
+              "total": 21.2,
+              "rainyDays": 5,
+              "dryDays": 0,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 12,
+                "date": "2026-11-03"
+              },
+              "averagePerDay": 4.24
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 10.5,
+                "date": "2026-11-05"
+              },
+              "maxGust": {
+                "value": 32,
+                "date": "2026-11-05"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 4
+              },
+              {
+                "category": "rain",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:30.283Z",
+          "createdAt": "2026-12-19T15:41:30.288Z",
+          "updatedAt": "2026-12-19T15:41:30.288Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "4428032e-6778-4824-b2ef-983e6de6980e",
+          "location": {
+            "name": "Kandy",
+            "admin1": "Central Province",
+            "country": "Sri Lanka",
+            "latitude": 7.2906,
+            "longitude": 80.6337,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-10",
+          "days": 10,
+          "unit": "celsius",
+          "notes": "75% under_cloud",
+          "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 21.5°C to 28.7°C with an average of 23.9°C. Precipitation reached the rainy-day threshold on 10 of 10 days, totalling 129.6 mm, with the wettest day on 7 Dec 2026 (42 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 10,
+              "daysWithData": 10,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 21.5,
+                "date": "2026-12-01"
+              },
+              "max": {
+                "value": 28.7,
+                "date": "2026-12-01"
+              },
+              "mean": 23.9,
+              "meanMax": 25.9,
+              "meanMin": 22.8
+            },
+            "precipitation": {
+              "total": 129.6,
+              "rainyDays": 10,
+              "dryDays": 0,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 42,
+                "date": "2026-12-07"
+              },
+              "averagePerDay": 12.96
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 12.5,
+                "date": "2026-12-09"
+              },
+              "maxGust": {
+                "value": 46.8,
+                "date": "2026-12-07"
+              }
+            },
+            "conditions": [
+              {
+                "category": "rain",
+                "days": 6
+              },
+              {
+                "category": "drizzle",
+                "days": 4
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:29.754Z",
+          "createdAt": "2026-12-19T15:41:29.759Z",
+          "updatedAt": "2026-12-19T15:41:29.759Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "6e3d15b9-f63c-4e16-8199-3ee7ac5051a6",
+          "location": {
+            "name": "London",
+            "admin1": "England",
+            "country": "United Kingdom",
+            "latitude": 51.5074,
+            "longitude": -0.1278,
+            "timezone": "Europe/London"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-17",
+          "days": 5,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 13 Dec 2026 and 17 Dec 2026, temperatures ranged from 40.3°F to 57.4°F with an average of 50.5°F. Precipitation reached the rainy-day threshold on 2 of 5 days, totalling 13.3 mm, with the wettest day on 16 Dec 2026 (9.9 mm). The most recent 5 days are provisional model data and may be revised.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 40.3,
+                "date": "2026-12-17"
+              },
+              "max": {
+                "value": 57.4,
+                "date": "2026-12-15"
+              },
+              "mean": 50.5,
+              "meanMax": 53.8,
+              "meanMin": 45.8
+            },
+            "precipitation": {
+              "total": 13.3,
+              "rainyDays": 2,
+              "dryDays": 3,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 9.9,
+                "date": "2026-12-16"
+              },
+              "averagePerDay": 2.66
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 21.2,
+                "date": "2026-12-16"
+              },
+              "maxGust": {
+                "value": 46.4,
+                "date": "2026-12-16"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 2
+              },
+              {
+                "category": "rain",
+                "days": 2
+              },
+              {
+                "category": "cloudy",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 5
+          },
+          "containsProvisionalData": true,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:29.124Z",
+          "createdAt": "2026-12-19T15:41:29.129Z",
+          "updatedAt": "2026-12-19T15:41:29.129Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "9e10a73a-0cbe-46ff-b95d-97f7d21a1fb2",
+          "location": {
+            "name": "London",
+            "admin1": "England",
+            "country": "United Kingdom",
+            "latitude": 51.5074,
+            "longitude": -0.1278,
+            "timezone": "Europe/London"
+          },
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-06",
+          "days": 4,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 3 Oct 2026 and 6 Oct 2026, temperatures ranged from 10.8°C to 22.5°C with an average of 15.4°C. Precipitation reached the rainy-day threshold on 0 of 4 days, totalling 0.1 mm, with the wettest day on 3 Oct 2026 (0.1 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 10.8,
+                "date": "2026-10-04"
+              },
+              "max": {
+                "value": 22.5,
+                "date": "2026-10-05"
+              },
+              "mean": 15.4,
+              "meanMax": 20.9,
+              "meanMin": 11.6
+            },
+            "precipitation": {
+              "total": 0.1,
+              "rainyDays": 0,
+              "dryDays": 4,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 0.1,
+                "date": "2026-10-03"
+              },
+              "averagePerDay": 0.03
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 13.3,
+                "date": "2026-10-05"
+              },
+              "maxGust": {
+                "value": 32.4,
+                "date": "2026-10-05"
+              }
+            },
+            "conditions": [
+              {
+                "category": "cloudy",
+                "days": 3
+              },
+              {
+                "category": "drizzle",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:28.713Z",
+          "createdAt": "2026-12-19T15:41:28.718Z",
+          "updatedAt": "2026-12-19T15:41:28.718Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "644ce5e1-077b-49f2-a722-bd1a041e6052",
+          "location": {
+            "name": "London",
+            "admin1": "England",
+            "country": "United Kingdom",
+            "latitude": 51.5074,
+            "longitude": -0.1278,
+            "timezone": "Europe/London"
+          },
+          "startDate": "2026-08-17",
+          "endDate": "2026-08-20",
+          "days": 4,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 17 Aug 2026 and 20 Aug 2026, temperatures ranged from 58.1°F to 77.9°F with an average of 67.8°F. Precipitation reached the rainy-day threshold on 2 of 4 days, totalling 4.7 mm, with the wettest day on 19 Aug 2026 (2 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 58.1,
+                "date": "2026-08-20"
+              },
+              "max": {
+                "value": 77.9,
+                "date": "2026-08-17"
+              },
+              "mean": 67.8,
+              "meanMax": 75.3,
+              "meanMin": 61.1
+            },
+            "precipitation": {
+              "total": 4.7,
+              "rainyDays": 2,
+              "dryDays": 2,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 2,
+                "date": "2026-08-19"
+              },
+              "averagePerDay": 1.18
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 20,
+                "date": "2026-08-20"
+              },
+              "maxGust": {
+                "value": 45,
+                "date": "2026-08-20"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 4
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:28.153Z",
+          "createdAt": "2026-12-19T15:41:28.157Z",
+          "updatedAt": "2026-12-19T15:41:28.157Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "e82c95ef-6e02-426b-b70f-11e68da37eb5",
+          "location": {
+            "name": "London",
+            "admin1": "England",
+            "country": "United Kingdom",
+            "latitude": 51.5074,
+            "longitude": -0.1278,
+            "timezone": "Europe/London"
+          },
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-05",
+          "days": 5,
+          "unit": "celsius",
+          "notes": "Planning notes",
+          "summary": "Between 1 Nov 2026 and 5 Nov 2026, temperatures ranged from 5.5°C to 11.8°C with an average of 9.1°C. Precipitation reached the rainy-day threshold on 0 of 5 days, totalling 1.5 mm, with the wettest day on 5 Nov 2026 (0.7 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 5.5,
+                "date": "2026-11-01"
+              },
+              "max": {
+                "value": 11.8,
+                "date": "2026-11-03"
+              },
+              "mean": 9.1,
+              "meanMax": 10.5,
+              "meanMin": 7.5
+            },
+            "precipitation": {
+              "total": 1.5,
+              "rainyDays": 0,
+              "dryDays": 5,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 0.7,
+                "date": "2026-11-05"
+              },
+              "averagePerDay": 0.3
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 27.4,
+                "date": "2026-11-04"
+              },
+              "maxGust": {
+                "value": 55.1,
+                "date": "2026-11-03"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 4
+              },
+              {
+                "category": "cloudy",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:27.653Z",
+          "createdAt": "2026-12-19T15:41:27.658Z",
+          "updatedAt": "2026-12-19T15:41:27.658Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "d2e0ed5f-d93a-49fd-add9-12db58c78df6",
+          "location": {
+            "name": "London",
+            "admin1": "England",
+            "country": "United Kingdom",
+            "latitude": 51.5074,
+            "longitude": -0.1278,
+            "timezone": "Europe/London"
+          },
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-10",
+          "days": 10,
+          "unit": "fahrenheit",
+          "notes": "75% under_cloud",
+          "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 42.1°F to 55.8°F with an average of 49.5°F. Precipitation reached the rainy-day threshold on 4 of 10 days, totalling 18.1 mm, with the wettest day on 2 Dec 2026 (10.8 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 10,
+              "daysWithData": 10,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 42.1,
+                "date": "2026-12-07"
+              },
+              "max": {
+                "value": 55.8,
+                "date": "2026-12-01"
+              },
+              "mean": 49.5,
+              "meanMax": 51.6,
+              "meanMin": 46.8
+            },
+            "precipitation": {
+              "total": 18.1,
+              "rainyDays": 4,
+              "dryDays": 6,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 10.8,
+                "date": "2026-12-02"
+              },
+              "averagePerDay": 1.81
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 29.3,
+                "date": "2026-12-01"
+              },
+              "maxGust": {
+                "value": 56.5,
+                "date": "2026-12-10"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 6
+              },
+              {
+                "category": "cloudy",
+                "days": 4
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:26.963Z",
+          "createdAt": "2026-12-19T15:41:26.968Z",
+          "updatedAt": "2026-12-19T15:41:26.968Z",
+          "integrity": "ok"
+        }
+      ],
+      "pagination": {
+        "page": 1,
+        "pageSize": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "hasNext": true,
+        "hasPrev": false
+      }
+    },
+    {
+      "items": [
+        {
+          "id": "16a13c8a-aa30-4d2e-b6cd-bd4dfcb25e91",
+          "location": {
+            "name": "Los Angeles",
+            "admin1": "California",
+            "country": "United States",
+            "latitude": 34.0522,
+            "longitude": -118.2437,
+            "timezone": "America/Los_Angeles"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-17",
+          "days": 5,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 13 Dec 2026 and 17 Dec 2026, temperatures ranged from 8.1°C to 25.0°C with an average of 15.4°C. No precipitation was recorded. The most recent 5 days are provisional model data and may be revised.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 8.1,
+                "date": "2026-12-14"
+              },
+              "max": {
+                "value": 25,
+                "date": "2026-12-16"
+              },
+              "mean": 15.4,
+              "meanMax": 23.8,
+              "meanMin": 8.6
+            },
+            "precipitation": {
+              "total": 0,
+              "rainyDays": 0,
+              "dryDays": 5,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 0,
+                "date": "2026-12-13"
+              },
+              "averagePerDay": 0
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 13.5,
+                "date": "2026-12-13"
+              },
+              "maxGust": {
+                "value": 20.9,
+                "date": "2026-12-14"
+              }
+            },
+            "conditions": [
+              {
+                "category": "clear",
+                "days": 5
+              }
+            ],
+            "provisionalDays": 5
+          },
+          "containsProvisionalData": true,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:26.433Z",
+          "createdAt": "2026-12-19T15:41:26.438Z",
+          "updatedAt": "2026-12-19T15:41:26.438Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "c22ffbf5-c67a-4349-8110-731195b81583",
+          "location": {
+            "name": "Los Angeles",
+            "admin1": "California",
+            "country": "United States",
+            "latitude": 34.0522,
+            "longitude": -118.2437,
+            "timezone": "America/Los_Angeles"
+          },
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-06",
+          "days": 4,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 3 Oct 2026 and 6 Oct 2026, temperatures ranged from 72.7°F to 103.1°F with an average of 87.1°F. No precipitation was recorded.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 72.7,
+                "date": "2026-10-03"
+              },
+              "max": {
+                "value": 103.1,
+                "date": "2026-10-03"
+              },
+              "mean": 87.1,
+              "meanMax": 101.7,
+              "meanMin": 73.9
+            },
+            "precipitation": {
+              "total": 0,
+              "rainyDays": 0,
+              "dryDays": 4,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 0,
+                "date": "2026-10-03"
+              },
+              "averagePerDay": 0
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 17.9,
+                "date": "2026-10-05"
+              },
+              "maxGust": {
+                "value": 40.3,
+                "date": "2026-10-05"
+              }
+            },
+            "conditions": [
+              {
+                "category": "clear",
+                "days": 2
+              },
+              {
+                "category": "cloudy",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:26.013Z",
+          "createdAt": "2026-12-19T15:41:26.018Z",
+          "updatedAt": "2026-12-19T15:41:26.018Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "7fca9df2-cc9f-4b45-bb93-02286424853c",
+          "location": {
+            "name": "Los Angeles",
+            "admin1": "California",
+            "country": "United States",
+            "latitude": 34.0522,
+            "longitude": -118.2437,
+            "timezone": "America/Los_Angeles"
+          },
+          "startDate": "2026-08-17",
+          "endDate": "2026-08-20",
+          "days": 4,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 17 Aug 2026 and 20 Aug 2026, temperatures ranged from 19.3°C to 33.9°C with an average of 25.8°C. No precipitation was recorded.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 19.3,
+                "date": "2026-08-17"
+              },
+              "max": {
+                "value": 33.9,
+                "date": "2026-08-19"
+              },
+              "mean": 25.8,
+              "meanMax": 32.7,
+              "meanMin": 20
+            },
+            "precipitation": {
+              "total": 0,
+              "rainyDays": 0,
+              "dryDays": 4,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 0,
+                "date": "2026-08-17"
+              },
+              "averagePerDay": 0
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 14.3,
+                "date": "2026-08-17"
+              },
+              "maxGust": {
+                "value": 36,
+                "date": "2026-08-17"
+              }
+            },
+            "conditions": [
+              {
+                "category": "cloudy",
+                "days": 4
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:25.473Z",
+          "createdAt": "2026-12-19T15:41:25.478Z",
+          "updatedAt": "2026-12-19T15:41:25.478Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "d97b280b-a771-4418-ab8c-dcbcf6009bcd",
+          "location": {
+            "name": "Los Angeles",
+            "admin1": "California",
+            "country": "United States",
+            "latitude": 34.0522,
+            "longitude": -118.2437,
+            "timezone": "America/Los_Angeles"
+          },
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-05",
+          "days": 5,
+          "unit": "fahrenheit",
+          "notes": "Planning notes",
+          "summary": "Between 1 Nov 2026 and 5 Nov 2026, temperatures ranged from 52.7°F to 80.4°F with an average of 64.4°F. Precipitation reached the rainy-day threshold on 1 of 5 days, totalling 9.6 mm, with the wettest day on 1 Nov 2026 (9.6 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 52.7,
+                "date": "2026-11-02"
+              },
+              "max": {
+                "value": 80.4,
+                "date": "2026-11-05"
+              },
+              "mean": 64.4,
+              "meanMax": 75.5,
+              "meanMin": 54.8
+            },
+            "precipitation": {
+              "total": 9.6,
+              "rainyDays": 1,
+              "dryDays": 4,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 9.6,
+                "date": "2026-11-01"
+              },
+              "averagePerDay": 1.92
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 21.4,
+                "date": "2026-11-01"
+              },
+              "maxGust": {
+                "value": 40.3,
+                "date": "2026-11-01"
+              }
+            },
+            "conditions": [
+              {
+                "category": "cloudy",
+                "days": 3
+              },
+              {
+                "category": "clear",
+                "days": 1
+              },
+              {
+                "category": "rain",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:24.943Z",
+          "createdAt": "2026-12-19T15:41:24.948Z",
+          "updatedAt": "2026-12-19T15:41:24.948Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "8ff94e6a-8e5d-4718-9bc8-1e6876622d12",
+          "location": {
+            "name": "Los Angeles",
+            "admin1": "California",
+            "country": "United States",
+            "latitude": 34.0522,
+            "longitude": -118.2437,
+            "timezone": "America/Los_Angeles"
+          },
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-10",
+          "days": 10,
+          "unit": "celsius",
+          "notes": "75% under_cloud",
+          "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 6.2°C to 25.3°C with an average of 14.2°C. Precipitation reached the rainy-day threshold on 2 of 10 days, totalling 101.7 mm, with the wettest day on 1 Dec 2026 (99.5 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 10,
+              "daysWithData": 10,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 6.2,
+                "date": "2026-12-08"
+              },
+              "max": {
+                "value": 25.3,
+                "date": "2026-12-10"
+              },
+              "mean": 14.2,
+              "meanMax": 20.3,
+              "meanMin": 9.2
+            },
+            "precipitation": {
+              "total": 101.7,
+              "rainyDays": 2,
+              "dryDays": 8,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 99.5,
+                "date": "2026-12-01"
+              },
+              "averagePerDay": 10.17
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 22.6,
+                "date": "2026-12-01"
+              },
+              "maxGust": {
+                "value": 48.6,
+                "date": "2026-12-01"
+              }
+            },
+            "conditions": [
+              {
+                "category": "clear",
+                "days": 5
+              },
+              {
+                "category": "cloudy",
+                "days": 2
+              },
+              {
+                "category": "drizzle",
+                "days": 2
+              },
+              {
+                "category": "rain",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:24.424Z",
+          "createdAt": "2026-12-19T15:41:24.429Z",
+          "updatedAt": "2026-12-19T15:41:24.429Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "05bb17a7-4479-4507-8de4-337867b250fe",
+          "location": {
+            "name": "Auckland",
+            "admin1": "Auckland",
+            "country": "New Zealand",
+            "latitude": -36.8485,
+            "longitude": 174.7633,
+            "timezone": "Pacific/Auckland"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-17",
+          "days": 5,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 13 Dec 2026 and 17 Dec 2026, temperatures ranged from 56.8°F to 75.6°F with an average of 66.0°F. Precipitation reached the rainy-day threshold on 1 of 5 days, totalling 6.9 mm, with the wettest day on 16 Dec 2026 (6.2 mm). The most recent 5 days are provisional model data and may be revised.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 56.8,
+                "date": "2026-12-14"
+              },
+              "max": {
+                "value": 75.6,
+                "date": "2026-12-15"
+              },
+              "mean": 66,
+              "meanMax": 73.4,
+              "meanMin": 59.6
+            },
+            "precipitation": {
+              "total": 6.9,
+              "rainyDays": 1,
+              "dryDays": 4,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 6.2,
+                "date": "2026-12-16"
+              },
+              "averagePerDay": 1.38
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 27.6,
+                "date": "2026-12-16"
+              },
+              "maxGust": {
+                "value": 60.5,
+                "date": "2026-12-16"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 3
+              },
+              {
+                "category": "cloudy",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 5
+          },
+          "containsProvisionalData": true,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:23.845Z",
+          "createdAt": "2026-12-19T15:41:23.850Z",
+          "updatedAt": "2026-12-19T15:41:23.850Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "5c788dac-9005-4197-af40-af3fff6fdf35",
+          "location": {
+            "name": "Auckland",
+            "admin1": "Auckland",
+            "country": "New Zealand",
+            "latitude": -36.8485,
+            "longitude": 174.7633,
+            "timezone": "Pacific/Auckland"
+          },
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-06",
+          "days": 4,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 3 Oct 2026 and 6 Oct 2026, temperatures ranged from 10.8°C to 16.4°C with an average of 13.4°C. Precipitation reached the rainy-day threshold on 1 of 4 days, totalling 4.8 mm, with the wettest day on 4 Oct 2026 (2.6 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 10.8,
+                "date": "2026-10-05"
+              },
+              "max": {
+                "value": 16.4,
+                "date": "2026-10-06"
+              },
+              "mean": 13.4,
+              "meanMax": 15.4,
+              "meanMin": 11.6
+            },
+            "precipitation": {
+              "total": 4.8,
+              "rainyDays": 1,
+              "dryDays": 3,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 2.6,
+                "date": "2026-10-04"
+              },
+              "averagePerDay": 1.2
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 29.3,
+                "date": "2026-10-04"
+              },
+              "maxGust": {
+                "value": 47.2,
+                "date": "2026-10-04"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 4
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:23.425Z",
+          "createdAt": "2026-12-19T15:41:23.431Z",
+          "updatedAt": "2026-12-19T15:41:23.431Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "b5033051-dae9-4802-9bb6-532ec0ca0d47",
+          "location": {
+            "name": "Auckland",
+            "admin1": "Auckland",
+            "country": "New Zealand",
+            "latitude": -36.8485,
+            "longitude": 174.7633,
+            "timezone": "Pacific/Auckland"
+          },
+          "startDate": "2026-08-17",
+          "endDate": "2026-08-20",
+          "days": 4,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 17 Aug 2026 and 20 Aug 2026, temperatures ranged from 43.2°F to 58.5°F with an average of 50.8°F. Precipitation reached the rainy-day threshold on 1 of 4 days, totalling 2.1 mm, with the wettest day on 17 Aug 2026 (2.1 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 43.2,
+                "date": "2026-08-20"
+              },
+              "max": {
+                "value": 58.5,
+                "date": "2026-08-20"
+              },
+              "mean": 50.8,
+              "meanMax": 55.7,
+              "meanMin": 45.6
+            },
+            "precipitation": {
+              "total": 2.1,
+              "rainyDays": 1,
+              "dryDays": 3,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 2.1,
+                "date": "2026-08-17"
+              },
+              "averagePerDay": 0.53
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 29.3,
+                "date": "2026-08-18"
+              },
+              "maxGust": {
+                "value": 47.2,
+                "date": "2026-08-18"
+              }
+            },
+            "conditions": [
+              {
+                "category": "cloudy",
+                "days": 2
+              },
+              {
+                "category": "clear",
+                "days": 1
+              },
+              {
+                "category": "drizzle",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:22.914Z",
+          "createdAt": "2026-12-19T15:41:22.920Z",
+          "updatedAt": "2026-12-19T15:41:22.920Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "3bffc657-1e9f-493b-8c7b-e61236db8c8d",
+          "location": {
+            "name": "Auckland",
+            "admin1": "Auckland",
+            "country": "New Zealand",
+            "latitude": -36.8485,
+            "longitude": 174.7633,
+            "timezone": "Pacific/Auckland"
+          },
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-05",
+          "days": 5,
+          "unit": "celsius",
+          "notes": "Planning notes",
+          "summary": "Between 1 Nov 2026 and 5 Nov 2026, temperatures ranged from 10.6°C to 20.4°C with an average of 16.8°C. Precipitation reached the rainy-day threshold on 2 of 5 days, totalling 5.8 mm, with the wettest day on 4 Nov 2026 (4.2 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 10.6,
+                "date": "2026-11-01"
+              },
+              "max": {
+                "value": 20.4,
+                "date": "2026-11-05"
+              },
+              "mean": 16.8,
+              "meanMax": 19.2,
+              "meanMin": 14.4
+            },
+            "precipitation": {
+              "total": 5.8,
+              "rainyDays": 2,
+              "dryDays": 3,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 4.2,
+                "date": "2026-11-04"
+              },
+              "averagePerDay": 1.16
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 24.8,
+                "date": "2026-11-03"
+              },
+              "maxGust": {
+                "value": 41.8,
+                "date": "2026-11-04"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 3
+              },
+              {
+                "category": "cloudy",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:21.993Z",
+          "createdAt": "2026-12-19T15:41:22.000Z",
+          "updatedAt": "2026-12-19T15:41:22.000Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "61e471e6-b8dc-43a8-a65b-6208e19f8d0b",
+          "location": {
+            "name": "Auckland",
+            "admin1": "Auckland",
+            "country": "New Zealand",
+            "latitude": -36.8485,
+            "longitude": 174.7633,
+            "timezone": "Pacific/Auckland"
+          },
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-10",
+          "days": 10,
+          "unit": "fahrenheit",
+          "notes": "75% under_cloud",
+          "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 58.1°F to 74.7°F with an average of 66.0°F. Precipitation reached the rainy-day threshold on 3 of 10 days, totalling 23.5 mm, with the wettest day on 1 Dec 2026 (19.8 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 10,
+              "daysWithData": 10,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 58.1,
+                "date": "2026-12-09"
+              },
+              "max": {
+                "value": 74.7,
+                "date": "2026-12-10"
+              },
+              "mean": 66,
+              "meanMax": 70.3,
+              "meanMin": 61.3
+            },
+            "precipitation": {
+              "total": 23.5,
+              "rainyDays": 3,
+              "dryDays": 7,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 19.8,
+                "date": "2026-12-01"
+              },
+              "averagePerDay": 2.35
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 38.6,
+                "date": "2026-12-10"
+              },
+              "maxGust": {
+                "value": 64.4,
+                "date": "2026-12-10"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 5
+              },
+              {
+                "category": "cloudy",
+                "days": 3
+              },
+              {
+                "category": "clear",
+                "days": 1
+              },
+              {
+                "category": "rain",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:21.484Z",
+          "createdAt": "2026-12-19T15:41:21.490Z",
+          "updatedAt": "2026-12-19T15:41:21.490Z",
+          "integrity": "ok"
+        }
+      ],
+      "pagination": {
+        "page": 2,
+        "pageSize": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "hasNext": true,
+        "hasPrev": true
+      }
+    },
+    {
+      "items": [
+        {
+          "id": "38383b3b-43ef-4c0d-a16b-fa594942d4ff",
+          "location": {
+            "name": "Colombo",
+            "admin1": "Western Province",
+            "country": "Sri Lanka",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-12-13",
+          "endDate": "2026-12-17",
+          "days": 5,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 13 Dec 2026 and 17 Dec 2026, temperatures ranged from 23.9°C to 31.7°C with an average of 26.6°C. Precipitation reached the rainy-day threshold on 3 of 5 days, totalling 31.9 mm, with the wettest day on 13 Dec 2026 (14 mm). The most recent 5 days are provisional model data and may be revised.",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 23.9,
+                "date": "2026-12-15"
+              },
+              "max": {
+                "value": 31.7,
+                "date": "2026-12-16"
+              },
+              "mean": 26.6,
+              "meanMax": 30.4,
+              "meanMin": 24.2
+            },
+            "precipitation": {
+              "total": 31.9,
+              "rainyDays": 3,
+              "dryDays": 2,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 14,
+                "date": "2026-12-13"
+              },
+              "averagePerDay": 6.38
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 17.7,
+                "date": "2026-12-16"
+              },
+              "maxGust": {
+                "value": 42.5,
+                "date": "2026-12-17"
+              }
+            },
+            "conditions": [
+              {
+                "category": "rain",
+                "days": 3
+              },
+              {
+                "category": "cloudy",
+                "days": 1
+              },
+              {
+                "category": "drizzle",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 5
+          },
+          "containsProvisionalData": true,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:20.955Z",
+          "createdAt": "2026-12-19T15:41:20.962Z",
+          "updatedAt": "2026-12-19T15:41:20.962Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "b165052e-169b-4e6a-9d75-1777e800a836",
+          "location": {
+            "name": "Colombo",
+            "admin1": "Western Province",
+            "country": "Sri Lanka",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-10-03",
+          "endDate": "2026-10-06",
+          "days": 4,
+          "unit": "fahrenheit",
+          "notes": null,
+          "summary": "Between 3 Oct 2026 and 6 Oct 2026, temperatures ranged from 75.6°F to 91.2°F with an average of 81.5°F. Precipitation reached the rainy-day threshold on 4 of 4 days, totalling 45.9 mm, with the wettest day on 5 Oct 2026 (30.5 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 75.6,
+                "date": "2026-10-03"
+              },
+              "max": {
+                "value": 91.2,
+                "date": "2026-10-06"
+              },
+              "mean": 81.5,
+              "meanMax": 89,
+              "meanMin": 76.5
+            },
+            "precipitation": {
+              "total": 45.9,
+              "rainyDays": 4,
+              "dryDays": 0,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 30.5,
+                "date": "2026-10-05"
+              },
+              "averagePerDay": 11.48
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 10.8,
+                "date": "2026-10-04"
+              },
+              "maxGust": {
+                "value": 28.4,
+                "date": "2026-10-04"
+              }
+            },
+            "conditions": [
+              {
+                "category": "rain",
+                "days": 3
+              },
+              {
+                "category": "drizzle",
+                "days": 1
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:19.854Z",
+          "createdAt": "2026-12-19T15:41:19.860Z",
+          "updatedAt": "2026-12-19T15:41:19.860Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "c7ca45cf-29ea-4c7b-9774-5d8d76c8de3c",
+          "location": {
+            "name": "Colombo",
+            "admin1": "Western Province",
+            "country": "Sri Lanka",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-08-17",
+          "endDate": "2026-08-20",
+          "days": 4,
+          "unit": "celsius",
+          "notes": null,
+          "summary": "Between 17 Aug 2026 and 20 Aug 2026, temperatures ranged from 25.5°C to 31.0°C with an average of 27.6°C. Precipitation reached the rainy-day threshold on 4 of 4 days, totalling 23.3 mm, with the wettest day on 17 Aug 2026 (8.3 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 4,
+              "daysWithData": 4,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 25.5,
+                "date": "2026-08-18"
+              },
+              "max": {
+                "value": 31,
+                "date": "2026-08-18"
+              },
+              "mean": 27.6,
+              "meanMax": 30.2,
+              "meanMin": 25.7
+            },
+            "precipitation": {
+              "total": 23.3,
+              "rainyDays": 4,
+              "dryDays": 0,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 8.3,
+                "date": "2026-08-17"
+              },
+              "averagePerDay": 5.83
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 20.1,
+                "date": "2026-08-20"
+              },
+              "maxGust": {
+                "value": 41.8,
+                "date": "2026-08-19"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 2
+              },
+              {
+                "category": "rain",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:19.344Z",
+          "createdAt": "2026-12-19T15:41:19.351Z",
+          "updatedAt": "2026-12-19T15:41:19.351Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "770ea67b-93f8-4cfb-a891-46f4af4b2d75",
+          "location": {
+            "name": "Colombo",
+            "admin1": "Western Province",
+            "country": "Sri Lanka",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-11-01",
+          "endDate": "2026-11-05",
+          "days": 5,
+          "unit": "fahrenheit",
+          "notes": "Planning notes",
+          "summary": "Between 1 Nov 2026 and 5 Nov 2026, temperatures ranged from 75.0°F to 90.1°F with an average of 81.1°F. Precipitation reached the rainy-day threshold on 5 of 5 days, totalling 21.6 mm, with the wettest day on 2 Nov 2026 (5.4 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 5,
+              "daysWithData": 5,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 75,
+                "date": "2026-11-05"
+              },
+              "max": {
+                "value": 90.1,
+                "date": "2026-11-02"
+              },
+              "mean": 81.1,
+              "meanMax": 88.6,
+              "meanMin": 76.1
+            },
+            "precipitation": {
+              "total": 21.6,
+              "rainyDays": 5,
+              "dryDays": 0,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 5.4,
+                "date": "2026-11-02"
+              },
+              "averagePerDay": 4.32
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 13,
+                "date": "2026-11-02"
+              },
+              "maxGust": {
+                "value": 27.4,
+                "date": "2026-11-05"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 3
+              },
+              {
+                "category": "rain",
+                "days": 2
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:18.584Z",
+          "createdAt": "2026-12-19T15:41:18.592Z",
+          "updatedAt": "2026-12-19T15:41:18.592Z",
+          "integrity": "ok"
+        },
+        {
+          "id": "30f89fab-fcb7-4636-9921-547fdff2c74c",
+          "location": {
+            "name": "Colombo",
+            "admin1": "Western Province",
+            "country": "Sri Lanka",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          },
+          "startDate": "2026-12-01",
+          "endDate": "2026-12-10",
+          "days": 10,
+          "unit": "celsius",
+          "notes": "75% under_cloud",
+          "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 24.0°C to 33.4°C with an average of 27.1°C. Precipitation reached the rainy-day threshold on 8 of 10 days, totalling 46.9 mm, with the wettest day on 3 Dec 2026 (10 mm).",
+          "stats": {
+            "coverage": {
+              "daysRequested": 10,
+              "daysWithData": 10,
+              "daysMissing": 0
+            },
+            "temperature": {
+              "min": {
+                "value": 24,
+                "date": "2026-12-01"
+              },
+              "max": {
+                "value": 33.4,
+                "date": "2026-12-01"
+              },
+              "mean": 27.1,
+              "meanMax": 30.1,
+              "meanMin": 25
+            },
+            "precipitation": {
+              "total": 46.9,
+              "rainyDays": 8,
+              "dryDays": 2,
+              "rainyDayThresholdMm": 1,
+              "wettestDay": {
+                "value": 10,
+                "date": "2026-12-03"
+              },
+              "averagePerDay": 4.69
+            },
+            "wind": {
+              "maxSpeed": {
+                "value": 26,
+                "date": "2026-12-08"
+              },
+              "maxGust": {
+                "value": 47.5,
+                "date": "2026-12-06"
+              }
+            },
+            "conditions": [
+              {
+                "category": "drizzle",
+                "days": 5
+              },
+              {
+                "category": "rain",
+                "days": 5
+              }
+            ],
+            "provisionalDays": 0
+          },
+          "containsProvisionalData": false,
+          "dataSource": "Open-Meteo",
+          "fetchedAt": "2026-12-19T15:41:17.469Z",
+          "createdAt": "2026-12-19T15:41:17.490Z",
+          "updatedAt": "2026-12-19T15:41:17.490Z",
+          "integrity": "ok"
+        }
+      ],
+      "pagination": {
+        "page": 3,
+        "pageSize": 10,
+        "totalItems": 25,
+        "totalPages": 3,
+        "hasNext": false,
+        "hasPrev": true
+      }
+    }
+  ],
+  "detail": {
+    "id": "30f89fab-fcb7-4636-9921-547fdff2c74c",
+    "location": {
+      "name": "Colombo",
+      "admin1": "Western Province",
+      "country": "Sri Lanka",
+      "latitude": 6.9271,
+      "longitude": 79.8612,
+      "timezone": "Asia/Colombo"
+    },
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-10",
+    "days": 10,
+    "unit": "celsius",
+    "notes": "75% under_cloud",
+    "summary": "Between 1 Dec 2026 and 10 Dec 2026, temperatures ranged from 24.0°C to 33.4°C with an average of 27.1°C. Precipitation reached the rainy-day threshold on 8 of 10 days, totalling 46.9 mm, with the wettest day on 3 Dec 2026 (10 mm).",
+    "stats": {
+      "coverage": {
+        "daysRequested": 10,
+        "daysWithData": 10,
+        "daysMissing": 0
+      },
+      "temperature": {
+        "min": {
+          "value": 24,
+          "date": "2026-12-01"
+        },
+        "max": {
+          "value": 33.4,
+          "date": "2026-12-01"
+        },
+        "mean": 27.1,
+        "meanMax": 30.1,
+        "meanMin": 25
+      },
+      "precipitation": {
+        "total": 46.9,
+        "rainyDays": 8,
+        "dryDays": 2,
+        "rainyDayThresholdMm": 1,
+        "wettestDay": {
+          "value": 10,
+          "date": "2026-12-03"
+        },
+        "averagePerDay": 4.69
+      },
+      "wind": {
+        "maxSpeed": {
+          "value": 26,
+          "date": "2026-12-08"
+        },
+        "maxGust": {
+          "value": 47.5,
+          "date": "2026-12-06"
+        }
+      },
+      "conditions": [
+        {
+          "category": "drizzle",
+          "days": 5
+        },
+        {
+          "category": "rain",
+          "days": 5
+        }
+      ],
+      "provisionalDays": 0
+    },
+    "containsProvisionalData": false,
+    "dataSource": "Open-Meteo",
+    "fetchedAt": "2026-12-19T15:41:17.469Z",
+    "createdAt": "2026-12-19T15:41:17.490Z",
+    "updatedAt": "2026-12-19T15:41:17.490Z",
+    "integrity": "ok",
+    "daily": [
+      {
+        "date": "2026-12-01",
+        "weekday": "Tue",
+        "temperatureMax": 33.4,
+        "temperatureMin": 24,
+        "temperatureMean": 28,
+        "feelsLikeMax": 39.3,
+        "feelsLikeMin": 27.2,
+        "precipitationSum": 0.3,
+        "rainSum": 0.3,
+        "snowfallSum": 0,
+        "precipitationHours": 2,
+        "windSpeedMax": 17.6,
+        "windGustsMax": 42.1,
+        "sunrise": "2026-12-01T06:06",
+        "sunset": "2026-12-01T17:51",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 51,
+          "label": "Light drizzle",
+          "description": "Light drizzle is falling.",
+          "category": "drizzle",
+          "icon": "drizzle",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-02",
+        "weekday": "Wed",
+        "temperatureMax": 30.8,
+        "temperatureMin": 25.1,
+        "temperatureMean": 27.1,
+        "feelsLikeMax": 37.5,
+        "feelsLikeMin": 29.3,
+        "precipitationSum": 8.7,
+        "rainSum": 8.7,
+        "snowfallSum": 0,
+        "precipitationHours": 9,
+        "windSpeedMax": 13.8,
+        "windGustsMax": 27,
+        "sunrise": "2026-12-02T06:07",
+        "sunset": "2026-12-02T17:51",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 63,
+          "label": "Moderate rain",
+          "description": "Moderate rain is falling.",
+          "category": "rain",
+          "icon": "rain",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-03",
+        "weekday": "Thu",
+        "temperatureMax": 32.3,
+        "temperatureMin": 25,
+        "temperatureMean": 27.5,
+        "feelsLikeMax": 39.6,
+        "feelsLikeMin": 29.3,
+        "precipitationSum": 10,
+        "rainSum": 10,
+        "snowfallSum": 0,
+        "precipitationHours": 11,
+        "windSpeedMax": 14.4,
+        "windGustsMax": 32.4,
+        "sunrise": "2026-12-03T06:07",
+        "sunset": "2026-12-03T17:52",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 63,
+          "label": "Moderate rain",
+          "description": "Moderate rain is falling.",
+          "category": "rain",
+          "icon": "rain",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-04",
+        "weekday": "Fri",
+        "temperatureMax": 31.8,
+        "temperatureMin": 24.9,
+        "temperatureMean": 27.9,
+        "feelsLikeMax": 37.6,
+        "feelsLikeMin": 29.7,
+        "precipitationSum": 0.4,
+        "rainSum": 0.4,
+        "snowfallSum": 0,
+        "precipitationHours": 1,
+        "windSpeedMax": 18,
+        "windGustsMax": 36.7,
+        "sunrise": "2026-12-04T06:07",
+        "sunset": "2026-12-04T17:52",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 51,
+          "label": "Light drizzle",
+          "description": "Light drizzle is falling.",
+          "category": "drizzle",
+          "icon": "drizzle",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-05",
+        "weekday": "Sat",
+        "temperatureMax": 30.7,
+        "temperatureMin": 25.8,
+        "temperatureMean": 27.5,
+        "feelsLikeMax": 35.9,
+        "feelsLikeMin": 29.9,
+        "precipitationSum": 3.9,
+        "rainSum": 3.9,
+        "snowfallSum": 0,
+        "precipitationHours": 3,
+        "windSpeedMax": 17.9,
+        "windGustsMax": 39.6,
+        "sunrise": "2026-12-05T06:08",
+        "sunset": "2026-12-05T17:52",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 63,
+          "label": "Moderate rain",
+          "description": "Moderate rain is falling.",
+          "category": "rain",
+          "icon": "rain",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-06",
+        "weekday": "Sun",
+        "temperatureMax": 28.8,
+        "temperatureMin": 25.4,
+        "temperatureMean": 26.7,
+        "feelsLikeMax": 32.2,
+        "feelsLikeMin": 29.2,
+        "precipitationSum": 4.3,
+        "rainSum": 4.3,
+        "snowfallSum": 0,
+        "precipitationHours": 15,
+        "windSpeedMax": 23.3,
+        "windGustsMax": 47.5,
+        "sunrise": "2026-12-06T06:08",
+        "sunset": "2026-12-06T17:53",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 55,
+          "label": "Dense drizzle",
+          "description": "Dense drizzle is falling.",
+          "category": "drizzle",
+          "icon": "drizzle",
+          "isPrecipitation": true,
+          "severity": 2
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-07",
+        "weekday": "Mon",
+        "temperatureMax": 26.7,
+        "temperatureMin": 25.1,
+        "temperatureMean": 25.9,
+        "feelsLikeMax": 30.6,
+        "feelsLikeMin": 28.3,
+        "precipitationSum": 8.4,
+        "rainSum": 8.4,
+        "snowfallSum": 0,
+        "precipitationHours": 18,
+        "windSpeedMax": 20.4,
+        "windGustsMax": 44.3,
+        "sunrise": "2026-12-07T06:09",
+        "sunset": "2026-12-07T17:53",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 61,
+          "label": "Light rain",
+          "description": "Light rain is falling.",
+          "category": "rain",
+          "icon": "rain",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-08",
+        "weekday": "Tue",
+        "temperatureMax": 27.5,
+        "temperatureMin": 25.3,
+        "temperatureMean": 26.2,
+        "feelsLikeMax": 31.6,
+        "feelsLikeMin": 28.9,
+        "precipitationSum": 3.5,
+        "rainSum": 3.5,
+        "snowfallSum": 0,
+        "precipitationHours": 15,
+        "windSpeedMax": 26,
+        "windGustsMax": 45.7,
+        "sunrise": "2026-12-08T06:09",
+        "sunset": "2026-12-08T17:53",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 53,
+          "label": "Moderate drizzle",
+          "description": "Moderate drizzle is falling.",
+          "category": "drizzle",
+          "icon": "drizzle",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-09",
+        "weekday": "Wed",
+        "temperatureMax": 28.9,
+        "temperatureMin": 25.2,
+        "temperatureMean": 26.8,
+        "feelsLikeMax": 33.8,
+        "feelsLikeMin": 28.8,
+        "precipitationSum": 3.7,
+        "rainSum": 3.7,
+        "snowfallSum": 0,
+        "precipitationHours": 8,
+        "windSpeedMax": 17.2,
+        "windGustsMax": 34.2,
+        "sunrise": "2026-12-09T06:10",
+        "sunset": "2026-12-09T17:54",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 61,
+          "label": "Light rain",
+          "description": "Light rain is falling.",
+          "category": "rain",
+          "icon": "rain",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      },
+      {
+        "date": "2026-12-10",
+        "weekday": "Thu",
+        "temperatureMax": 30,
+        "temperatureMin": 24.6,
+        "temperatureMean": 27.1,
+        "feelsLikeMax": 35.1,
+        "feelsLikeMin": 28,
+        "precipitationSum": 3.7,
+        "rainSum": 3.7,
+        "snowfallSum": 0,
+        "precipitationHours": 14,
+        "windSpeedMax": 16.1,
+        "windGustsMax": 43.6,
+        "sunrise": "2026-12-10T06:10",
+        "sunset": "2026-12-10T17:54",
+        "daylightHours": 11.7,
+        "condition": {
+          "code": 53,
+          "label": "Moderate drizzle",
+          "description": "Moderate drizzle is falling.",
+          "category": "drizzle",
+          "icon": "drizzle",
+          "isPrecipitation": true,
+          "severity": 1
+        },
+        "origin": "archive",
+        "provisional": false
+      }
+    ],
+    "units": {
+      "temperature": "°C",
+      "wind": "km/h",
+      "precipitation": "mm",
+      "pressure": "hPa",
+      "visibility": "km",
+      "snowfall": "cm"
+    }
+  }
+}

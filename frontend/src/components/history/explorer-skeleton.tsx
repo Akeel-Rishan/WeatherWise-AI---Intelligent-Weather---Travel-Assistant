@@ -19,10 +19,12 @@ export function ExplorerSkeleton({
   withForm = false,
   visible = true,
   rows = 15,
+  withHeader = true,
 }: {
   withForm?: boolean;
   visible?: boolean;
   rows?: number;
+  withHeader?: boolean;
 }) {
   return (
     <section
@@ -46,9 +48,11 @@ export function ExplorerSkeleton({
           <SkeletonBlock className="h-3 w-24" />
         </Card>
       )}
-      <Card className={cn(resultsHeaderSize, 'justify-center rounded-2xl p-4 sm:p-5')}>
-        <SkeletonText widths={['w-36', 'w-52', 'w-32']} />
-      </Card>
+      {withHeader && (
+        <Card className={cn(resultsHeaderSize, 'justify-center rounded-2xl p-4 sm:p-5')}>
+          <SkeletonText widths={['w-36', 'w-52', 'w-32']} />
+        </Card>
+      )}
       <Card className={cn(summarySize, 'justify-center rounded-2xl p-4 sm:p-5')}>
         <SkeletonText widths={['w-full', 'w-3/4']} />
       </Card>

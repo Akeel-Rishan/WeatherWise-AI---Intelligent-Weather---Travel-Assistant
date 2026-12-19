@@ -13,6 +13,7 @@ import { ForecastSection } from '@/components/forecast/forecast-section';
 import { ForecastSkeleton } from '@/components/forecast/forecast-skeleton';
 import { ExplorerResults } from '@/components/history/explorer-results';
 import { ExplorerSkeleton } from '@/components/history/explorer-skeleton';
+import { SavedHistoryPlayground } from '@/components/history/saved/saved-history-playground';
 import { AppShell } from '@/components/layout/app-shell';
 import {
   LocationChipSkeleton,
@@ -197,6 +198,7 @@ export function StatePlayground() {
             saveDisabled
           />
         </section>
+        <SavedHistoryPlayground />
       </div>
     </AppShell>
   );

@@ -1,4 +1,5 @@
 import type { TemperatureUnit } from '@/stores/settings-store';
+import type { ListParams } from '@/lib/history/list-params';
 
 export const queryKeys = {
   backendHealth: ['backend-health'],
@@ -20,8 +21,10 @@ export const historicalKeys = {
 
 export const historyKeys = {
   all: ['history'] as const,
-  list: (filters?: Readonly<Record<string, string | number>>) =>
-    ['history', 'list', filters] as const,
+  lists: ['history', 'list'] as const,
+  list: (filters: ListParams) => ['history', 'list', filters] as const,
+  detail: (id: string) => ['history', 'detail', id] as const,
+  mutation: (id: string) => ['history', 'detail', id, 'mutation'] as const,
 };
 export const weatherKeys = {
   overview: (

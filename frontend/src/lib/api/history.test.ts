@@ -1,9 +1,18 @@
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { historicalColombo, savedHistory } from '@/test/fixtures/historical/fixtures';
+import { savedColombo, savedPages } from '@/test/fixtures/history/fixtures';
+import { defaultListParams } from '@/lib/history/list-params';
 
 import { getHistoricalWeather } from './historical';
-import { createSavedRecord } from './history';
+import {
+  createSavedRecord,
+  deleteSavedRecord,
+  getSavedRecord,
+  listSavedRecords,
+  refreshSavedRecord,
+  updateSavedRecord,
+} from './history';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -71,5 +80,29 @@ it('POSTs JSON and preserves the duplicate record ID from the error envelope', a
   await expect(createSavedRecord(record)).rejects.toMatchObject({
     status: 409,
     details: { existingId: savedHistory.id },
+  });
+});
+
+it('validates all management responses and encodes literal search characters', async () => {
+  const fetch = vi.fn<typeof globalThis.fetch>();
+  const changed = { ...savedColombo, notes: null };
+  const removed = { id: savedColombo.id, deleted: true };
+  for (const data of [savedPages[0], savedColombo, changed, savedColombo, removed, { bad: true }]) {
+    fetch.mockResolvedValueOnce(Response.json({ success: true, data }));
+  }
+  vi.stubGlobal('fetch', fetch);
+  await expect(listSavedRecords({ ...defaultListParams, q: '%_' })).resolves.toEqual(savedPages[0]);
+  expect(fetch.mock.calls[0][0]).toMatch(/q=%25_/);
+  await expect(getSavedRecord(savedColombo.id)).resolves.toEqual(savedColombo);
+  await expect(updateSavedRecord(savedColombo.id, { notes: null })).resolves.toEqual(changed);
+  expect(fetch.mock.calls[2][1]).toMatchObject({ method: 'PATCH', body: '{"notes":null}' });
+  await expect(refreshSavedRecord(savedColombo.id)).resolves.toEqual(savedColombo);
+  expect(fetch.mock.calls[3][0]).toMatch(/\/refresh$/);
+  expect(fetch.mock.calls[3][1]).toMatchObject({ method: 'POST' });
+  await expect(deleteSavedRecord(savedColombo.id)).resolves.toEqual(removed);
+  expect(fetch.mock.calls[4][1]).toMatchObject({ method: 'DELETE' });
+  await expect(getSavedRecord(savedColombo.id)).rejects.toMatchObject({
+    code: 'INVALID_RESPONSE',
+    message: 'Unexpected response from server',
   });
 });

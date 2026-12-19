@@ -1,20 +1,16 @@
 import type { Ref } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
 import { LastUpdated } from '@/components/weather/last-updated';
 import { cn } from '@/lib/utils';
 import type { HistoricalWeatherResult } from '@/types/historical';
 import type { Location } from '@/types/location';
 
-import { DataQualityNotices } from './data-quality-notices';
 import { ExplorerEmptyState } from './explorer-empty-state';
-import { HistoricalCharts } from './historical-charts';
-import { HistoricalDataTable } from './historical-data-table';
-import { resultsStack, summarySize } from './history-layout';
+import { HistoricalReadings } from './historical-readings';
+import { resultsStack } from './history-layout';
 import { ResultsHeader } from './results-header';
 import { SaveRecordButton } from './save-record-button';
-import { StatsCards } from './stats-cards';
 
 export function ExplorerResults({
   result,
@@ -60,20 +56,7 @@ export function ExplorerResults({
           />
         }
       />
-      <Card
-        className={cn(summarySize, 'justify-center gap-1.5 rounded-2xl bg-accent/45 p-4 sm:p-5')}
-      >
-        <h3 className="text-sm font-semibold">Weather summary</h3>
-        <p className="text-sm leading-relaxed text-content-muted">{result.summary}</p>
-        {/* The AI summary can be added here when that feature is available. */}
-      </Card>
-      <DataQualityNotices result={result} />
-      <StatsCards stats={result.stats} units={result.units} />
-      <HistoricalCharts key={dateKey} result={result} />
-      <Card className="min-w-0 gap-3 rounded-2xl p-4 sm:p-5">
-        <h3 className="font-semibold">Daily records</h3>
-        <HistoricalDataTable key={dateKey} daily={result.daily} units={result.units} />
-      </Card>
+      <HistoricalReadings key={dateKey} result={result} />
       <footer className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 border-t pt-2 text-xs text-content-muted">
         <a
           href="https://open-meteo.com/"

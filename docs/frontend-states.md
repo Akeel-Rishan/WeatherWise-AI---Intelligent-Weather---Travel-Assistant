@@ -1,0 +1,20 @@
+# Frontend states
+
+The Weather History Explorer and Saved records use the shared error card, retry control, offline banner, delayed skeleton, and live region. The saved-records views preserve the unit of each stored response.
+
+| State                         | Saved records                                                               | Saved record detail                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| First request                 | Reserved table or card skeleton appears after the loading delay             | A cached list summary fills the header while a skeleton reserves room for the readings |
+| Search, sort, or page request | Previous rows remain visible with reduced opacity and `aria-busy`           | The current record stays visible while it refreshes                                    |
+| Error without data            | Retry card, including a throttle cooldown and Clear filters when applicable | Retry card or the dedicated not-found state for unknown or malformed IDs               |
+| Error with data               | Existing rows stay visible with the shared refresh-failure banner           | Saved weather stays visible with the shared refresh-failure banner                     |
+| Offline                       | Loaded rows remain available and write actions are disabled                 | Loaded readings remain available and write actions are disabled                        |
+| Empty                         | Separate messages for an empty collection and no filter matches             | A valid, readable record without measurements uses the shared Explorer empty state     |
+| Degraded                      | Needs refresh badge when the API marks the summary degraded                 | Refresh notice replaces the unreadable weather charts and daily table                  |
+| Write pending                 | The affected row is dimmed and marked busy                                  | The current record stays on screen while the write runs                                |
+
+The Saved records URL carries the search, filters, sort, page size and page. Default values are omitted. Search settles after 300 ms. Search, filter, sort, page-size changes and page corrections replace the current entry. Explicit page navigation pushes an entry so Back and Forward can revisit pages. A settled page change scrolls to and focuses the list heading once. The list stores its query in the current tab’s session storage for the detail view’s back link.
+
+Desktop headers sort Location, Date range and Saved. Date range sorts by start date by default. The sort selector is available at every width and also offers end date and last updated in both directions. The active date or timestamp header reflects the selected sort.
+
+The live region announces “1 record found”, “N records found”, “No records found” or “Page X of Y” after the new result settles.

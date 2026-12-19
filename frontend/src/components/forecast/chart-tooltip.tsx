@@ -21,7 +21,7 @@ export function ChartTooltip({
     tab === 'rain'
       ? [
           ['Rain chance', formatPercent(probability)],
-          ['Precipitation', formatPrecipitation(amount)],
+          ['Precipitation', formatPrecipitation(amount, units.precipitation)],
         ]
       : 'time' in row
         ? [

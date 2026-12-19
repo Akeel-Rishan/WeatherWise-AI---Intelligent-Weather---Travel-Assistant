@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { focusLocationSearch } from '@/lib/focus-location-search';
 import { getCountryFlagEmoji, secondaryLabel } from '@/lib/format-location';
 import type { Location } from '@/types/location';
+import { locationChipClass } from './location-search-skeleton';
 
 export function SelectedLocationBadge({ location }: { location: Location }) {
   const flag = getCountryFlagEmoji(location.countryCode);
@@ -14,7 +15,7 @@ export function SelectedLocationBadge({ location }: { location: Location }) {
     <Button
       type="button"
       variant="secondary"
-      className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left"
+      className={locationChipClass}
       onClick={focusLocationSearch}
       title={location.displayName}
       aria-label={`Search locations. Selected: ${location.displayName}`}

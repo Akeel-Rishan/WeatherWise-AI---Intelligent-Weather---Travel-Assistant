@@ -38,7 +38,7 @@ export function getChartReading(
     summary.peakRainProbability &&
       `Peak rain chance ${formatPercent(summary.peakRainProbability.value)} ${range === 'daily' ? 'on' : 'around'} ${summary.peakRainProbability.label}`,
     summary.totalPrecipitation !== null &&
-      `${formatPrecipitation(summary.totalPrecipitation)} ${availableAmounts ? 'expected' : 'across available readings'}`,
+      `${formatPrecipitation(summary.totalPrecipitation, units.precipitation)} ${availableAmounts ? 'expected' : 'across available readings'}`,
   ].filter(Boolean);
   const temperatureDetails =
     summary.minTemp === null && summary.maxTemp === null

@@ -1,15 +1,20 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { LoaderCircle, Search } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { Input } from '@/components/ui/input';
 import { Kbd } from '@/components/ui/kbd';
-import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorState } from '@/components/feedback/error-state';
+import { useAnnounce } from '@/components/feedback/live-region';
+import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
 import { popularLocations } from '@/config/popular-locations';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useLocationSearch } from '@/hooks/use-location-search';
+import { useOnlineStatus } from '@/hooks/use-online-status';
+import { normalizeError } from '@/lib/errors';
 import { topbarLocationSearchId } from '@/lib/focus-location-search';
 import {
   locationToastName,
@@ -24,8 +29,8 @@ import type { Location } from '@/types/location';
 import { GeolocateButton } from './geolocate-button';
 import { LocationAttribution } from './location-attribution';
 import { LocationEmptyState } from './location-empty-state';
-import { LocationErrorState, locationErrorMessage } from './location-error-state';
 import { LocationResultsList, type LocationSection } from './location-results-list';
+import { LocationRowsSkeleton } from './location-search-skeleton';
 
 type LocationSearchProps = {
   variant: 'topbar' | 'inline';
@@ -36,7 +41,19 @@ type LocationSearchProps = {
   showGeolocate?: boolean;
 };
 
-export function LocationSearch({
+export function LocationSearch(props: LocationSearchProps) {
+  const client = useQueryClient();
+  return (
+    <SectionErrorBoundary
+      label="location search"
+      onReset={() => void client.invalidateQueries({ queryKey: ['locations'] })}
+    >
+      <LocationSearchPanel {...props} />
+    </SectionErrorBoundary>
+  );
+}
+
+function LocationSearchPanel({
   variant,
   onSelect,
   autoFocus = false,
@@ -63,6 +80,12 @@ export function LocationSearch({
   const query = normalizeLocationQuery(value);
   const coordinates = looksLikeCoordinates(query);
   const lookup = useLocationSearch(value, { enabled: open, submittedQuery });
+  const online = useOnlineStatus();
+  const announceStatus = useAnnounce();
+  const [manualError, setManualError] = useState<{ query: string; error: Error } | null>(null);
+  const error = lookup.error ?? (manualError?.query === query ? manualError.error : null);
+  const shownError =
+    open && query.length >= 2 && (!online || error) ? normalizeError(error, online) : null;
   const canSubmit = query.length >= 3 && !coordinates && submittedQuery !== query.toLowerCase();
   const showIdle = query.length === 0;
   const showRecent = showIdle && hydrated && showRecents && recentLocations.length > 0;
@@ -78,12 +101,14 @@ export function LocationSearch({
     open && !lookup.isPrevious && options[activeIndex]
       ? `${listId}-option-${activeIndex}`
       : undefined;
-  const announce = !open
+  const announcement = !open
     ? ''
-    : lookup.isFetching
-      ? 'Searching…'
-      : lookup.isError
-        ? locationErrorMessage(lookup.error)
+    : shownError
+      ? online
+        ? `${shownError.title}. ${shownError.message}`
+        : ''
+      : lookup.isFetching
+        ? 'Searching…'
         : selectionPrompt
           ? 'Select a location'
           : options.length
@@ -91,6 +116,10 @@ export function LocationSearch({
             : lookup.isEmpty
               ? 'No results'
               : '';
+
+  useEffect(() => {
+    if (announcement) announceStatus(announcement);
+  }, [announcement, announceStatus]);
 
   useEffect(() => {
     if (!open) return;
@@ -163,8 +192,11 @@ export function LocationSearch({
   }
 
   function retry() {
-    input.current?.focus();
-    void lookup.retry();
+    const held = error ? { query, error } : null;
+    if (held) setManualError(held);
+    void lookup.retry().finally(() => {
+      if (held) setManualError((current) => (current === held ? null : current));
+    });
   }
 
   function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -209,7 +241,6 @@ export function LocationSearch({
         return;
       }
       if (options[activeIndex]) choose(options[activeIndex]);
-      else if (lookup.isRateLimitDismissed) retry();
       else if (options.length === 1) choose(options[0]);
       else if (options.length > 1) {
         setActiveIndex(0);
@@ -288,9 +319,6 @@ export function LocationSearch({
           )
         )}
       </div>
-      <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {announce}
-      </div>
       <div
         data-open={open}
         aria-hidden={!open}
@@ -327,31 +355,20 @@ export function LocationSearch({
             Enter at least 2 characters to search.
           </p>
         )}
-        {lookup.isFetching && lookup.results.length === 0 && (
-          <div aria-hidden="true" data-testid="location-search-skeleton" className="grid gap-1">
-            {[0, 1, 2].map((row) => (
-              <div key={row} className="flex h-12 items-center gap-3 px-2.5">
-                <Skeleton className="size-6 rounded-full" />
-                <div className="grid flex-1 gap-1.5">
-                  <Skeleton className="h-2.5 w-2/5" />
-                  <Skeleton className="h-2 w-1/3" />
-                </div>
-              </div>
-            ))}
-          </div>
+        {online && !shownError && lookup.isFetching && lookup.results.length === 0 && (
+          <LocationRowsSkeleton />
         )}
-        {lookup.isError && <LocationErrorState error={lookup.error} onRetry={retry} />}
-        {lookup.isEmpty && (
+        {shownError && (
+          <ErrorState
+            variant="inline"
+            titleLevel="h3"
+            error={shownError}
+            onRetry={retry}
+            isRetrying={lookup.isFetching}
+          />
+        )}
+        {!shownError && lookup.isEmpty && (
           <LocationEmptyState query={query} onSearchAll={canSubmit ? submitSearch : undefined} />
-        )}
-        {lookup.isRateLimitDismissed && !lookup.isFetching && (
-          <button
-            type="button"
-            className="min-h-11 rounded-lg px-3 text-sm font-medium text-brand-text hover:bg-accent"
-            onClick={retry}
-          >
-            Search again
-          </button>
         )}
         {lookup.isStale && (
           <p className="px-2.5 py-2 text-xs text-content-muted">Showing saved results</p>

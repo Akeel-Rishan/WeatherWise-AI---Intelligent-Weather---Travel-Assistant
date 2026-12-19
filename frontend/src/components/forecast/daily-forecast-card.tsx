@@ -1,4 +1,5 @@
 import { Droplet, Sun } from 'lucide-react';
+import { useId } from 'react';
 
 import { WeatherIcon } from '@/components/weather/weather-icon';
 import { formatPercent, formatPrecipitation, formatTemp } from '@/lib/format-weather';
@@ -13,21 +14,23 @@ export function DailyForecastCard({
   day,
   today,
   range,
-  unit,
+  units,
   selected,
   onSelect,
 }: {
   day: DailyForecastItem;
   today: string;
   range: ReturnType<typeof getWeekRange>;
-  unit: WeatherUnits['temperature'];
+  units: WeatherUnits;
   selected: boolean;
   onSelect: (date: string) => void;
 }) {
+  const description = useId();
   const label = getRelativeDayLabel(day.date, today);
-  const high = formatTemp(day.temperatureMax, { unitSymbol: unit });
-  const low = formatTemp(day.temperatureMin, { unitSymbol: unit });
+  const high = formatTemp(day.temperatureMax, { unitSymbol: units.temperature, withUnit: true });
+  const low = formatTemp(day.temperatureMin, { unitSymbol: units.temperature, withUnit: true });
   const rain = formatPercent(day.precipitationProbabilityMax);
+  const precipitation = formatPrecipitation(day.precipitationSum, units.precipitation);
   const rangeBar = getRangeBarPosition(
     day.temperatureMin,
     day.temperatureMax,
@@ -40,7 +43,7 @@ export function DailyForecastCard({
     <button
       type="button"
       aria-pressed={selected}
-      aria-label={`${label}, ${date}, ${day.condition.label}, high ${high}, low ${low}, rain ${rain}${highUv ? ', high UV' : ''}`}
+      aria-describedby={description}
       data-forecast-date={day.date}
       onClick={() => onSelect(day.date)}
       className={cn(
@@ -51,6 +54,9 @@ export function DailyForecastCard({
           : 'bg-card hover:bg-secondary/65 active:bg-accent/55',
       )}
     >
+      <span id={description} hidden>
+        {`Rain chance ${rain === '—' ? 'unavailable' : rain}. High ${high}. Low ${low}.`}
+      </span>
       <span className="block min-w-0">
         <span className="block truncate text-xs font-semibold sm:text-sm">{label}</span>
         <time dateTime={day.date} className="block text-xs text-content-muted">
@@ -77,7 +83,7 @@ export function DailyForecastCard({
           {rain}
         </span>
         <span className="block truncate text-[0.625rem] text-content-muted tabular-nums sm:text-xs">
-          {formatPrecipitation(day.precipitationSum)}
+          {precipitation}
         </span>
       </span>
       <span className="grid min-w-0 gap-1 text-right sm:text-left">

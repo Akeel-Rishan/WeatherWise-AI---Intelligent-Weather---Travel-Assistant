@@ -11,6 +11,7 @@ import {
   getWeekdayName,
   isMidnightHour,
 } from '@/lib/local-time';
+import type { AppErrorView } from '@/lib/errors';
 import { cn } from '@/lib/utils';
 import type { HourlyForecastItem, WeatherUnits } from '@/types/weather';
 
@@ -49,6 +50,7 @@ export function HourlyTimeline({
   pending = false,
   loading = false,
   error,
+  retrying = false,
   onRetry,
   onClear,
 }: {
@@ -58,7 +60,8 @@ export function HourlyTimeline({
   timeZone: string;
   pending?: boolean;
   loading?: boolean;
-  error?: string;
+  error?: AppErrorView;
+  retrying?: boolean;
   onRetry: () => void;
   onClear: () => void;
 }) {
@@ -162,18 +165,19 @@ export function HourlyTimeline({
         </div>
       </div>
       {loading ? (
-        <div role="status" aria-label="Loading hourly forecast">
+        <div aria-label="Loading hourly forecast">
+          <span className="sr-only">Loading hourly forecast</span>
           <TimelineTrackSkeleton />
         </div>
       ) : error ? (
-        <div className="grid h-36 content-center justify-items-start gap-1.5 px-1">
-          <p role="alert" className="text-sm text-content-muted">
-            {error}
-          </p>
-          <Button type="button" variant="outline" onClick={onRetry} className="min-h-10">
-            Retry
-          </Button>
-        </div>
+        <ErrorState
+          variant="inline"
+          className="min-h-36 flex-wrap content-center"
+          titleLevel="h3"
+          error={error}
+          onRetry={onRetry}
+          isRetrying={retrying}
+        />
       ) : !hasHours ? (
         <p className="flex h-36 items-center px-1 text-sm text-content-muted">
           There are no hourly readings for this period.
@@ -218,3 +222,4 @@ export function HourlyTimeline({
     </ForecastPanel>
   );
 }
+import { ErrorState } from '@/components/feedback/error-state';

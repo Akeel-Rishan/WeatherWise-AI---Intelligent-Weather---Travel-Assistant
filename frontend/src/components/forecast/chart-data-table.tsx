@@ -70,7 +70,7 @@ export function ChartDataTable({
               const values = [
                 ...temperatures,
                 formatPercent(probability),
-                formatPrecipitation(amount),
+                formatPrecipitation(amount, units.precipitation),
               ];
               return (
                 <tr key={key}>

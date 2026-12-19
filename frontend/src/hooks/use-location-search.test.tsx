@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { popularLocations } from '@/config/popular-locations';
 import { searchLocations } from '@/lib/api/locations';
+import { shouldRetryQuery } from '@/lib/query-client';
 import { ApiError } from '@/types/api';
 
 import { useDebouncedValue } from './use-debounced-value';
@@ -32,7 +33,9 @@ async function advance(ms: number) {
 
 beforeEach(() => {
   vi.useFakeTimers();
-  client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+  client = new QueryClient({
+    defaultOptions: { queries: { retry: shouldRetryQuery, retryDelay: 1000, gcTime: Infinity } },
+  });
   search.mockReset();
 });
 afterEach(() => {
@@ -106,7 +109,7 @@ it('keeps past results while loading and does not retry a validation response', 
   expect(search).toHaveBeenCalledTimes(2);
 });
 
-it('retries a transient error once and clears a rate-limit message after ten seconds', async () => {
+it('retries a transient error and retains a rate-limit error for the shared cooldown', async () => {
   search.mockRejectedValueOnce(
     new ApiError({ code: 'UPSTREAM_TIMEOUT', message: 'Timed out' }, 504),
   );
@@ -118,6 +121,6 @@ it('retries a transient error once and clears a rate-limit message after ten sec
   expect(search).toHaveBeenCalledTimes(2);
   expect(result.current.isError).toBe(true);
   await advance(10_000);
-  expect(result.current).toMatchObject({ isError: false, isRateLimitDismissed: true });
+  expect(result.current).toMatchObject({ isError: true, error: { status: 429 } });
   expect(search).toHaveBeenCalledTimes(2);
 });

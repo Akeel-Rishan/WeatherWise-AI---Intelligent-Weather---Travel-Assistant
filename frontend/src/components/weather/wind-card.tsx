@@ -5,6 +5,7 @@ import { formatWeatherNumber, formatWind } from '@/lib/format-weather';
 import type { CurrentWeather, WeatherUnits } from '@/types/weather';
 
 import { StatCard } from './stat-card';
+import { statWideClass } from './weather-layout';
 
 const directions = {
   N: 'north',
@@ -92,7 +93,7 @@ export function WindCard({
         </>
       }
       aside={<WindCompass wind={wind} unit={unit} />}
-      className="md:col-span-2"
+      className={statWideClass}
       tooltip="Wind speed and gusts are measured 10 meters above the ground. The arrow shows the direction the air is moving."
     />
   );

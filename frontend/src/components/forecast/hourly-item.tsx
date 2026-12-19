@@ -3,7 +3,7 @@ import { Droplet } from 'lucide-react';
 import { WeatherIcon } from '@/components/weather/weather-icon';
 import { formatHourLabel, formatShortDate, getWeekdayName } from '@/lib/local-time';
 import { cn } from '@/lib/utils';
-import { formatPercent, formatTemp, formatWeatherNumber } from '@/lib/format-weather';
+import { formatPercent, formatTemp } from '@/lib/format-weather';
 import type { HourlyForecastItem, WeatherUnits } from '@/types/weather';
 
 import { hourlyItemClass } from './forecast-layout';
@@ -25,7 +25,7 @@ export function HourlyItem({
   const spokenTemp =
     hour.temperature === null
       ? 'temperature unavailable'
-      : `${formatWeatherNumber(hour.temperature)} degrees`;
+      : formatTemp(hour.temperature, { unitSymbol: unit, withUnit: true });
   const spokenRain =
     hour.precipitationProbability === null
       ? 'rain chance unavailable'
@@ -67,7 +67,7 @@ export function HourlyItem({
         className="my-1 text-brand-text"
       />
       <span className="text-base leading-5 font-semibold tabular-nums">
-        {formatTemp(hour.temperature, { unitSymbol: unit })}
+        {formatTemp(hour.temperature, { unitSymbol: unit, withUnit: true })}
       </span>
       <span className="my-1 flex items-center gap-1 text-xs leading-4 text-content-muted tabular-nums">
         <Droplet aria-hidden="true" className="size-3 shrink-0 text-weather-rain" />

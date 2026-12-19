@@ -1,21 +1,21 @@
+import { useId } from 'react';
+
 import { Skeleton } from '@/components/ui/skeleton';
 
 import { ChartPanelSkeleton } from './chart-skeleton';
 import { DailyCardsSkeleton } from './daily-forecast-cards';
-import { ForecastPanel, forecastHeadingId, timelineHeaderClass } from './forecast-layout';
+import { ForecastPanel, timelineHeaderClass } from './forecast-layout';
 import { TimelineTrackSkeleton } from './hourly-timeline';
 
 export function ForecastSkeleton() {
+  const headingId = useId();
   return (
-    <section
-      aria-labelledby={forecastHeadingId}
-      aria-busy="true"
-      className="grid min-w-0 gap-3 sm:gap-4"
-    >
-      <h2 id={forecastHeadingId} className="text-lg font-semibold">
+    <section aria-labelledby={headingId} aria-busy="true" className="grid min-w-0 gap-3 sm:gap-4">
+      <h2 id={headingId} className="text-lg font-semibold">
         Forecast
       </h2>
-      <div role="status" aria-label="Loading forecast" className="grid min-w-0 gap-3 sm:gap-4">
+      <span className="sr-only">Loading forecast</span>
+      <div aria-hidden="true" className="grid min-w-0 gap-3 sm:gap-4">
         <ForecastPanel aria-hidden="true">
           <div className={timelineHeaderClass}>
             <Skeleton className="h-4 w-28" />

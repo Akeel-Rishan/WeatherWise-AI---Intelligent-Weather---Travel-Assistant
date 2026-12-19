@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { popularLocations } from '@/config/popular-locations';
 import { getWeatherOverview } from '@/lib/api/weather';
 import { weatherKeys } from '@/lib/query-keys';
+import { shouldRetryQuery } from '@/lib/query-client';
 import { useSettingsStore } from '@/stores/settings-store';
 import { colomboFahrenheit, colomboWeather } from '@/test/fixtures/weather/fixtures';
 import { ApiError } from '@/types/api';
@@ -26,9 +27,11 @@ function Wrapper({ children }: { children: ReactNode }) {
 }
 
 beforeEach(() => {
-  useSettingsStore.getState().reset();
+  useSettingsStore.getState().setTemperatureUnit('celsius');
   getOverview.mockReset();
-  client = new QueryClient({ defaultOptions: { queries: { retryDelay: 0, gcTime: Infinity } } });
+  client = new QueryClient({
+    defaultOptions: { queries: { retry: shouldRetryQuery, retryDelay: 0, gcTime: Infinity } },
+  });
 });
 afterEach(() => client.clear());
 
@@ -101,15 +104,13 @@ it('aborts the request for an old location and does not retry a validation failu
   expect(getOverview).toHaveBeenCalledTimes(2);
 });
 
-it('retries network failures twice and keeps the other unit if changing units fails', async () => {
+it('retries network failures twice and leaves a failed key unpopulated', async () => {
   getOverview
     .mockResolvedValueOnce(colomboWeather)
     .mockRejectedValue(new ApiError({ code: 'NETWORK_ERROR', message: 'Offline' }));
   const { result } = renderHook(() => useWeatherOverview(colombo), { wrapper: Wrapper });
   await waitFor(() => expect(result.current.data).toBe(colomboWeather));
   act(() => useSettingsStore.getState().setTemperatureUnit('fahrenheit'));
-  await waitFor(() =>
-    expect(result.current).toMatchObject({ data: colomboWeather, isError: true }),
-  );
+  await waitFor(() => expect(result.current).toMatchObject({ data: undefined, isError: true }));
   expect(getOverview).toHaveBeenCalledTimes(4);
 });

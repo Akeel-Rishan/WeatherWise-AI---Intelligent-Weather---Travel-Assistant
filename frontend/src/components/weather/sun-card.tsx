@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import type { CurrentWeather } from '@/types/weather';
 
 import { MetricTooltip } from './stat-card';
-import { WeatherStatSurface } from './weather-layout';
+import { statFullRowClass, WeatherStatSurface } from './weather-layout';
 
 type SunData = Pick<CurrentWeather, 'sunrise' | 'sunset' | 'daylightHours'> & { timeZone: string };
 
@@ -38,7 +38,7 @@ export function SunCard({ sunrise, sunset, daylightHours, timeZone }: SunData) {
   const Marker = solar.phase === 'day' ? Sun : Moon;
 
   return (
-    <WeatherStatSurface aria-labelledby={id} className="col-span-2">
+    <WeatherStatSurface aria-labelledby={id} className={statFullRowClass}>
       <header className="flex min-h-12 items-center justify-between gap-1">
         <h3 id={id} className="flex items-center gap-2 text-sm font-semibold text-content-muted">
           <Sunrise aria-hidden="true" className="size-4 text-brand-text" strokeWidth={1.65} />

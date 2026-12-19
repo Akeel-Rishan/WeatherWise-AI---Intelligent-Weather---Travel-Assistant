@@ -4,11 +4,13 @@ import { useQuery } from '@tanstack/react-query';
 import { Activity, Check, CircleAlert } from 'lucide-react';
 import { z } from 'zod';
 
+import { ErrorState } from '@/components/feedback/error-state';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { apiFetch } from '@/lib/api';
+import { useOnlineStatus } from '@/hooks/use-online-status';
+import { mayRefetchWeather } from '@/lib/query-client';
 import { queryKeys } from '@/lib/query-keys';
 
 const healthSchema = z.object({
@@ -19,19 +21,22 @@ const healthSchema = z.object({
 });
 
 export function SystemStatus({ compact = false }: { compact?: boolean } = {}) {
+  const online = useOnlineStatus();
   const health = useQuery({
     queryKey: queryKeys.backendHealth,
     queryFn: ({ signal }) => apiFetch('/api/health', healthSchema, signal),
-    networkMode: 'always',
     retry: false,
-    refetchInterval: (query) => (compact || query.state.status === 'success' ? 30_000 : false),
+    refetchInterval: (query) =>
+      mayRefetchWeather(query.state.error) && (compact || query.state.status === 'success')
+        ? 30_000
+        : false,
   });
   const isChecking = health.isPending || (health.isError && health.isFetching);
 
   if (compact) {
     return (
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 text-xs text-content-muted">
-        {isChecking ? (
+        {!online ? null : isChecking ? (
           <>Checking API…</>
         ) : health.isError ? (
           <>
@@ -65,8 +70,8 @@ export function SystemStatus({ compact = false }: { compact?: boolean } = {}) {
             <p className="mt-0.5 text-xs text-muted-foreground">WeatherWise API</p>
           </div>
         </div>
-        <div role="status" className="flex flex-wrap items-center gap-2.5">
-          {isChecking ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {!online ? null : isChecking ? (
             <span className="flex items-center gap-2">
               <Skeleton aria-hidden="true" className="h-5 w-8 rounded-full" />
               <span className="text-xs text-muted-foreground">Checking…</span>
@@ -87,13 +92,14 @@ export function SystemStatus({ compact = false }: { compact?: boolean } = {}) {
           )}
         </div>
       </div>
-      {health.isError && !health.isFetching && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
-          <p className="text-sm wrap-break-word text-muted-foreground">{health.error.message}</p>
-          <Button variant="outline" className="h-10" onClick={() => void health.refetch()}>
-            Retry
-          </Button>
-        </div>
+      {online && health.isError && (
+        <ErrorState
+          error={health.error}
+          variant="inline"
+          className="mt-3 border-t"
+          isRetrying={health.isFetching}
+          onRetry={() => void health.refetch()}
+        />
       )}
     </Card>
   );

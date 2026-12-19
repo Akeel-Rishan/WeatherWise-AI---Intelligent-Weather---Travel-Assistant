@@ -18,9 +18,9 @@ const [colombo, kandy] = popularLocations;
 const tomorrow = colomboHourly.date;
 
 function setup(location: Location | null, date: string | null) {
-  useSettingsStore.getState().reset();
+  useSettingsStore.getState().setTemperatureUnit('celsius');
   const client = new QueryClient({
-    defaultOptions: { queries: { retryDelay: 0, gcTime: Infinity } },
+    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
   });
   const result = renderHook(({ location, date }) => useHourlyForDate(location, date), {
     initialProps: { location, date },

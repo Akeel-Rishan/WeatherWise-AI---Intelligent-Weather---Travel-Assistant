@@ -4,6 +4,11 @@ import { cn } from '@/lib/utils';
 
 export const heroChipClass =
   'flex min-h-14 min-w-0 items-center gap-2 rounded-xl border bg-card/75 px-2.5 py-1.5 max-[359px]:min-h-16 sm:px-3';
+export const heroReadingSize = 'min-h-[10.75rem] lg:min-h-[12rem]';
+export const statCardSize = 'min-h-44';
+export const statWideClass = 'md:col-span-2';
+export const statFullRowClass = 'col-span-2';
+export const statsHeadingClass = 'mb-3 text-base font-semibold sm:mb-4 sm:text-lg';
 
 export function WeatherGridLayout({ children }: { children: ReactNode }) {
   return <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">{children}</div>;
@@ -13,7 +18,8 @@ export function WeatherStatSurface({ className, ...props }: ComponentProps<'arti
   return (
     <article
       className={cn(
-        'relative flex min-h-44 min-w-0 flex-col rounded-2xl border bg-card px-3 pb-3 shadow-xs sm:px-4 sm:pb-4',
+        'relative flex min-w-0 flex-col rounded-2xl border bg-card px-3 pb-3 shadow-xs sm:px-4 sm:pb-4',
+        statCardSize,
         className,
       )}
       {...props}
@@ -46,14 +52,19 @@ export function WeatherHeroLayout({
     >
       <header className="flex min-h-16 min-w-0 items-center gap-1 pt-1 sm:gap-2">{header}</header>
       <div className="grid gap-2 pb-3 sm:gap-3 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
-        <div className="flex min-h-[10.75rem] min-w-0 flex-col justify-center lg:min-h-[12rem]">
+        <div
+          data-hero-reading
+          className={cn('flex min-w-0 flex-col justify-center', heroReadingSize)}
+        >
           {reading}
         </div>
         <div className="weather-condition relative isolate flex min-h-24 min-w-0 items-center lg:min-h-[12rem] lg:justify-center">
           {condition}
         </div>
       </div>
-      <ul className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">{chips}</ul>
+      <ul className="grid min-w-0 grid-cols-2 gap-2 max-sm:grid-rows-[minmax(4rem,auto)_minmax(3.5rem,auto)] sm:grid-cols-3 sm:gap-3">
+        {chips}
+      </ul>
       <footer className="mt-3 flex min-h-12 flex-wrap items-center gap-x-2 border-t pt-1 text-xs text-content-muted sm:gap-x-3">
         {footer}
       </footer>

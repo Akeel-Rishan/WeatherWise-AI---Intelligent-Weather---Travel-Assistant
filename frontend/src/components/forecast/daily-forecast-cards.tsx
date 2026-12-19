@@ -27,13 +27,13 @@ export function DailyCardsSkeleton() {
 export function DailyForecastCards({
   daily,
   today,
-  unit,
+  units,
   selectedDate,
   onSelect,
 }: {
   daily: readonly DailyForecastItem[];
   today: string;
-  unit: WeatherUnits['temperature'];
+  units: WeatherUnits;
   selectedDate: string | null;
   onSelect: (date: string) => void;
 }) {
@@ -56,7 +56,7 @@ export function DailyForecastCards({
               key={day.date}
               day={day}
               today={today}
-              unit={unit}
+              units={units}
               range={range}
               selected={day.date === selectedDate}
               onSelect={onSelect}
@@ -66,7 +66,7 @@ export function DailyForecastCards({
       ) : (
         <p className="py-3 text-sm text-content-muted">Daily data is unavailable.</p>
       )}
-      <p className="flex min-h-7 items-end text-xs text-content-muted" aria-live="polite">
+      <p className="flex min-h-7 items-end text-xs text-content-muted">
         {selectedDate
           ? `${getRelativeDayLabel(selectedDate, today)} · ${formatShortDate(selectedDate)}`
           : 'Select a day to see its hourly breakdown.'}

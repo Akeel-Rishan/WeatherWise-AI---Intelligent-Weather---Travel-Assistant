@@ -16,7 +16,7 @@ export function PageHeader({
       </span>
       <div className="min-w-0">
         <h1 className="text-[1.625rem] leading-tight font-semibold sm:text-[2rem]">{title}</h1>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-content-muted">{description}</p>
+        <p className="mt-1 min-h-6 max-w-2xl text-sm leading-6 text-content-muted">{description}</p>
       </div>
     </div>
   );

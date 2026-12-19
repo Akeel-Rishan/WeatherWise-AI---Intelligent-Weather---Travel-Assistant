@@ -1,7 +1,7 @@
 'use client';
 
-import { CircleAlert, LayoutDashboard, MapPin } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { LayoutDashboard, MapPin } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { ForecastSection } from '@/components/forecast/forecast-section';
@@ -15,14 +15,20 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { HeroCard } from '@/components/weather/hero-card';
 import { StatsGrid } from '@/components/weather/stats-grid';
-import { WeatherErrorState } from '@/components/weather/weather-error-state';
 import { WeatherSkeleton } from '@/components/weather/weather-skeleton';
 import { popularLocations } from '@/config/popular-locations';
+import { useDelayedLoading } from '@/hooks/use-delayed-loading';
 import { useHydrated } from '@/hooks/use-hydrated';
+import { useOnlineStatus } from '@/hooks/use-online-status';
+import { useUnitSwitch } from '@/hooks/use-unit-switch';
 import { isWeatherForLocation, useWeatherOverview } from '@/hooks/use-weather-overview';
+import { isAborted, normalizeError } from '@/lib/errors';
+import { focusLocationSearch } from '@/lib/focus-location-search';
 import { locationToastName } from '@/lib/format-location';
-import { formatTemp, formatWeatherNumber } from '@/lib/format-weather';
+import { formatTemp } from '@/lib/format-weather';
+import { mayRefetchWeather } from '@/lib/query-client';
 import { useLocationStore, useSelectedLocation } from '@/stores/location-store';
+import { useSettingsStore } from '@/stores/settings-store';
 import type { Location } from '@/types/location';
 
 function EmptyLocation({ onSelect }: { onSelect: () => void }) {
@@ -69,20 +75,46 @@ function EmptyLocation({ onSelect }: { onSelect: () => void }) {
 }
 
 export function DashboardContent() {
-  const hydrated = useHydrated(useLocationStore.persist);
+  const locationReady = useHydrated(useLocationStore.persist);
+  const settingsReady = useHydrated(useSettingsStore.persist);
+  const hydrated = locationReady && settingsReady;
   const selected = useSelectedLocation();
+  const online = useOnlineStatus();
+  const announce = useAnnounce();
   const heading = useRef<HTMLHeadingElement>(null);
   const focusSelection = useRef(false);
-  const liveRegion = useRef<HTMLParagraphElement>(null);
-  const announcedLocation = useRef<string | null>(null);
+  const retryFocus = useRef<string | null>(null);
+  const announcement = useRef('');
+  const [hourlySelection, setHourlySelection] = useState<{
+    location: string;
+    date: string | null;
+  } | null>(null);
+  const [retryError, setRetryError] = useState<{ location: string; error: Error } | null>(null);
   const forecast = useWeatherOverview(hydrated ? selected : null);
   const weather =
     selected && forecast.data && isWeatherForLocation(forecast.data, selected)
       ? forecast.data
       : undefined;
+  const unitPending = useUnitSwitch(
+    hydrated ? selected : null,
+    Boolean(weather),
+    hourlySelection && hourlySelection.location === selected?.id ? hourlySelection.date : null,
+  );
+  const pending =
+    unitPending || forecast.isPlaceholderData || Boolean(weather && forecast.isFetching);
+  const error =
+    forecast.error ??
+    (retryError && retryError.location === selected?.id ? retryError.error : null);
+  const failed = Boolean(error && !isAborted(error));
+  const showSkeleton = useDelayedLoading(
+    Boolean(hydrated && selected && !weather && online && !failed),
+  );
   const formattedTemperature =
     weather && weather.current.temperature !== null
-      ? formatTemp(weather.current.temperature, { unitSymbol: weather.meta.units.temperature })
+      ? formatTemp(weather.current.temperature, {
+          unitSymbol: weather.meta.units.temperature,
+          withUnit: true,
+        })
       : null;
   const title =
     hydrated && selected
@@ -93,11 +125,17 @@ export function DashboardContent() {
       : null;
 
   useEffect(() => {
-    if (weather && heading.current && focusSelection.current) {
+    if (
+      weather &&
+      !showSkeleton &&
+      heading.current &&
+      (focusSelection.current || (selected && retryFocus.current === selected.id))
+    ) {
       focusSelection.current = false;
-      heading.current.focus();
+      retryFocus.current = null;
+      heading.current.focus({ preventScroll: true });
     }
-  }, [weather]);
+  }, [selected, showSkeleton, weather]);
 
   useEffect(() => {
     if (!title) return;
@@ -110,36 +148,69 @@ export function DashboardContent() {
 
   useEffect(() => {
     if (!selected) {
-      announcedLocation.current = null;
-      if (liveRegion.current) liveRegion.current.textContent = '';
+      announcement.current = '';
       return;
     }
-    if (
-      !weather ||
-      forecast.isPlaceholderData ||
-      announcedLocation.current === selected.id ||
-      !liveRegion.current
-    )
+    if (!online || !hydrated || pending) return;
+    if (showSkeleton) {
+      const key = `${selected.id}:loading`;
+      if (announcement.current !== key) {
+        announcement.current = key;
+        announce(`Loading weather for ${selected.name}.`);
+      }
       return;
-    announcedLocation.current = selected.id;
-    const temperature = weather.current.temperature;
-    const temperaturePart =
-      temperature === null ? '' : formatWeatherNumber(temperature) + ' degrees, ';
-    liveRegion.current.textContent =
-      'Weather updated for ' +
-      selected.name +
-      ': ' +
-      temperaturePart +
-      weather.current.condition.label.toLowerCase() +
-      '.';
-  }, [weather, selected, forecast.isPlaceholderData]);
+    }
+    if (weather && forecast.isError) return; // The refresh banner announces this.
+    const key = weather
+      ? `${selected.id}:${weather.meta.units.temperature}`
+      : failed
+        ? `${selected.id}:error`
+        : '';
+    if (!key || announcement.current === key) return;
+    announcement.current = key;
+    if (weather) {
+      const condition = weather.current.condition.label.toLowerCase();
+      announce(
+        `Weather updated for ${selected.name}: ${formattedTemperature ? formattedTemperature + ', ' : ''}${condition}.`,
+      );
+    } else {
+      announce(`Weather for ${selected.name}. ${normalizeError(error).title}.`);
+    }
+  }, [
+    announce,
+    error,
+    failed,
+    forecast.isError,
+    formattedTemperature,
+    hydrated,
+    online,
+    pending,
+    selected,
+    showSkeleton,
+    weather,
+  ]);
 
-  function retry() {
-    void forecast.refetch({ cancelRefetch: false });
+  function retry(focus = false) {
+    const held = focus && selected && error ? { location: selected.id, error } : null;
+    if (held) {
+      retryFocus.current = held.location;
+      setRetryError(held);
+    }
+    void forecast.refetch({ cancelRefetch: false }).finally(() => {
+      if (held) setRetryError((current) => (current === held ? null : current));
+    });
   }
 
   async function refresh() {
-    if (!weather || !selected || forecast.isFetching) return;
+    if (
+      !weather ||
+      !selected ||
+      !online ||
+      pending ||
+      forecast.isFetching ||
+      !mayRefetchWeather(error)
+    )
+      return;
     const next = await forecast.refetch({ cancelRefetch: false });
     if (
       next.isSuccess &&
@@ -155,16 +226,31 @@ export function DashboardContent() {
       <PageHeader
         title="Dashboard"
         description={
-          hydrated && selected
-            ? selected.name
-            : 'Your starting point for weather and travel planning.'
+          hydrated ? (selected?.name ?? 'Your starting point for weather and travel planning.') : ''
         }
         icon={LayoutDashboard}
       />
-      <p ref={liveRegion} aria-live="polite" aria-atomic="true" className="sr-only" />
       <div className="grid min-w-0 gap-4 sm:gap-6">
-        {!hydrated ? (
-          <WeatherSkeleton label="Loading selected location" />
+        {!hydrated || (selected && (showSkeleton || (!weather && !failed && online))) ? (
+          <div
+            aria-busy="true"
+            aria-label={
+              selected ? `Loading weather for ${selected.name}` : 'Loading selected location'
+            }
+            className="grid min-w-0 gap-4 sm:gap-6"
+          >
+            <span className="sr-only">
+              {selected ? `Loading weather for ${selected.name}` : 'Loading selected location'}
+            </span>
+            <div
+              aria-hidden="true"
+              className="contents"
+              style={{ visibility: showSkeleton ? 'visible' : 'hidden' }}
+            >
+              <WeatherSkeleton />
+              <ForecastSkeleton />
+            </div>
+          </div>
         ) : !selected ? (
           <>
             <SystemStatus />
@@ -176,52 +262,60 @@ export function DashboardContent() {
           </>
         ) : weather ? (
           <>
-            {forecast.isError && (
-              <div
-                role="status"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted px-3 py-1 text-sm text-content-muted sm:px-4"
-              >
-                <span className="flex items-center gap-2">
-                  <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-weather-sunny" />
-                  {"Couldn't refresh. Showing the last loaded data."}
-                </span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="min-h-10"
-                  onClick={retry}
-                  disabled={forecast.isFetching}
-                >
-                  Retry
-                </Button>
-              </div>
-            )}
-            <HeroCard
-              weather={weather}
-              location={selected}
-              headingRef={heading}
-              isFetching={forecast.isFetching}
-              isPlaceholderData={forecast.isPlaceholderData}
-              onRefresh={() => void refresh()}
-            />
-            <div
-              key={weather.meta.units.temperature}
-              className="weather-reading weather-stats"
-              data-updating={forecast.isPlaceholderData}
-              aria-busy={forecast.isPlaceholderData}
-            >
-              <StatsGrid
-                current={weather.current}
-                units={weather.meta.units}
-                timeZone={weather.location.timezone}
+            {online && failed && (
+              <StaleDataBanner
+                error={error}
+                onRetry={() => retry()}
+                isRetrying={forecast.isFetching}
               />
-            </div>
-            <ForecastSection
-              key={selected.id}
-              location={selected}
-              weather={weather}
-              pending={forecast.isPlaceholderData}
-            />
+            )}
+            <SectionErrorBoundary
+              label="current weather"
+              resetKey={selected.id}
+              onReset={() => retry()}
+            >
+              <HeroCard
+                weather={weather}
+                location={selected}
+                headingRef={heading}
+                isFetching={forecast.isFetching || pending}
+                isPlaceholderData={pending}
+                hideSavedBadge={!online || failed}
+                onRefresh={() => void refresh()}
+              />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary
+              label="weather details"
+              resetKey={selected.id}
+              onReset={() => retry()}
+            >
+              <div
+                key={weather.meta.units.temperature}
+                className="weather-reading weather-stats"
+                data-updating={pending}
+                aria-busy={pending}
+              >
+                <StatsGrid
+                  current={weather.current}
+                  units={weather.meta.units}
+                  timeZone={weather.location.timezone}
+                />
+              </div>
+            </SectionErrorBoundary>
+            <SectionErrorBoundary
+              label="the forecast"
+              resetKey={selected.id}
+              onReset={() => retry()}
+            >
+              <ForecastSection
+                key={selected.id}
+                location={selected}
+                weather={weather}
+                pending={pending}
+                onDayChange={setHourlySelection}
+                onReload={() => retry()}
+              />
+            </SectionErrorBoundary>
             <footer className="border-t pt-2 text-xs leading-5 text-content-muted">
               <SystemStatus compact />
               <p>
@@ -238,19 +332,35 @@ export function DashboardContent() {
               {selected.source === 'nominatim' && <LocationAttribution />}
             </footer>
           </>
-        ) : forecast.isError ? (
-          <WeatherErrorState
-            error={forecast.error}
-            onRetry={retry}
-            fetching={forecast.isFetching}
+        ) : online ? (
+          <ErrorState
+            variant="card"
+            error={error}
+            onRetry={() => retry(true)}
+            isRetrying={forecast.isFetching}
+            secondaryAction={{ label: 'Choose another location', onClick: focusLocationSearch }}
           />
         ) : (
-          <>
-            <WeatherSkeleton />
-            <ForecastSkeleton />
-          </>
+          <Card className="gap-2 p-5 sm:p-7">
+            <h2 className="font-semibold">No saved forecast for {selected.name}</h2>
+            <p className="text-sm text-content-muted">
+              Weather will load when your connection returns.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-10 self-start"
+              onClick={focusLocationSearch}
+            >
+              Choose another location
+            </Button>
+          </Card>
         )}
       </div>
     </>
   );
 }
+import { ErrorState } from '@/components/feedback/error-state';
+import { useAnnounce } from '@/components/feedback/live-region';
+import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
+import { StaleDataBanner } from '@/components/feedback/stale-data-banner';

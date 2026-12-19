@@ -59,6 +59,9 @@ export function formatVisibility(km: number | null | undefined) {
   return measurement(km, ' km', 1);
 }
 
-export function formatPrecipitation(mm: number | null | undefined) {
-  return measurement(mm, ' mm', 1);
+export function formatPrecipitation(
+  value: number | null | undefined,
+  unit: WeatherUnits['precipitation'] = 'mm',
+) {
+  return measurement(value, ` ${unit}`, 1);
 }

@@ -8,6 +8,7 @@ import {
   secondaryLabel,
 } from '@/lib/format-location';
 import { cn } from '@/lib/utils';
+import { locationResultRowClass } from './location-search-skeleton';
 import type { Location } from '@/types/location';
 
 function HighlightedName({ name, match }: { name: string; match: string }) {
@@ -61,7 +62,8 @@ export function LocationResultItem({
       onPointerMove={onActivate}
       onClick={onSelect}
       className={cn(
-        'flex h-12 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-sm sm:gap-3',
+        locationResultRowClass,
+        'cursor-pointer text-sm',
         active ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60',
         recent && 'pr-12',
       )}

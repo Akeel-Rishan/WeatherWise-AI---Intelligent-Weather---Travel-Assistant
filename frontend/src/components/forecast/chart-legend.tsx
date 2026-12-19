@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import type { WeatherUnits } from '@/types/weather';
 
 import type { ForecastRange, ForecastTab } from './chart-presentation';
 
@@ -9,11 +10,13 @@ export function ChartLegend({
   range,
   amount,
   probability,
+  precipitationUnit,
 }: {
   tab: ForecastTab;
   range: ForecastRange;
   amount: boolean;
   probability: boolean;
+  precipitationUnit: WeatherUnits['precipitation'];
 }) {
   const entries: LegendItem[] =
     tab === 'temperature'
@@ -42,7 +45,7 @@ export function ChartLegend({
           ...(amount
             ? [
                 {
-                  name: 'Precipitation (mm)',
+                  name: `Precipitation (${precipitationUnit})`,
                   type: 'dashed' as const,
                   color: 'border-weather-snow',
                 },

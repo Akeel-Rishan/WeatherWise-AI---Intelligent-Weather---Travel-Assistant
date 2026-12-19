@@ -26,8 +26,8 @@ function showHero(weather = colomboWeather, location = popularLocations[0]) {
 }
 
 it.each([
-  [colomboWeather, '28°C', '31°', '29°', '25°'],
-  [colomboFahrenheit, '83°F', '87°', '85°', '77°'],
+  [colomboWeather, '28°C', '31°C', '29°C', '25°C'],
+  [colomboFahrenheit, '83°F', '87°F', '85°F', '77°F'],
 ] as const)(
   'shows the backend temperatures in their supplied unit',
   (weather, temperature, feels, high, low) => {

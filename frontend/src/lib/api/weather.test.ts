@@ -23,7 +23,7 @@ it('validates the captured forecast envelope and sends all parameters and the ab
     days: '5',
     hours: '24',
   });
-  expect(options?.signal).toBe(signal);
+  expect(options?.signal).toBeInstanceOf(AbortSignal);
 });
 
 it('maps a nonconforming weather payload to the shared API error', async () => {

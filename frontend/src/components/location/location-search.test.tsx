@@ -1,4 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { LiveRegion } from '@/components/feedback/live-region';
+import { shouldRetryQuery } from '@/lib/query-client';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -52,8 +54,14 @@ function apiResult(
 
 let client: QueryClient;
 function setup(tree = <LocationSearch variant="topbar" />) {
-  client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity, retryDelay: 0 } } });
-  render(<QueryClientProvider client={client}>{tree}</QueryClientProvider>);
+  client = new QueryClient({
+    defaultOptions: { queries: { gcTime: Infinity, retry: shouldRetryQuery, retryDelay: 0 } },
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <LiveRegion>{tree}</LiveRegion>
+    </QueryClientProvider>,
+  );
   return {
     input: screen.getByRole('combobox', { name: 'Location search' }),
     user: userEvent.setup(),
@@ -168,6 +176,9 @@ it('retries a network failure and reports the backend coordinate message and rat
   search.mockRejectedValueOnce(
     new ApiError({ code: 'NETWORK_ERROR', message: 'Cannot reach backend' }),
   );
+  search.mockRejectedValueOnce(
+    new ApiError({ code: 'NETWORK_ERROR', message: 'Cannot reach backend' }),
+  );
   search.mockResolvedValueOnce(apiResult('Colombo', [colombo]));
   search.mockRejectedValueOnce(
     new ApiError(
@@ -196,9 +207,9 @@ it('retries a network failure and reports the backend coordinate message and rat
   await user.clear(input);
   await user.type(input, 'Ella');
   expect(
-    await screen.findByText('Too many searches. Please wait a moment.', { selector: 'p' }),
+    await screen.findByText('Please wait 15 seconds and try again.', { selector: 'p' }),
   ).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+  expect(screen.getByRole('button', { name: /Retry in \d+s/ })).toBeDisabled();
 });
 
 it('uses slash and Ctrl+K shortcuts and lets Tab leave the combobox', async () => {

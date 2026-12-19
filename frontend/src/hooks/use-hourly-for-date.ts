@@ -1,23 +1,25 @@
 'use client';
 
-import { skipToken, useQuery } from '@tanstack/react-query';
+import { queryOptions, skipToken, useQuery } from '@tanstack/react-query';
 
 import { getHourlyForDate } from '@/lib/api/weather';
 import { roundCoordinate } from '@/lib/format-location';
 import { weatherKeys } from '@/lib/query-keys';
-import { useTemperatureUnit } from '@/stores/settings-store';
-import { ApiError } from '@/types/api';
+import { useTemperatureUnit, type TemperatureUnit } from '@/stores/settings-store';
 import type { Location } from '@/types/location';
 
 import { isWeatherForLocation } from './use-weather-overview';
 
 type Point = Pick<Location, 'id' | 'latitude' | 'longitude'>;
 
-export function useHourlyForDate(location: Point | null, date: string | null) {
-  const unit = useTemperatureUnit();
+export function hourlyForecastOptions(
+  location: Point | null,
+  date: string | null,
+  unit: TemperatureUnit,
+) {
   const lat2 = location && roundCoordinate(location.latitude, 2);
   const lon2 = location && roundCoordinate(location.longitude, 2);
-  return useQuery({
+  return queryOptions({
     queryKey: weatherKeys.hourly(lat2, lon2, unit, date),
     queryFn:
       location && date
@@ -29,7 +31,6 @@ export function useHourlyForDate(location: Point | null, date: string | null) {
         : skipToken,
     enabled: Boolean(location && date),
     staleTime: 5 * 60_000,
-    networkMode: 'always',
     meta: { locationId: location?.id },
     placeholderData: (previous, previousQuery) => {
       if (
@@ -40,9 +41,10 @@ export function useHourlyForDate(location: Point | null, date: string | null) {
       )
         return previous;
     },
-    retry: (failures, error) =>
-      failures < 1 &&
-      error instanceof ApiError &&
-      (error.code === 'NETWORK_ERROR' || (error.status ?? 0) >= 500),
   });
+}
+
+export function useHourlyForDate(location: Point | null, date: string | null) {
+  const unit = useTemperatureUnit();
+  return useQuery(hourlyForecastOptions(location, date, unit));
 }

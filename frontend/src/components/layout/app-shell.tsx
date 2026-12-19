@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 
+import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
 import { cn } from '@/lib/utils';
@@ -25,6 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <Sidebar />
       <Topbar />
+      <OfflineBanner />
       <div className="app-canvas min-w-0 flex-1">
         <main
           id="main-content"

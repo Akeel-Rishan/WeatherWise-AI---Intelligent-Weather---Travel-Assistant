@@ -67,6 +67,7 @@ export function HeroCard({
   weather,
   isFetching = false,
   isPlaceholderData = false,
+  hideSavedBadge = false,
   headingRef,
   onRefresh,
 }: {
@@ -74,6 +75,7 @@ export function HeroCard({
   weather: WeatherOverview;
   isFetching?: boolean;
   isPlaceholderData?: boolean;
+  hideSavedBadge?: boolean;
   headingRef?: Ref<HTMLHeadingElement>;
   onRefresh: () => void;
 }) {
@@ -159,7 +161,7 @@ export function HeroCard({
           <p className="mt-1 text-sm text-content-muted">
             Feels like{' '}
             <span className="font-semibold text-foreground tabular-nums">
-              {formatTemp(current.feelsLike, { unitSymbol })}
+              {formatTemp(current.feelsLike, { unitSymbol, withUnit: true })}
             </span>
           </p>
         </>
@@ -191,12 +193,12 @@ export function HeroCard({
         <>
           <HeroChip icon={ArrowUp} label="High / Low">
             <span aria-hidden="true">H </span>
-            {formatTemp(today?.temperatureMax, { unitSymbol })}
+            {formatTemp(today?.temperatureMax, { unitSymbol, withUnit: true })}
             <span aria-hidden="true">
               {' '}
               · <ArrowDown className="inline size-3" /> L{' '}
             </span>
-            {formatTemp(today?.temperatureMin, { unitSymbol })}
+            {formatTemp(today?.temperatureMin, { unitSymbol, withUnit: true })}
           </HeroChip>
           <HeroChip
             icon={Umbrella}
@@ -210,7 +212,7 @@ export function HeroCard({
           </HeroChip>
         </>
       }
-      footer={<LastUpdated meta={meta} />}
+      footer={<LastUpdated meta={meta} hideSavedBadge={hideSavedBadge} />}
     />
   );
 }

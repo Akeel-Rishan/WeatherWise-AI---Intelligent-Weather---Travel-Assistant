@@ -59,7 +59,7 @@ it('uses consistent captions at each band boundary and leaves missing measuremen
 
 it('uses a one-degree dead zone in the active temperature unit', () => {
   expect(describeFeelsLike(28, 29, '°C')).toBe('Similar to actual');
-  expect(describeFeelsLike(28, 31, '°C')).toBe('Warmer than actual by 3°');
-  expect(describeFeelsLike(83, 79, '°F')).toBe('Cooler than actual by 4°');
+  expect(describeFeelsLike(28, 31, '°C')).toBe('Warmer than actual by 3°C');
+  expect(describeFeelsLike(83, 79, '°F')).toBe('Cooler than actual by 4°F');
   expect(describeFeelsLike(null, 0, '°C')).toBeNull();
 });

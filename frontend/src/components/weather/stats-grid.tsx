@@ -1,4 +1,5 @@
 import { Cloud, Droplets, Eye, Thermometer, Umbrella } from 'lucide-react';
+import { memo } from 'react';
 
 import {
   classifyCloudCover,
@@ -18,7 +19,7 @@ import { PressureCard } from './pressure-card';
 import { StatCard } from './stat-card';
 import { SunCard } from './sun-card';
 import { UvCard } from './uv-card';
-import { WeatherGridLayout } from './weather-layout';
+import { statsHeadingClass, WeatherGridLayout } from './weather-layout';
 import { WindCard } from './wind-card';
 
 export function MetricBar({ percent }: { percent: number | null }) {
@@ -34,7 +35,7 @@ export function MetricBar({ percent }: { percent: number | null }) {
   );
 }
 
-export function StatsGrid({
+export const StatsGrid = memo(function StatsGrid({
   current,
   units,
   timeZone,
@@ -55,14 +56,14 @@ export function StatsGrid({
   } = current;
   return (
     <section aria-labelledby="weather-details-heading">
-      <h2 id="weather-details-heading" className="mb-3 text-base font-semibold sm:mb-4 sm:text-lg">
+      <h2 id="weather-details-heading" className={statsHeadingClass}>
         Weather details
       </h2>
       <WeatherGridLayout>
         <StatCard
           icon={Thermometer}
           label="Feels like"
-          value={formatTemp(feelsLike, { unitSymbol: units.temperature })}
+          value={formatTemp(feelsLike, { unitSymbol: units.temperature, withUnit: true })}
           caption={describeFeelsLike(temperature, feelsLike, units.temperature)}
           tooltip="How warm it feels when humidity and wind are taken into account."
         />
@@ -86,7 +87,9 @@ export function StatsGrid({
           caption={
             <>
               {precipitationProbability === null && <p>Not available</p>}
-              {precipitation !== null && <p>{formatPrecipitation(precipitation)} now</p>}
+              {precipitation !== null && (
+                <p>{formatPrecipitation(precipitation, units.precipitation)} now</p>
+              )}
             </>
           }
           tooltip="The chance of rain at your location during the current hour."
@@ -119,4 +122,4 @@ export function StatsGrid({
       </WeatherGridLayout>
     </section>
   );
-}
+});

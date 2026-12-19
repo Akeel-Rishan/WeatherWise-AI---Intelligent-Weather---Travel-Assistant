@@ -112,6 +112,7 @@ export const ForecastCharts = memo(function ForecastCharts({
           range={range}
           amount={reading.showAmount}
           probability={reading.showProbability}
+          precipitationUnit={units.precipitation}
         />
         <div className="grid min-h-10 content-center gap-1 text-xs leading-4 text-content-muted">
           {noProbability && available && <p>Rain probability isn’t available for this period.</p>}

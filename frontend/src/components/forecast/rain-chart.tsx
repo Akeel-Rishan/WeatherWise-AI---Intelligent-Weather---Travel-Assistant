@@ -95,7 +95,7 @@ export function RainChart({
           axisLine={false}
           width={47}
           tickCount={4}
-          tickFormatter={(value: number) => `${value} mm`}
+          tickFormatter={(value: number) => `${value} ${units.precipitation}`}
         />
       )}
       {showProbability && (

@@ -7,7 +7,7 @@ export function ChartSkeleton() {
   return (
     <div
       className={cn(chartHeightClass, 'grid content-between gap-6 py-3 pr-2 pl-10')}
-      aria-hidden="true"
+      aria-busy="true"
     >
       <Skeleton className="h-px w-full" />
       <Skeleton className="h-px w-full" />
@@ -19,7 +19,7 @@ export function ChartSkeleton() {
 
 export function ChartPanelSkeleton() {
   return (
-    <ForecastPanel aria-hidden="true">
+    <ForecastPanel aria-busy="true" aria-label="Loading chart">
       <div className={chartControlsClass}>
         <Skeleton className="h-11 w-[9.75rem]" />
         <Skeleton className="h-11 w-[7.5rem]" />

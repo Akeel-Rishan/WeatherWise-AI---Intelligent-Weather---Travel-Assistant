@@ -9,6 +9,12 @@ const nextConfig = {
   },
   turbopack: {
     root: fileURLToPath(new URL('.', import.meta.url)),
+    ...(process.env.NODE_ENV === 'production' && {
+      resolveAlias: {
+        '@/app/dev/states/state-playground':
+          './src/app/dev/states/state-playground.unavailable.tsx',
+      },
+    }),
   },
 };
 

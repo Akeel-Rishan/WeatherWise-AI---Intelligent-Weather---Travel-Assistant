@@ -42,7 +42,30 @@ export function RefreshWeatherButton({
   );
 }
 
-export function LastUpdated({ meta }: { meta: WeatherMeta }) {
+export function SavedDataBadge({ absolute }: { absolute: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button type="button" className="ml-auto inline-flex min-h-10 items-center rounded-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-weather-sunny/35 bg-weather-sunny/10 px-2.5 py-1 text-xs font-semibold text-weather-sunny">
+            <Database aria-hidden="true" className="size-3" /> Saved data
+          </span>
+        </button>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-64">
+        Live weather is temporarily unavailable. Showing the last saved data from {absolute}.
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+export function LastUpdated({
+  meta,
+  hideSavedBadge = false,
+}: {
+  meta: WeatherMeta;
+  hideSavedBadge?: boolean;
+}) {
   const now = useNow(30_000);
   const absolute = new Intl.DateTimeFormat('en', {
     dateStyle: 'medium',
@@ -63,20 +86,7 @@ export function LastUpdated({ meta }: { meta: WeatherMeta }) {
       </Tooltip>
       <span aria-hidden="true">·</span>
       <span>{meta.source}</span>
-      {meta.stale && (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button type="button" className="ml-auto inline-flex min-h-10 items-center rounded-md">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-weather-sunny/35 bg-weather-sunny/10 px-2.5 py-1 text-xs font-semibold text-weather-sunny">
-                <Database aria-hidden="true" className="size-3" /> Saved data
-              </span>
-            </button>
-          </TooltipTrigger>
-          <TooltipContent className="max-w-64">
-            Live weather is temporarily unavailable. Showing the last saved data from {absolute}.
-          </TooltipContent>
-        </Tooltip>
-      )}
+      {meta.stale && !hideSavedBadge && <SavedDataBadge absolute={absolute} />}
     </>
   );
 }

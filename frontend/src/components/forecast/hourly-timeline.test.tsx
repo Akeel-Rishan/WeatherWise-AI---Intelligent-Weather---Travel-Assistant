@@ -24,7 +24,7 @@ it('renders the current hour, midnight, night tint and accessible values', () =>
   const items = within(region).getAllByRole('listitem');
   expect(items).toHaveLength(24);
   expect(items[0]).toHaveTextContent('Now');
-  expect(items[0]).toHaveAccessibleName(/Now, 28 degrees, overcast, 34 percent chance of rain/i);
+  expect(items[0]).toHaveAccessibleName(/Now, 28°C, overcast, 34 percent chance of rain/i);
   expect(within(region).getByText('Sun 20 Dec')).toHaveAttribute('data-midnight');
   expect(region.querySelector('[data-night="true"]')).toBeInTheDocument();
   expect(items[0]).not.toHaveAttribute('tabindex');

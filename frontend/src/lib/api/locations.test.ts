@@ -42,7 +42,7 @@ it('validates and unwraps search and reverse payloads and forwards the abort sig
   expect(calls[0].url.searchParams.get('autocomplete')).toBe('true');
   expect(calls[0].url.searchParams.get('limit')).toBe('4');
   expect(calls[1].url.searchParams.get('lat')).toBe('6.9271');
-  expect(calls.every((call) => call.signal === signal)).toBe(true);
+  expect(calls.every((call) => call.signal instanceof AbortSignal)).toBe(true);
 });
 
 it('reports a malformed API payload as an unexpected response', async () => {

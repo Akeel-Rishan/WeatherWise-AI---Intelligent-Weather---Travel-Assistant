@@ -1,5 +1,31 @@
 @import 'tailwindcss';
 
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+[data-slot='skeleton'] {
+  background-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='skeleton'] {
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--foreground) 7%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 250% 100%;
+    animation: skeleton-shimmer 1.7s ease-in-out infinite;
+  }
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {

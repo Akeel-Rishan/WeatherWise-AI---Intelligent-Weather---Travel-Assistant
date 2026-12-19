@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { type CurrentWeather, uvLevels } from '@/types/weather';
 
 import { StatCard } from './stat-card';
+import { statWideClass } from './weather-layout';
 
 const segmentColors = [
   'bg-success-text',
@@ -30,7 +31,7 @@ export function UvCard({
       label="UV index"
       value={formatWeatherNumber(uvIndex, 1)}
       caption={caption}
-      className="md:col-span-2"
+      className={statWideClass}
       tooltip="The UV index indicates how strong the sun’s ultraviolet radiation is."
       visual={
         <div aria-hidden="true" className="grid grid-cols-5 gap-1 rounded-md">

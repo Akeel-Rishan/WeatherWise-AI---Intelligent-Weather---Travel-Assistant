@@ -65,5 +65,5 @@ export function describeFeelsLike(
   if (actual === null || feelsLike === null) return null;
   const difference = feelsLike - actual;
   if (Math.abs(difference) <= weatherThresholds.feelsLikeDeadZone) return 'Similar to actual';
-  return `${difference > 0 ? 'Warmer' : 'Cooler'} than actual by ${formatTemp(Math.abs(difference), { unitSymbol })}`;
+  return `${difference > 0 ? 'Warmer' : 'Cooler'} than actual by ${formatTemp(Math.abs(difference), { unitSymbol, withUnit: true })}`;
 }

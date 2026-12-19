@@ -3,9 +3,11 @@
 import { LoaderCircle, LocateFixed } from 'lucide-react';
 import { toast } from 'sonner';
 
+import { ErrorState } from '@/components/feedback/error-state';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useGeolocate } from '@/hooks/use-geolocate';
+import { errorView } from '@/lib/errors';
 import { locationToastName } from '@/lib/format-location';
 import { cn } from '@/lib/utils';
 import type { Location } from '@/types/location';
@@ -26,7 +28,19 @@ export function GeolocateButton({
       toast.success(`Using your location: ${locationToastName(result.location)}`);
       onSelect?.(result.location);
     } else if (result?.status === 'error') {
-      toast.error(result.message);
+      toast.custom(
+        () => (
+          <ErrorState
+            variant="compact"
+            titleLevel="h3"
+            error={errorView('validation', {
+              title: "Couldn't use your location",
+              message: result.message,
+            })}
+          />
+        ),
+        { id: 'geolocation-error' },
+      );
     }
   }
 

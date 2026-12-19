@@ -13,7 +13,6 @@ export const dailyCardClass =
 export const chartHeightClass = 'h-[220px] w-full min-w-0 lg:h-[280px]';
 export const chartControlsClass =
   'flex min-h-11 flex-wrap items-center justify-between gap-2 max-[359px]:flex-col max-[359px]:items-start';
-export const forecastHeadingId = 'dashboard-forecast-heading';
 
 export function ForecastPanel({ className, ...props }: ComponentProps<'div'>) {
   return (

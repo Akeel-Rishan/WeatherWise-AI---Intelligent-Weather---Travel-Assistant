@@ -11,7 +11,10 @@ import type {
 import { getCurrent, getDaily, getHourly, getOverview } from './weather.service.js';
 import type { WeatherMeta } from './weather.types.js';
 
-function sendWeather<T extends { meta: WeatherMeta }>(res: Response, data: T) {
+export function sendWeather<T extends { meta: Pick<WeatherMeta, 'cached' | 'stale'> }>(
+  res: Response,
+  data: T,
+) {
   const { cached, stale } = data.meta;
   res.set('X-Cache', stale ? 'STALE' : cached ? 'HIT' : 'MISS');
   return sendSuccess(res, data);

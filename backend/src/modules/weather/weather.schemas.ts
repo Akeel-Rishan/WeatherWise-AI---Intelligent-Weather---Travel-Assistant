@@ -13,6 +13,16 @@ const localMinute = z.string().refine(isLocalIso).openapi({ example: '2026-12-19
 const localDate = z.iso.date().openapi({ example: '2026-12-19' });
 
 export const temperatureUnit = z.enum(['celsius', 'fahrenheit']);
+export const weatherWeekday = z.enum(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+export const weatherCategory = z.enum([
+  'clear',
+  'cloudy',
+  'fog',
+  'drizzle',
+  'rain',
+  'snow',
+  'thunderstorm',
+]);
 export const uvLevel = openApiRegistry.register(
   'WeatherUvLevel',
   z.object({
@@ -27,7 +37,7 @@ export const weatherCondition = openApiRegistry.register(
     code: nullableNumber,
     label: z.string(),
     description: z.string(),
-    category: z.enum(['clear', 'cloudy', 'fog', 'drizzle', 'rain', 'snow', 'thunderstorm']),
+    category: weatherCategory,
     icon: z.string().openapi({ example: 'partly-cloudy-night' }),
     isPrecipitation: z.boolean(),
     severity: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
@@ -128,7 +138,7 @@ export const dailyItem = openApiRegistry.register(
   'DailyForecastItem',
   z.object({
     date: localDate,
-    weekday: z.enum(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']),
+    weekday: weatherWeekday,
     isToday: z.boolean(),
     temperatureMax: nullableNumber,
     temperatureMin: nullableNumber,

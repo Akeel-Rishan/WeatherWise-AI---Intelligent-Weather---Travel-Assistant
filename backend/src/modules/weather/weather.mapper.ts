@@ -15,7 +15,30 @@ import type {
   ForecastBundle,
   HourlyForecastItem,
   TemperatureUnit,
+  WeatherLocation,
 } from './weather.types.js';
+
+type WeatherGrid = Omit<WeatherLocation, 'requestedLatitude' | 'requestedLongitude'>;
+type OpenMeteoGrid = Pick<
+  OpenMeteoForecast,
+  | 'latitude'
+  | 'longitude'
+  | 'elevation'
+  | 'timezone'
+  | 'timezone_abbreviation'
+  | 'utc_offset_seconds'
+>;
+
+export function mapWeatherGrid(raw: OpenMeteoGrid): WeatherGrid {
+  return {
+    latitude: raw.latitude,
+    longitude: raw.longitude,
+    elevation: raw.elevation ?? null,
+    timezone: raw.timezone,
+    timezoneAbbreviation: raw.timezone_abbreviation ?? null,
+    utcOffsetSeconds: raw.utc_offset_seconds,
+  };
+}
 
 function dayFlag(value: 0 | 1 | null | undefined): boolean | null {
   return value == null ? null : value === 1;
@@ -140,14 +163,7 @@ export function mapForecast(raw: OpenMeteoForecast): {
   return {
     misaligned,
     forecast: {
-      location: {
-        latitude: raw.latitude,
-        longitude: raw.longitude,
-        elevation: raw.elevation ?? null,
-        timezone: raw.timezone,
-        timezoneAbbreviation: raw.timezone_abbreviation ?? null,
-        utcOffsetSeconds: raw.utc_offset_seconds,
-      },
+      location: mapWeatherGrid(raw),
       current: mapCurrent(
         raw.current,
         raw.utc_offset_seconds,

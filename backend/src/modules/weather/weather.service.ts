@@ -5,6 +5,7 @@ import type { CacheStatus } from '../../lib/cache.js';
 import { formatValidationIssues } from '../../middleware/validate.js';
 import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
+import { roundCoordinate } from './lib/coordinates.js';
 import { unitsFor } from './lib/units.js';
 import { fetchForecast } from './providers/open-meteo-forecast.provider.js';
 import { weatherCache, type CachedForecast } from './weather.cache.js';
@@ -30,10 +31,6 @@ import type {
 } from './weather.types.js';
 
 type ProjectionContext = { location: WeatherLocation; meta: WeatherMeta; forecast: CachedForecast };
-
-function roundCoordinate(value: number, digits: number): number {
-  return Number(value.toFixed(digits)) || 0;
-}
 
 async function withForecast<T>(
   endpoint: 'overview' | 'current' | 'hourly' | 'forecast',

@@ -22,7 +22,8 @@
     "db:reset": "node ./node_modules/prisma/build/index.js migrate reset",
     "db:studio": "node ./node_modules/prisma/build/index.js studio",
     "smoke:geocoding": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-geocoding.ts",
-    "smoke:weather": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-weather.ts"
+    "smoke:weather": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-weather.ts",
+    "smoke:historical": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-historical.ts"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "9.3.0",

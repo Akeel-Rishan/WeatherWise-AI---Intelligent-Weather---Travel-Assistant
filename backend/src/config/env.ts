@@ -50,6 +50,18 @@ const envSchema = z.object({
   WEATHER_STALE_MAX_MS: z.coerce.number().int().nonnegative().default(21_600_000),
   WEATHER_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(500),
   WEATHER_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
+  OPEN_METEO_ARCHIVE_URL: z
+    .url({ protocol: /^https?$/ })
+    .default('https://archive-api.open-meteo.com/v1/archive'),
+  HISTORICAL_MAX_RANGE_DAYS: z.coerce.number().int().positive().default(366),
+  HISTORICAL_MIN_DATE: z.iso.date().default('1940-01-01'),
+  HISTORICAL_ARCHIVE_LAG_DAYS: z.coerce.number().int().min(1).max(92).default(7),
+  HISTORICAL_CACHE_TTL_MS: z.coerce.number().int().positive().default(2_592_000_000),
+  HISTORICAL_RECENT_CACHE_TTL_MS: z.coerce.number().int().positive().default(3_600_000),
+  HISTORICAL_STALE_MAX_MS: z.coerce.number().int().nonnegative().default(2_592_000_000),
+  HISTORICAL_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(200),
+  HISTORICAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
+  RAINY_DAY_THRESHOLD_MM: z.coerce.number().nonnegative().default(1),
 });
 
 const result = envSchema.safeParse(process.env);

@@ -155,6 +155,10 @@ live in `backend/src/modules/weather/lib/`. Keep provider field names in the ada
 mapper. Future AI tools can call the typed weather services and reuse these helpers so the
 API and tools report the same units, times, and condition labels.
 
+`HistoricalWeatherResult` defines the historical payload for saved records. Future
+persistence should store its `daily` array in `weatherData` and its `stats` in `stats`.
+Reuse the historical statistics and summary helpers when recomputing an edited record.
+
 ## New module checklist
 
 - [ ] Define Zod request and response schemas and derive types from them.

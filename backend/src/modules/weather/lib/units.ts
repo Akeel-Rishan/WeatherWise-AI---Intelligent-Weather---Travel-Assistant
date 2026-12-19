@@ -19,6 +19,11 @@ export function celsiusToFahrenheit(celsius: number): number {
   return roundOne((celsius * 9) / 5 + 32);
 }
 
+export function convertTemperature(value: number, unit: TemperatureUnit): number;
+export function convertTemperature(
+  value: number | null | undefined,
+  unit: TemperatureUnit,
+): number | null;
 export function convertTemperature(
   value: number | null | undefined,
   unit: TemperatureUnit,

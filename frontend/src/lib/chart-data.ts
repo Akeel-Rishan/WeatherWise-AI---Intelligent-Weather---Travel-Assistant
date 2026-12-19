@@ -64,7 +64,13 @@ export type HourlyChartRow = ReturnType<typeof buildHourlyChartRows>[number];
 export type DailyChartRow = ReturnType<typeof buildDailyChartRows>[number];
 export type ForecastChartRow = HourlyChartRow | DailyChartRow;
 export type TemperatureKey =
-  'temperature' | 'feelsLike' | 'tempMin' | 'tempMax' | 'feelsLikeMin' | 'feelsLikeMax';
+  | 'temperature'
+  | 'feelsLike'
+  | 'tempMin'
+  | 'tempMax'
+  | 'tempMean'
+  | 'feelsLikeMin'
+  | 'feelsLikeMax';
 
 export function getTemperatureDomain(
   rows: readonly Partial<Record<TemperatureKey, number | null>>[],

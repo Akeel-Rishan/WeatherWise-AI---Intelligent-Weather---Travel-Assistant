@@ -16,16 +16,19 @@ export function GeolocateButton({
   variant = 'outline',
   onSelect,
   className,
+  commitToGlobal = true,
 }: {
   variant?: 'icon' | 'inline' | 'outline';
   onSelect?: (location: Location) => void;
   className?: string;
+  commitToGlobal?: boolean;
 }) {
-  const { locate, state, isBusy } = useGeolocate();
+  const { locate, state, isBusy } = useGeolocate(commitToGlobal);
   async function handleClick() {
     const result = await locate();
     if (result?.status === 'success') {
-      toast.success(`Using your location: ${locationToastName(result.location)}`);
+      if (commitToGlobal)
+        toast.success(`Using your location: ${locationToastName(result.location)}`);
       onSelect?.(result.location);
     } else if (result?.status === 'error') {
       toast.custom(

@@ -3,6 +3,7 @@ import { LiveRegion } from '@/components/feedback/live-region';
 import { shouldRetryQuery } from '@/lib/query-client';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { popularLocations } from '@/config/popular-locations';
@@ -63,7 +64,7 @@ function setup(tree = <LocationSearch variant="topbar" />) {
     </QueryClientProvider>,
   );
   return {
-    input: screen.getByRole('combobox', { name: 'Location search' }),
+    input: screen.getByRole('combobox', { name: /Location search|Search for a location/i }),
     user: userEvent.setup(),
   };
 }
@@ -74,6 +75,27 @@ beforeEach(async () => {
   search.mockReset();
 });
 afterEach(() => client?.clear());
+
+it('adds an Explorer selection to recents while leaving the Dashboard selection and toast alone', async () => {
+  useLocationStore.getState().selectLocation(colombo);
+  const success = vi.spyOn(toast, 'success');
+  try {
+    const onSelect = vi.fn();
+    search.mockResolvedValueOnce(apiResult('Kandy', [kandy]));
+    const { user, input } = setup(
+      <LocationSearch variant="inline" commitToGlobal={false} onSelect={onSelect} />,
+    );
+    await user.type(input, 'Kandy');
+    await user.click(await screen.findByRole('option'));
+    const state = useLocationStore.getState();
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith(kandy);
+    expect(state.selectedLocation).toEqual(colombo);
+    expect(state.recentLocations[0]).toEqual(kandy);
+    expect(success).not.toHaveBeenCalled();
+  } finally {
+    success.mockRestore();
+  }
+});
 
 it('shows recents and popular destinations on focus, and removes a recent with the keyboard', async () => {
   useLocationStore.getState().selectLocation(kandy);

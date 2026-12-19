@@ -30,14 +30,19 @@ function readRetryAfter(header: string | null) {
 
 const requestTimeoutMs = 15_000;
 
-export async function apiFetch<T>(path: string, schema: z.ZodType<T>, signal?: AbortSignal) {
+export async function apiFetch<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  signal?: AbortSignal,
+  init?: Omit<RequestInit, 'signal'>,
+) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   signal?.addEventListener('abort', cancel, { once: true });
   const timer = setTimeout(cancel, requestTimeoutMs);
   try {
     signal?.throwIfAborted();
-    const response = await fetch(`${apiUrl}${path}`, { signal: controller.signal });
+    const response = await fetch(`${apiUrl}${path}`, { ...init, signal: controller.signal });
     const body: unknown = await response.json().catch((error: unknown) => {
       if (error instanceof SyntaxError && !controller.signal.aborted) return undefined;
       throw error;

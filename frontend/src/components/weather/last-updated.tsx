@@ -62,9 +62,11 @@ export function SavedDataBadge({ absolute }: { absolute: string }) {
 export function LastUpdated({
   meta,
   hideSavedBadge = false,
+  label = 'Updated',
 }: {
-  meta: WeatherMeta;
+  meta: Pick<WeatherMeta, 'fetchedAt' | 'stale'> & { source: string };
   hideSavedBadge?: boolean;
+  label?: string;
 }) {
   const now = useNow(30_000);
   const absolute = new Intl.DateTimeFormat('en', {
@@ -79,7 +81,9 @@ export function LastUpdated({
             type="button"
             className="inline-flex min-h-10 items-center rounded-md text-xs tabular-nums"
           >
-            <time dateTime={meta.fetchedAt}>Updated {formatRelativeTime(meta.fetchedAt, now)}</time>
+            <time dateTime={meta.fetchedAt}>
+              {label} {formatRelativeTime(meta.fetchedAt, now)}
+            </time>
           </button>
         </TooltipTrigger>
         <TooltipContent>Retrieved {absolute} in your local time.</TooltipContent>

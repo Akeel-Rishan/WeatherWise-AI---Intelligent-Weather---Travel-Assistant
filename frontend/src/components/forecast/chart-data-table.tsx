@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { type ForecastChartRow, getRainReading, getChartRowLabel } from '@/lib/chart-data';
 import { formatPercent, formatPrecipitation, formatTemp } from '@/lib/format-weather';
 import type { WeatherUnits } from '@/types/weather';
@@ -31,13 +33,7 @@ export function ChartDataTable({
       : ['Local time', 'Temperature', 'Feels like', 'Rain chance', 'Precipitation'];
 
   return (
-    <details className="group text-sm">
-      <summary className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-1 text-sm font-medium text-brand-text marker:text-brand-text">
-        <span aria-hidden="true" className="text-xs group-open:rotate-90">
-          ▸
-        </span>
-        View data as table
-      </summary>
+    <ChartTableDisclosure>
       <div
         role="region"
         aria-label={`Forecast data table for ${period}`}
@@ -88,6 +84,20 @@ export function ChartDataTable({
           </tbody>
         </table>
       </div>
+    </ChartTableDisclosure>
+  );
+}
+
+export function ChartTableDisclosure({ children }: { children: ReactNode }) {
+  return (
+    <details className="group text-sm">
+      <summary className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-1 text-sm font-medium text-brand-text marker:text-brand-text">
+        <span aria-hidden="true" className="text-xs group-open:rotate-90">
+          ▸
+        </span>
+        View data as table
+      </summary>
+      {children}
     </details>
   );
 }

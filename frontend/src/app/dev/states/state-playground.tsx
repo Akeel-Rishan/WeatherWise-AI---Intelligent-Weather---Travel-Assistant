@@ -11,6 +11,8 @@ import { showUnitSwitchFailure } from '@/components/feedback/unit-switch-toast';
 import { ChartPanelSkeleton } from '@/components/forecast/chart-skeleton';
 import { ForecastSection } from '@/components/forecast/forecast-section';
 import { ForecastSkeleton } from '@/components/forecast/forecast-skeleton';
+import { ExplorerResults } from '@/components/history/explorer-results';
+import { ExplorerSkeleton } from '@/components/history/explorer-skeleton';
 import { AppShell } from '@/components/layout/app-shell';
 import {
   LocationChipSkeleton,
@@ -25,6 +27,11 @@ import { HeroSkeleton, StatsSkeleton } from '@/components/weather/weather-skelet
 import { popularLocations } from '@/config/popular-locations';
 import { errorView, type AppErrorView } from '@/lib/errors';
 import { nullForecast, nullWeather } from '@/test/fixtures/weather/fixtures';
+import {
+  emptyHistory,
+  missingHistory,
+  preliminaryHistory,
+} from '@/test/fixtures/historical/fixtures';
 import { ApiError } from '@/types/api';
 
 const kinds = [
@@ -170,6 +177,25 @@ export function StatePlayground() {
             timeZone={nullData.location.timezone}
           />
           <ForecastSection weather={nullData} location={location} />
+        </section>
+        <section className="grid min-w-0 gap-4" aria-labelledby="playground-history">
+          <h2 id="playground-history" className="text-lg font-semibold">
+            Historical Explorer
+          </h2>
+          <ExplorerSkeleton rows={10} />
+          <ExplorerResults result={emptyHistory} location={location} saveDisabled />
+          <ExplorerResults
+            result={{
+              ...missingHistory,
+              stats: { ...missingHistory.stats, provisionalDays: 3 },
+              daily: missingHistory.daily.map((row, index) => ({
+                ...row,
+                provisional: preliminaryHistory.daily[index].provisional,
+              })),
+            }}
+            location={location}
+            saveDisabled
+          />
         </section>
       </div>
     </AppShell>

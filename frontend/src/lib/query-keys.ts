@@ -7,6 +7,22 @@ export const queryKeys = {
     submitted: (query: string) => ['locations', 'submitted', query] as const,
   },
 } as const;
+
+export const historicalKeys = {
+  result: (
+    lat4: number | null,
+    lon4: number | null,
+    startDate: string,
+    endDate: string,
+    unit: TemperatureUnit,
+  ) => ['historical', 'result', lat4, lon4, startDate, endDate, unit] as const,
+};
+
+export const historyKeys = {
+  all: ['history'] as const,
+  list: (filters?: Readonly<Record<string, string | number>>) =>
+    ['history', 'list', filters] as const,
+};
 export const weatherKeys = {
   overview: (
     lat2: number | null,

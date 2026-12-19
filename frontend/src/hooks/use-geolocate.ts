@@ -55,10 +55,9 @@ function fallbackLocation(latitude: number, longitude: number): Location {
   };
 }
 
-export function useGeolocate() {
+export function useGeolocate(commitToGlobal = true) {
   const [state, setState] = useState<State>({ status: 'idle' });
   const request = useRef<AbortController | null>(null);
-  const selectLocation = useLocationStore((store) => store.selectLocation);
   useEffect(() => () => request.current?.abort(), []);
 
   async function locate(): Promise<Outcome | null> {
@@ -84,11 +83,13 @@ export function useGeolocate() {
         location = fallbackLocation(lat, lon);
       }
       if (controller.signal.aborted) return null;
-      if (useLocationStore.getState().selectedLocation !== selectionAtStart) {
+      const store = useLocationStore.getState();
+      if (commitToGlobal && store.selectedLocation !== selectionAtStart) {
         setState({ status: 'idle' });
         return null;
       }
-      selectLocation(location);
+      if (commitToGlobal) store.selectLocation(location);
+      else store.addRecent(location);
       const result = { status: 'success', location } as const;
       setState(result);
       return result;

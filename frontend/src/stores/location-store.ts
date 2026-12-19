@@ -13,6 +13,7 @@ const persistedLocations = z.object({
 });
 type PersistedLocations = z.infer<typeof persistedLocations>;
 type LocationState = PersistedLocations & {
+  addRecent: (location: Location) => void;
   selectLocation: (location: Location) => void;
   clearSelectedLocation: () => void;
   removeRecent: (id: string) => void;
@@ -85,6 +86,8 @@ export const useLocationStore = create<LocationState>()(
     (set) => ({
       selectedLocation: null,
       recentLocations: [],
+      addRecent: (location) =>
+        set((state) => ({ recentLocations: uniqueRecents([location, ...state.recentLocations]) })),
       selectLocation: (location) => {
         const selectedLocation = roundedLocation(location);
         set((state) => ({

@@ -39,6 +39,10 @@ type LocationSearchProps = {
   placeholder?: string;
   showRecents?: boolean;
   showGeolocate?: boolean;
+  commitToGlobal?: boolean;
+  inputId?: string;
+  describedBy?: string;
+  invalid?: boolean;
 };
 
 export function LocationSearch(props: LocationSearchProps) {
@@ -60,6 +64,10 @@ function LocationSearchPanel({
   placeholder = 'Search city, postal code or coordinates…',
   showRecents = true,
   showGeolocate = false,
+  commitToGlobal = true,
+  inputId,
+  describedBy,
+  invalid: fieldInvalid,
 }: LocationSearchProps) {
   const instance = useId();
   const listId = `${instance}-locations`;
@@ -180,8 +188,10 @@ function LocationSearchPanel({
   }
 
   function choose(location: Location) {
-    selectLocation(location);
-    toast.success(`Location set to ${locationToastName(location)}`);
+    if (commitToGlobal) {
+      selectLocation(location);
+      toast.success(`Location set to ${locationToastName(location)}`);
+    } else useLocationStore.getState().addRecent(location);
     resetAfterSelection(location);
   }
 
@@ -271,7 +281,7 @@ function LocationSearchPanel({
         />
         <Input
           ref={input}
-          id={variant === 'topbar' ? topbarLocationSearchId : undefined}
+          id={inputId ?? (variant === 'topbar' ? topbarLocationSearchId : undefined)}
           type="text"
           inputMode="search"
           enterKeyHint="search"
@@ -284,8 +294,11 @@ function LocationSearchPanel({
           aria-expanded={open}
           aria-controls={listId}
           aria-activedescendant={activeId}
-          aria-describedby={open && coordinates ? helperId : undefined}
-          aria-invalid={invalid || undefined}
+          aria-describedby={
+            [describedBy, open && coordinates ? helperId : null].filter(Boolean).join(' ') ||
+            undefined
+          }
+          aria-invalid={fieldInvalid || invalid || undefined}
           placeholder={placeholder}
           value={value}
           maxLength={100}
@@ -376,7 +389,11 @@ function LocationSearchPanel({
         {options.some(({ source }) => source === 'nominatim') && <LocationAttribution />}
         {open && showIdle && variant === 'inline' && showGeolocate && (
           <div className="mt-1 border-t pt-1">
-            <GeolocateButton variant="inline" onSelect={resetAfterSelection} />
+            <GeolocateButton
+              variant="inline"
+              commitToGlobal={commitToGlobal}
+              onSelect={resetAfterSelection}
+            />
           </div>
         )}
       </div>

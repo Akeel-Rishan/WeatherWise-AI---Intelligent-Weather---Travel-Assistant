@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { apiFetch } from '@/lib/api';
+import { queryKeys } from '@/lib/query-keys';
 
 const healthSchema = z.object({
   status: z.literal('ok'),
@@ -19,7 +20,7 @@ const healthSchema = z.object({
 
 export function SystemStatus() {
   const health = useQuery({
-    queryKey: ['backend-health'],
+    queryKey: queryKeys.backendHealth,
     queryFn: ({ signal }) => apiFetch('/api/health', healthSchema, signal),
     networkMode: 'always',
     retry: false,

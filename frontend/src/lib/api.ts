@@ -43,7 +43,7 @@ export async function apiFetch<T>(path: string, schema: z.ZodType<T>, signal?: A
   }
 
   throw new ApiError(
-    { code: 'INVALID_RESPONSE', message: 'The backend returned an unexpected response.' },
+    { code: 'INVALID_RESPONSE', message: 'Unexpected response from server' },
     response.status,
   );
 }

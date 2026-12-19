@@ -6,8 +6,8 @@ export function getCountryFlagEmoji(countryCode: string | null | undefined): str
   return String.fromCodePoint(127397 + first.charCodeAt(0), 127397 + second.charCodeAt(0));
 }
 
-export function roundCoordinate(value: number): number {
-  return Number(value.toFixed(4)) || 0;
+export function roundCoordinate(value: number, digits = 4): number {
+  return Number(value.toFixed(digits)) || 0;
 }
 
 export function formatCoordinates(lat: number, lon: number): string {

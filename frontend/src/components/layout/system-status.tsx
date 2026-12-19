@@ -18,15 +18,35 @@ const healthSchema = z.object({
   timestamp: z.iso.datetime(),
 });
 
-export function SystemStatus() {
+export function SystemStatus({ compact = false }: { compact?: boolean } = {}) {
   const health = useQuery({
     queryKey: queryKeys.backendHealth,
     queryFn: ({ signal }) => apiFetch('/api/health', healthSchema, signal),
     networkMode: 'always',
     retry: false,
-    refetchInterval: (query) => (query.state.status === 'success' ? 30_000 : false),
+    refetchInterval: (query) => (compact || query.state.status === 'success' ? 30_000 : false),
   });
   const isChecking = health.isPending || (health.isError && health.isFetching);
+
+  if (compact) {
+    return (
+      <div className="flex min-h-7 flex-wrap items-center gap-x-2 text-xs text-content-muted">
+        {isChecking ? (
+          <>Checking API…</>
+        ) : health.isError ? (
+          <>
+            <CircleAlert aria-hidden="true" className="size-3.5 text-danger-text" /> API
+            disconnected
+          </>
+        ) : (
+          <>
+            <Check aria-hidden="true" className="size-3.5 text-success-text" /> API connected{' '}
+            <span aria-hidden="true">·</span> uptime {Math.floor(health.data.uptime)}s
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <Card

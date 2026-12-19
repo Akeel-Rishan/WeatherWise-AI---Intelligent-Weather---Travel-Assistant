@@ -1,24 +1,25 @@
 'use client';
 
-import { CloudSun, LayoutDashboard, MapPin, Search } from 'lucide-react';
+import { CircleAlert, LayoutDashboard, MapPin } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { toast } from 'sonner';
 
-import { ComingSoon } from '@/components/layout/coming-soon';
 import { PageHeader } from '@/components/layout/page-header';
 import { SystemStatus } from '@/components/layout/system-status';
 import { GeolocateButton } from '@/components/location/geolocate-button';
 import { LocationAttribution } from '@/components/location/location-attribution';
 import { LocationSearch } from '@/components/location/location-search';
-import { SelectedLocationBadge } from '@/components/location/selected-location-badge';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
+import { HeroCard } from '@/components/weather/hero-card';
+import { StatsGrid } from '@/components/weather/stats-grid';
+import { WeatherErrorState } from '@/components/weather/weather-error-state';
+import { WeatherSkeleton } from '@/components/weather/weather-skeleton';
 import { popularLocations } from '@/config/popular-locations';
 import { useHydrated } from '@/hooks/use-hydrated';
-import { focusLocationSearch } from '@/lib/focus-location-search';
-import { formatCoordinates, locationToastName } from '@/lib/format-location';
+import { isWeatherForLocation, useWeatherOverview } from '@/hooks/use-weather-overview';
+import { locationToastName } from '@/lib/format-location';
+import { formatTemp, formatWeatherNumber } from '@/lib/format-weather';
 import { useLocationStore, useSelectedLocation } from '@/stores/location-store';
 import type { Location } from '@/types/location';
 
@@ -65,24 +66,87 @@ function EmptyLocation({ onSelect }: { onSelect: () => void }) {
   );
 }
 
-const sources = {
-  'open-meteo': 'Open-Meteo',
-  nominatim: 'OpenStreetMap',
-  coordinates: 'Coordinates',
-};
-
 export function DashboardContent() {
   const hydrated = useHydrated(useLocationStore.persist);
   const selected = useSelectedLocation();
   const heading = useRef<HTMLHeadingElement>(null);
   const focusSelection = useRef(false);
+  const liveRegion = useRef<HTMLParagraphElement>(null);
+  const announcedLocation = useRef<string | null>(null);
+  const forecast = useWeatherOverview(hydrated ? selected : null);
+  const weather =
+    selected && forecast.data && isWeatherForLocation(forecast.data, selected)
+      ? forecast.data
+      : undefined;
+  const formattedTemperature =
+    weather && weather.current.temperature !== null
+      ? formatTemp(weather.current.temperature, { unitSymbol: weather.meta.units.temperature })
+      : null;
+  const title =
+    hydrated && selected
+      ? [
+          formattedTemperature ? selected.name + ', ' + formattedTemperature : selected.name,
+          'WeatherWise AI',
+        ].join(' · ')
+      : null;
 
   useEffect(() => {
-    if (hydrated && selected && focusSelection.current) {
+    if (weather && heading.current && focusSelection.current) {
       focusSelection.current = false;
-      heading.current?.focus();
+      heading.current.focus();
     }
-  }, [hydrated, selected]);
+  }, [weather]);
+
+  useEffect(() => {
+    if (!title) return;
+    const previous = document.title;
+    document.title = title;
+    return () => {
+      if (document.title === title) document.title = previous;
+    };
+  }, [title]);
+
+  useEffect(() => {
+    if (!selected) {
+      announcedLocation.current = null;
+      if (liveRegion.current) liveRegion.current.textContent = '';
+      return;
+    }
+    if (
+      !weather ||
+      forecast.isPlaceholderData ||
+      announcedLocation.current === selected.id ||
+      !liveRegion.current
+    )
+      return;
+    announcedLocation.current = selected.id;
+    const temperature = weather.current.temperature;
+    const temperaturePart =
+      temperature === null ? '' : formatWeatherNumber(temperature) + ' degrees, ';
+    liveRegion.current.textContent =
+      'Weather updated for ' +
+      selected.name +
+      ': ' +
+      temperaturePart +
+      weather.current.condition.label.toLowerCase() +
+      '.';
+  }, [weather, selected, forecast.isPlaceholderData]);
+
+  function retry() {
+    void forecast.refetch({ cancelRefetch: false });
+  }
+
+  async function refresh() {
+    if (!weather || !selected || forecast.isFetching) return;
+    const next = await forecast.refetch({ cancelRefetch: false });
+    if (
+      next.isSuccess &&
+      next.data?.meta.fetchedAt === weather.meta.fetchedAt &&
+      useLocationStore.getState().selectedLocation?.id === selected.id
+    ) {
+      toast.info('Already showing the latest data');
+    }
+  }
 
   return (
     <>
@@ -95,88 +159,85 @@ export function DashboardContent() {
         }
         icon={LayoutDashboard}
       />
+      <p ref={liveRegion} aria-live="polite" aria-atomic="true" className="sr-only" />
       <div className="grid min-w-0 gap-4 sm:gap-6">
-        <SystemStatus />
         {!hydrated ? (
-          <Card
-            aria-busy="true"
-            aria-label="Loading selected location"
-            className="gap-4 rounded-2xl p-6"
-          >
-            <Skeleton className="h-6 w-36" />
-            <Skeleton className="h-11 max-w-md" />
-            <Skeleton className="h-5 w-24" />
-          </Card>
-        ) : selected ? (
+          <WeatherSkeleton label="Loading selected location" />
+        ) : !selected ? (
           <>
-            <Card
-              aria-labelledby="selected-location-heading"
-              className="min-w-0 gap-4 rounded-2xl p-4 shadow-xs sm:p-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2
-                  ref={heading}
-                  tabIndex={-1}
-                  id="selected-location-heading"
-                  className="text-lg font-semibold"
-                >
-                  Selected location
-                </h2>
+            <SystemStatus />
+            <EmptyLocation
+              onSelect={() => {
+                focusSelection.current = true;
+              }}
+            />
+          </>
+        ) : weather ? (
+          <>
+            {forecast.isError && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-muted px-3 py-1 text-sm text-content-muted sm:px-4"
+              >
+                <span className="flex items-center gap-2">
+                  <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-weather-sunny" />
+                  {"Couldn't refresh. Showing the last loaded data."}
+                </span>
                 <Button
                   type="button"
                   variant="outline"
-                  className="min-h-11 rounded-xl"
-                  onClick={focusLocationSearch}
+                  className="min-h-10"
+                  onClick={retry}
+                  disabled={forecast.isFetching}
                 >
-                  <Search aria-hidden="true" /> Change location
+                  Retry
                 </Button>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <SelectedLocationBadge location={selected} />
-                <Badge variant="secondary" className="border">
-                  {selected.id.startsWith('preset:') ? 'Preset' : sources[selected.source]}
-                </Badge>
-              </div>
-              <p className="text-sm break-words text-content-muted">{selected.displayName}</p>
-              <dl className="grid gap-3 border-t pt-4 text-sm sm:grid-cols-3">
-                <div>
-                  <dt className="text-xs text-content-muted">Coordinates</dt>
-                  <dd className="mt-1 tabular-nums">
-                    {formatCoordinates(selected.latitude, selected.longitude)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-content-muted">Timezone</dt>
-                  <dd className="mt-1 break-words">{selected.timezone ?? 'Unavailable'}</dd>
-                </div>
-                {selected.elevation !== null && (
-                  <div>
-                    <dt className="text-xs text-content-muted">Elevation</dt>
-                    <dd className="mt-1 tabular-nums">
-                      {selected.elevation.toLocaleString('en')} m
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              {selected.source === 'nominatim' && (
-                <div>
-                  <LocationAttribution />
-                </div>
-              )}
-              <GeolocateButton className="justify-self-start self-start sm:hidden" />
-            </Card>
-            <ComingSoon
-              title="Current weather and forecast"
-              description="The forecast for your selected location will appear here in the next step."
-              icon={CloudSun}
+            )}
+            <HeroCard
+              weather={weather}
+              location={selected}
+              headingRef={heading}
+              isFetching={forecast.isFetching}
+              isPlaceholderData={forecast.isPlaceholderData}
+              onRefresh={() => void refresh()}
             />
+            <div
+              key={weather.meta.units.temperature}
+              className="weather-reading weather-stats"
+              data-updating={forecast.isPlaceholderData}
+              aria-busy={forecast.isPlaceholderData}
+            >
+              <StatsGrid
+                current={weather.current}
+                units={weather.meta.units}
+                timeZone={weather.location.timezone}
+              />
+            </div>
+            <footer className="border-t pt-2 text-xs leading-5 text-content-muted">
+              <SystemStatus compact />
+              <p>
+                Weather data by{' '}
+                <a
+                  href="https://open-meteo.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center font-medium text-brand-text underline underline-offset-2"
+                >
+                  Open-Meteo.com
+                </a>
+              </p>
+              {selected.source === 'nominatim' && <LocationAttribution />}
+            </footer>
           </>
-        ) : (
-          <EmptyLocation
-            onSelect={() => {
-              focusSelection.current = true;
-            }}
+        ) : forecast.isError ? (
+          <WeatherErrorState
+            error={forecast.error}
+            onRetry={retry}
+            fetching={forecast.isFetching}
           />
+        ) : (
+          <WeatherSkeleton />
         )}
       </div>
     </>

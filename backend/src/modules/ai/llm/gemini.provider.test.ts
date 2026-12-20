@@ -73,6 +73,7 @@ it('converts requests, preserves parallel function calls and signatures, and pai
     ],
     httpOptions: { retryOptions: { attempts: 1 } },
   });
+  expect(replies.mock.calls[0][0].config).not.toHaveProperty('thinkingConfig');
   await expect(
     provider.generate({
       messages: [
@@ -111,6 +112,19 @@ it('converts requests, preserves parallel function calls and signatures, and pai
     },
   ]);
 });
+
+it.each(['gemini-3.8-flash', 'models/gemini-3.8-flash'])(
+  'uses low thinking for %s to reduce latency within a chat turn',
+  async (model) => {
+    const generate = vi
+      .fn<(args: GenerateContentParameters) => Promise<GenerateContentResponse>>()
+      .mockResolvedValue(generateResponse([{ text: 'OK' }]));
+    const provider = createGeminiProvider({ ...settings, model }, generate);
+
+    await expect(provider.generate(request)).resolves.toMatchObject({ text: 'OK' });
+    expect(generate.mock.calls[0][0].config?.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+  },
+);
 
 it('maps blocked, length and malformed responses', async () => {
   const generate = vi.fn();

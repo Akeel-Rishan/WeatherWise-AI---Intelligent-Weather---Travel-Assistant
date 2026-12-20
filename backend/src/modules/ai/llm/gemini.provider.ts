@@ -7,6 +7,7 @@ import type {
   GenerateContentResponse,
   GoogleGenAI,
   Part,
+  ThinkingLevel,
 } from '@google/genai';
 
 import { AppError } from '../../../utils/AppError.js';
@@ -64,6 +65,7 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
   >();
   const providerIds = new WeakMap<ToolCall, string | undefined>();
   const logModel = options.model.replaceAll(options.key, '[redacted]');
+  const useLowThinking = options.model.replace(/^models\//, '') === 'gemini-3.8-flash';
 
   function contents(messages: LlmMessage[]): Content[] {
     const output: Content[] = [];
@@ -189,6 +191,7 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
           systemInstruction: request.systemInstruction,
           temperature: request.temperature ?? options.temperature,
           maxOutputTokens: request.maxOutputTokens ?? options.maxOutputTokens,
+          ...(useLowThinking ? { thinkingConfig: { thinkingLevel: 'LOW' as ThinkingLevel } } : {}),
           abortSignal: signal,
           httpOptions: {
             timeout: Math.max(1, Math.ceil(deadline - performance.now())),

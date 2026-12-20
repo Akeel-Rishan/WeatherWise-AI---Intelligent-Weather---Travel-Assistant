@@ -3,7 +3,7 @@ export type ToolDeclaration = { name: string; description: string; parameters: J
 export type ToolCall = { id: string; name: string; args: unknown };
 export type LlmMessage =
   | { role: 'user'; text: string }
-  | { role: 'assistant'; text?: string; toolCalls?: ToolCall[] }
+  | { role: 'assistant'; text?: string; toolCalls?: ToolCall[]; providerData?: unknown }
   | { role: 'tool'; toolCallId: string; name: string; result: unknown };
 export type LlmRequest = {
   systemInstruction?: string;
@@ -17,6 +17,7 @@ export type LlmRequest = {
 export type LlmResponse = {
   text: string | null;
   toolCalls: ToolCall[];
+  providerData?: unknown;
   finishReason: 'stop' | 'tool_calls' | 'length' | 'blocked' | 'error';
   usage?: { inputTokens: number; outputTokens: number };
 };

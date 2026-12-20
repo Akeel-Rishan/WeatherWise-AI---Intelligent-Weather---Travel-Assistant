@@ -21,3 +21,21 @@ npm run smoke:ai
 The CLI runs tools directly with no dev server. It reports formatted JSON, compact UTF-8 bytes, and a rough token estimate of bytes divided by four. The Gemini smoke command deliberately makes real model requests when the provider is configured. It covers a plain generation, the Colombo weather round trip, place ambiguity, and an out-of-range forecast.
 
 [Provider and tool architecture](./ai-architecture.md)
+
+## Chat endpoints
+
+- `POST /api/ai/chat` returns `{ "success": true, "data": ChatResponse }`.
+- `POST /api/ai/chat/stream` accepts the same body and returns SSE status events, followed by a final response or an error. Error responses before streaming use the existing JSON envelope.
+- `DELETE /api/ai/sessions/:id` returns `{ "success": true, "data": { "id": "…", "deleted": true } }`. A missing session returns `deleted: false`.
+
+```sh
+curl -sS -H 'Content-Type: application/json' \
+  --data '{"message":"Will it rain in Colombo, Sri Lanka tomorrow?"}' http://localhost:4000/api/ai/chat
+
+curl -N -H 'Content-Type: application/json' \
+  --data '{"message":"What is the forecast for Kandy, Sri Lanka?"}' http://localhost:4000/api/ai/chat/stream
+
+curl -sS -X DELETE http://localhost:4000/api/ai/sessions/00000000-0000-4000-8000-000000000000
+```
+
+The default limit is ten chat or session requests per minute per IP and 200 accepted messages per UTC day. A daily limit response includes `Retry-After` and `error.details.retryAfterSeconds`. A simultaneous turn on the same session returns 409. A full global concurrency gate returns 503. When the session turn cap is reached, the client should offer New chat. `GET /api/ai/status` includes count and rolling latency metrics alongside configuration status. [Client types and SSE grammar](./ai-chat-contract.md)

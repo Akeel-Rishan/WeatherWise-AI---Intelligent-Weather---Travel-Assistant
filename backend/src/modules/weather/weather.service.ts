@@ -33,6 +33,10 @@ import type {
 
 type ProjectionContext = { location: WeatherLocation; meta: WeatherMeta; forecast: CachedForecast };
 
+function forecastKey(lat: number, lon: number) {
+  return `wx:forecast:${lat.toFixed(2)}:${lon.toFixed(2)}`;
+}
+
 async function withForecast<T>(
   endpoint: 'overview' | 'current' | 'hourly' | 'forecast' | 'local-clock',
   input: CurrentQuery,
@@ -49,7 +53,7 @@ async function withForecast<T>(
 
     const lat = roundCoordinate(coordinates.data.lat, 2);
     const lon = roundCoordinate(coordinates.data.lon, 2);
-    const key = `wx:forecast:${lat.toFixed(2)}:${lon.toFixed(2)}`;
+    const key = forecastKey(lat, lon);
     const cached = await weatherCache.getOrSet(
       key,
       env.WEATHER_CACHE_TTL_MS,
@@ -98,7 +102,30 @@ async function withForecast<T>(
   }
 }
 
-export function getLocalClock(lat: number, lon: number, now: () => Date = () => new Date()) {
+export function getLocalClock(
+  lat: number,
+  lon: number,
+  now?: () => Date,
+): Promise<ReturnType<typeof clockInTimeZone>>;
+export function getLocalClock(
+  lat: number,
+  lon: number,
+  now: () => Date,
+  options: { cachedOnly: true },
+): Promise<ReturnType<typeof clockInTimeZone> | undefined>;
+export async function getLocalClock(
+  lat: number,
+  lon: number,
+  now: () => Date = () => new Date(),
+  options?: { cachedOnly: true },
+) {
+  if (options?.cachedOnly) {
+    const cache = await weatherCache.get(
+      forecastKey(roundCoordinate(lat, 2), roundCoordinate(lon, 2)),
+      { allowStale: true },
+    );
+    return cache && clockInTimeZone(now(), cache.value.location.timezone);
+  }
   return withForecast('local-clock', { lat, lon, unit: 'celsius' }, ({ location }) =>
     clockInTimeZone(now(), location.timezone),
   );

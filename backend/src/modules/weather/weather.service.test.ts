@@ -88,8 +88,16 @@ it('uses the rounded cell for caching and preserves the requested coordinates pe
 });
 
 it('gets the local clock from the shared forecast bundle using the injected instant', async () => {
+  const now = () => new Date('2026-12-19T03:00:00Z');
+  await expect(
+    getLocalClock(point.lat, point.lon, now, { cachedOnly: true }),
+  ).resolves.toBeUndefined();
+  expect(fetchForecast).not.toHaveBeenCalled();
   await getOverview(request);
-  const clock = await getLocalClock(point.lat, point.lon, () => new Date('2026-12-19T03:00:00Z'));
+  const clock = await getLocalClock(point.lat, point.lon, now);
+  await expect(getLocalClock(point.lat, point.lon, now, { cachedOnly: true })).resolves.toEqual(
+    clock,
+  );
   expect(clock).toEqual({
     timezone: 'Asia/Colombo',
     utcOffsetSeconds: 19800,

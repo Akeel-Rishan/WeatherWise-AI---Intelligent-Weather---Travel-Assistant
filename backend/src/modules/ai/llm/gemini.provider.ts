@@ -58,6 +58,10 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
   // Replaying the original parts keeps opaque Gemini signatures and parallel call order intact.
   // Weak keys keep this private to a caller's retained tool-call objects.
   const turns = new WeakMap<ToolCall, Part[]>();
+  const opaqueTurns = new WeakMap<
+    object,
+    { parts: Part[]; ids: Map<string, string | undefined> }
+  >();
   const providerIds = new WeakMap<ToolCall, string | undefined>();
   const logModel = options.model.replaceAll(options.key, '[redacted]');
 
@@ -87,9 +91,20 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
         continue;
       }
       const calls = message.toolCalls ?? [];
+      const opaque =
+        typeof message.providerData === 'object' && message.providerData !== null
+          ? opaqueTurns.get(message.providerData)
+          : undefined;
       for (const call of calls)
-        callIds.set(call.id, providerIds.has(call) ? providerIds.get(call) : call.id);
-      const original = calls[0] && turns.get(calls[0]);
+        callIds.set(
+          call.id,
+          opaque?.ids.has(call.id)
+            ? opaque.ids.get(call.id)
+            : providerIds.has(call)
+              ? providerIds.get(call)
+              : call.id,
+        );
+      const original = opaque?.parts ?? (calls[0] && turns.get(calls[0]));
       const parts = original ?? [
         ...(message.text ? [{ text: message.text }] : []),
         ...calls.map(({ id, name, args }) => ({
@@ -138,9 +153,16 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
         .trim() || null;
     if (!text && !toolCalls.length && reason !== 'MAX_TOKENS') throw llmBadResponse();
     const usage = result.usageMetadata;
+    const providerData = toolCalls.length ? Object.freeze({}) : undefined;
+    if (providerData)
+      opaqueTurns.set(providerData, {
+        parts,
+        ids: new Map(toolCalls.map((call) => [call.id, providerIds.get(call)])),
+      });
     return {
       text,
       toolCalls,
+      ...(providerData ? { providerData } : {}),
       finishReason: reason === 'MAX_TOKENS' ? 'length' : toolCalls.length ? 'tool_calls' : 'stop',
       usage: usage
         ? {

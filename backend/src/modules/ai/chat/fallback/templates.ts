@@ -1,0 +1,195 @@
+import { number, object, rows, string, weatherUnit, type ToolExecution } from '../data.js';
+import { buildAdvice } from './advice.js';
+
+const format = (value: unknown, suffix: string) =>
+  number(value) === undefined ? '—' : String(value) + suffix;
+const safeText = (value: unknown) => string(value) ?? 'Conditions unavailable';
+export function bestWindow(input: Record<string, unknown>[]) {
+  let best: { from: string; to: string; peak: number } | undefined;
+  const ordered = [...input].sort((a, b) => String(a.time).localeCompare(String(b.time), 'en'));
+  for (let i = 1; i < ordered.length; i++) {
+    const first = ordered[i - 1],
+      last = ordered[i];
+    const from = string(first.time),
+      to = string(last.time),
+      a = number(first.rainChance),
+      b = number(last.rainChance);
+    if (
+      !from ||
+      !to ||
+      a === undefined ||
+      b === undefined ||
+      Number(to.slice(0, 2)) - Number(from.slice(0, 2)) !== 1
+    )
+      continue;
+    const peak = Math.max(a, b);
+    if (!best || peak < best.peak) best = { from, to, peak };
+  }
+  return best;
+}
+function extrema(list: Record<string, unknown>[], key: string, kind: 'min' | 'max') {
+  const values = list.flatMap((row) => number(row[key]) ?? []);
+  return values.length ? Math[kind](...values) : undefined;
+}
+function lookupSections(entry: ToolExecution) {
+  const { result, name } = entry;
+  if (!result.ok) return undefined;
+  const data = object(result.data);
+  const { meta } = result;
+  const unit = weatherUnit(meta);
+  const t = meta.units?.temperature ?? '';
+  const wind = meta.units?.wind ? ' ' + meta.units.wind : '';
+  const rain = meta.units?.precipitation ? ' ' + meta.units.precipitation : '';
+  const place = meta.location?.displayName.text;
+  const days = rows(data.days);
+  const hours = rows(data.rows);
+  const summary = object(data.summary);
+  let lines: string[] = [];
+  let advice: string[] = [];
+  if (name === 'getCurrentWeather') {
+    const w = object(data.wind),
+      today = object(data.today);
+    lines = [
+      safeText(object(data.condition).label) +
+        '. Temperature ' +
+        format(data.temperature, t) +
+        ', feels like ' +
+        format(data.feelsLike, t) +
+        '.',
+      'Rain chance ' +
+        format(data.precipitationProbability, '%') +
+        ', wind ' +
+        format(w.speed, wind) +
+        ', UV ' +
+        format(data.uvIndex, '') +
+        '.',
+    ];
+    advice = buildAdvice({
+      unit,
+      rainChanceMax: number(data.precipitationProbability),
+      rainTotalMm: number(data.precipitationNow),
+      high: number(today.high),
+      low: number(today.low),
+      feelsLikeHigh: number(data.feelsLike),
+      uvMax: number(data.uvIndex),
+      gustMax: number(w.gusts),
+    });
+  } else if (name === 'getWeatherForecast') {
+    lines = days.map(
+      (day) =>
+        '- ' +
+        safeText(day.date) +
+        ' · ' +
+        safeText(day.condition) +
+        ', high ' +
+        format(day.high, t) +
+        ', low ' +
+        format(day.low, t) +
+        ', rain chance ' +
+        format(day.rainChanceMax, '%') +
+        '.',
+    );
+    advice = buildAdvice({
+      unit,
+      rainChanceMax: extrema(days, 'rainChanceMax', 'max'),
+      rainTotalMm: extrema(days, 'rainTotalMm', 'max'),
+      high: extrema(days, 'high', 'max'),
+      low: extrema(days, 'low', 'min'),
+      feelsLikeHigh: extrema(days, 'feelsLikeHigh', 'max'),
+      uvMax: extrema(days, 'uvMax', 'max'),
+      gustMax: extrema(days, 'gustMax', 'max'),
+    });
+  } else if (name === 'getHourlyForecast') {
+    const window = bestWindow(hours);
+    const peak = object(summary.peakRainChance);
+    lines = [
+      window
+        ? 'Lowest-rain pair of consecutive hourly readings: ' +
+          window.from +
+          '–' +
+          window.to +
+          ' local, with a peak rain chance of ' +
+          window.peak +
+          '%.'
+        : 'No lower-rain window can be identified from these readings.',
+      'Temperature ' +
+        format(summary.minTemp, t) +
+        ' to ' +
+        format(summary.maxTemp, t) +
+        '. Peak rain chance ' +
+        format(peak.value, '%') +
+        (string(peak.time) ? ' at ' + peak.time : '') +
+        '.',
+    ];
+    advice = buildAdvice({
+      unit,
+      rainChanceMax: number(peak.value),
+      rainTotalMm: number(summary.totalRainMm),
+      high: number(summary.maxTemp),
+      low: number(summary.minTemp),
+      feelsLikeHigh: extrema(hours, 'feelsLike', 'max'),
+      uvMax: extrema(hours, 'uvIndex', 'max'),
+      gustMax: extrema(hours, 'gusts', 'max'),
+    });
+  } else if (name === 'getHistoricalWeather') {
+    const stats = object(data.stats),
+      temperature = object(stats.temperature);
+    lines = [
+      string(data.summary) ?? 'Historical readings are unavailable.',
+      'Mean temperature ' +
+        format(temperature.mean, t) +
+        ', total precipitation ' +
+        format(object(stats.rain).totalMm, rain) +
+        '.',
+    ];
+  } else if (name === 'getSavedWeather') {
+    const records = data.record ? [object(data.record)] : rows(data.records);
+    lines = records
+      .slice(0, 3)
+      .map(
+        (record) =>
+          '- ' +
+          (string(object(object(record.location).displayName).text) ?? 'Saved weather record') +
+          ' · ' +
+          safeText(record.startDate) +
+          ' to ' +
+          safeText(record.endDate),
+      );
+    if (!lines.length) lines = ['No matching saved weather records were found.'];
+  }
+  if (!lines.length) return undefined;
+  const notes = result.notes?.filter((note): note is string => typeof note === 'string') ?? [];
+  return {
+    place,
+    lines,
+    notes,
+    advice,
+    stale: meta.stale && meta.fetchedAt ? 'Saved data from ' + meta.fetchedAt + '.' : undefined,
+  };
+}
+
+export function renderLookups(entries: ToolExecution[]) {
+  const groups = entries.flatMap((entry) => lookupSections(entry) ?? []);
+  const headings = new Set<string>();
+  const readings = groups.map(({ place, lines }) => {
+    const heading = place && !headings.has(place) ? '**' + place + '**\n' : '';
+    if (place) headings.add(place);
+    return heading + lines.join('\n');
+  });
+  const notes = new Set(
+    groups.flatMap((group) => [...group.notes, ...(group.stale ? [group.stale] : [])]),
+  );
+  const advice = [...new Set(groups.flatMap((group) => group.advice))];
+  const warning = advice.find((line) => line.includes('official local weather warnings'));
+  const actions = advice.filter((line) => line !== warning);
+  return [
+    ...readings,
+    [...notes, ...(warning ? [warning] : []), ...actions.slice(0, warning ? 2 : 3)].join('\n'),
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+export function renderLookup(entry: ToolExecution) {
+  return renderLookups([entry]);
+}

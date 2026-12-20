@@ -11,10 +11,12 @@ import {
 import { validate } from '../../middleware/validate.js';
 import { AppError } from '../../utils/AppError.js';
 import { declarations, devToolRequest, execute, status } from './ai.controller.js';
+import { createChatRouter } from './chat/chat.routes.js';
 
 export function createAiRouter({ ENABLE_AI_DEV_ROUTES, NODE_ENV } = env) {
   const router = Router();
   router.get('/status', status);
+  router.use(createChatRouter());
   if (ENABLE_AI_DEV_ROUTES && NODE_ENV !== 'production') {
     router.use(
       '/dev/tools',
@@ -54,6 +56,14 @@ openApiRegistry.registerPath({
           model: z.string().nullable(),
           tools: z.array(z.string()),
           limits: z.object({ maxToolCallsPerRequest: z.number().int().positive() }),
+          metrics: z.object({
+            sessions: z.number(),
+            messagesTotal: z.number(),
+            fallbackTotal: z.number(),
+            groundingFailTotal: z.number(),
+            avgLatencyMs: z.number(),
+            p95LatencyMs: z.number(),
+          }),
         }),
       ),
     ),

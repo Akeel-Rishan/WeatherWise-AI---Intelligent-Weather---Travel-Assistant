@@ -90,6 +90,18 @@ const envSchema = z.object({
     .transform((value) => value.toUpperCase() || undefined)
     .optional(),
   ENABLE_AI_DEV_ROUTES: z.stringbool().default(false),
+  AI_CHAT_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
+  AI_DAILY_MESSAGE_CAP: z.coerce.number().int().nonnegative().default(200),
+  AI_MAX_CONCURRENT_LLM: z.coerce.number().int().positive().default(4),
+  AI_SESSION_TTL_MS: z.coerce.number().int().positive().default(1_800_000),
+  AI_MAX_SESSIONS: z.coerce.number().int().positive().default(500),
+  AI_MAX_TURNS_PER_SESSION: z.coerce.number().int().positive().default(30),
+  AI_HISTORY_TURNS: z.coerce.number().int().nonnegative().default(6),
+  AI_MAX_USER_MESSAGE_CHARS: z.coerce.number().int().positive().default(1000),
+  AI_CHAT_TIMEOUT_MS: z.coerce.number().int().min(1).max(120_000).default(25_000),
+  AI_MAX_ITERATIONS: z.coerce.number().int().positive().default(5),
+  AI_GROUNDING_ENABLED: z.stringbool().default(true),
+  AI_FALLBACK_ENABLED: z.stringbool().default(true),
 });
 
 const result = envSchema.safeParse(process.env);

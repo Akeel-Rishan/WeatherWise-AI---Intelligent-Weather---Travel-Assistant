@@ -34,7 +34,12 @@ export function createApp() {
     }),
   );
   app.use(
-    [`${API_PREFIX}/history`, `${API_PREFIX}/weather/historical/export`],
+    [
+      `${API_PREFIX}/history`,
+      `${API_PREFIX}/weather/historical/export`,
+      `${API_PREFIX}/ai/chat`,
+      `${API_PREFIX}/ai/sessions`,
+    ],
     (_req, res, next) => {
       res.set('Cache-Control', 'no-store');
       next();

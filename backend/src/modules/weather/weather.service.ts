@@ -131,12 +131,21 @@ export async function getLocalClock(
   );
 }
 
-export function getOverview(input: OverviewQuery): Promise<WeatherOverview> {
+export function getOverview(
+  input: OverviewQuery,
+  { now }: { now?: Date } = {},
+): Promise<WeatherOverview> {
   return withForecast('overview', input, ({ forecast, location, meta }) => ({
     location,
     current: formatCurrent(forecast.current, input.unit),
     hourly: formatHourly(
-      nextHours(forecast.hourly, forecast.current.observedAt, input.hours),
+      nextHours(
+        forecast.hourly,
+        now
+          ? new Date(now.getTime() + location.utcOffsetSeconds * 1000).toISOString().slice(0, 16)
+          : forecast.current.observedAt,
+        input.hours,
+      ),
       input.unit,
     ),
     daily: formatDaily(forecast.daily.slice(0, input.days), input.unit),

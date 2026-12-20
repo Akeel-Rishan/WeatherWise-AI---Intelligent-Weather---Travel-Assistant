@@ -1,7 +1,7 @@
 import { LRUCache } from 'lru-cache';
 
 export type CacheStatus = 'HIT' | 'MISS' | 'STALE';
-type CacheResult<V> = { value: V; status: CacheStatus };
+type CacheResult<V> = { value: V; status: CacheStatus; coalesced?: true };
 type Lifetime = number | { ttlMs: number; staleTtlMs: number };
 type LifetimeFor<V> = Lifetime | ((value: V) => Lifetime);
 type CacheStats = {
@@ -23,7 +23,7 @@ export interface Cache<V> {
     key: string,
     lifetime: LifetimeFor<V>,
     loader: () => Promise<V>,
-    options?: { staleIfError?: boolean },
+    options?: { staleIfError?: boolean; reportCoalesced?: boolean },
   ): Promise<CacheResult<V>>;
 }
 
@@ -112,7 +112,7 @@ export class LruTtlCache<V> implements Cache<V> {
     key: string,
     lifetime: LifetimeFor<V>,
     loader: () => Promise<V>,
-    { staleIfError = false } = {},
+    { staleIfError = false, reportCoalesced = false } = {},
   ): Promise<CacheResult<V>> {
     const cached = this.read(key, false);
     if (cached) {
@@ -123,7 +123,9 @@ export class LruTtlCache<V> implements Cache<V> {
     const inProgress = this.inFlight.get(key);
     if (inProgress) {
       this.coalesced++;
-      return inProgress;
+      return reportCoalesced
+        ? inProgress.then((result) => ({ ...result, coalesced: true }))
+        : inProgress;
     }
 
     const pending = Promise.resolve()

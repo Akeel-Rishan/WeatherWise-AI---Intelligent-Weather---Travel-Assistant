@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { AssistantStatePlayground } from '@/components/assistant/assistant-state-playground';
+import { AiSummaryPlayground } from '@/components/weather/ai-summary-playground';
 import { ErrorState, type ErrorStateVariant } from '@/components/feedback/error-state';
 import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
@@ -205,6 +206,7 @@ export function StatePlayground() {
         <ExportPlayground />
         <MapStatePlayground />
         <AssistantStatePlayground />
+        <AiSummaryPlayground />
       </div>
     </AppShell>
   );

@@ -12,6 +12,7 @@ export type LlmRequest = {
   toolMode?: 'auto' | 'none' | 'any';
   temperature?: number;
   maxOutputTokens?: number;
+  maxRetries?: number;
   signal?: AbortSignal;
 };
 export type LlmResponse = {

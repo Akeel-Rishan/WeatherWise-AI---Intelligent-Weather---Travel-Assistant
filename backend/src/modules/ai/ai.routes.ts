@@ -12,11 +12,13 @@ import { validate } from '../../middleware/validate.js';
 import { AppError } from '../../utils/AppError.js';
 import { declarations, devToolRequest, execute, status } from './ai.controller.js';
 import { createChatRouter } from './chat/chat.routes.js';
+import { createSummaryRouter } from './summary/summary.routes.js';
 
 export function createAiRouter({ ENABLE_AI_DEV_ROUTES, NODE_ENV } = env) {
   const router = Router();
   router.get('/status', status);
   router.use(createChatRouter());
+  router.use(createSummaryRouter(ENABLE_AI_DEV_ROUTES && NODE_ENV !== 'production'));
   if (ENABLE_AI_DEV_ROUTES && NODE_ENV !== 'production') {
     router.use(
       '/dev/tools',
@@ -63,6 +65,11 @@ openApiRegistry.registerPath({
             groundingFailTotal: z.number(),
             avgLatencyMs: z.number(),
             p95LatencyMs: z.number(),
+            summariesGenerated: z.number(),
+            summaryTemplate: z.number(),
+            summaryCacheHits: z.number(),
+            summaryGroundingFails: z.number(),
+            summaryBudgetHits: z.number(),
           }),
         }),
       ),

@@ -229,7 +229,11 @@ export function createGeminiProvider(options: Options, mockGenerate?: Generate):
           );
         if (signal.aborted) throw llmTimeout();
         const backoff = (mapped.delay ?? 0) * 1000 + 100 + Math.floor(Math.random() * 150);
-        if (!mapped.retry || attempt >= options.retries || performance.now() + backoff >= deadline)
+        if (
+          !mapped.retry ||
+          attempt >= (request.maxRetries ?? options.retries) ||
+          performance.now() + backoff >= deadline
+        )
           throw mapped.error;
         try {
           await pause(backoff, undefined, { signal });

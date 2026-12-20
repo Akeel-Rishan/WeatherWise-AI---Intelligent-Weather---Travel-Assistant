@@ -1,5 +1,6 @@
 import type { TemperatureUnit } from '@/stores/settings-store';
 import type { ListParams } from '@/lib/history/list-params';
+import type { SummaryPeriod } from '@/types/summary';
 
 export const queryKeys = {
   backendHealth: ['backend-health'],
@@ -9,7 +10,16 @@ export const queryKeys = {
   },
 } as const;
 
-export const aiKeys = { status: () => ['ai', 'status'] as const };
+export const aiKeys = {
+  status: () => ['ai', 'status'] as const,
+  summary: (
+    lat: number | null,
+    lon: number | null,
+    unit: TemperatureUnit,
+    period: SummaryPeriod | null,
+    localDate: string | null,
+  ) => ['ai', 'summary', lat, lon, unit, period, localDate] as const,
+};
 
 export const historicalKeys = {
   result: (

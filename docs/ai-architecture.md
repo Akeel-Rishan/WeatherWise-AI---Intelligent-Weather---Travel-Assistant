@@ -1,5 +1,7 @@
 # WeatherWise AI provider and tools
 
+The Dashboard uses a separate, tool-free generation path. It narrates a compact weather facts block, checks figures and explicit times, and independently caches grounded or template summaries. [Daily summary architecture](./ai-summary.md)
+
 The provider layer, tool registry, and existing data services are independent. The provider sends and receives normalized conversation messages. The registry exposes six read-only declarations, validates model arguments, and executes the selected handler with caller-provided context. Handlers call the same location, weather, and saved-history services as the HTTP API. Tools are framework-agnostic and can be wrapped later. The chat orchestrator owns the production loop, system instruction, session state, and chat rate limits.
 
 ## Provider and configuration

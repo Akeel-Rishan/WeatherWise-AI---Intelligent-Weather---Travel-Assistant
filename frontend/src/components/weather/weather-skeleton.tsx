@@ -1,4 +1,5 @@
 import { SkeletonBlock as Skeleton, SkeletonCircle, SkeletonText } from '@/components/ui/skeleton';
+import { AiSummarySkeleton } from './ai-summary-skeleton';
 
 import {
   heroChipClass,
@@ -12,7 +13,7 @@ import {
 
 const spans = ['', '', statWideClass, '', statWideClass, '', '', '', statFullRowClass];
 
-export function WeatherSkeleton() {
+export function WeatherSkeleton({ showSummary = false }: { showSummary?: boolean } = {}) {
   return (
     <div
       aria-busy="true"
@@ -20,6 +21,7 @@ export function WeatherSkeleton() {
       className="grid gap-4 sm:gap-6"
     >
       <HeroSkeleton />
+      {showSummary && <AiSummarySkeleton />}
       <StatsSkeleton />
     </div>
   );

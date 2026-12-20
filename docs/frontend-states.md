@@ -1,5 +1,9 @@
 # Frontend states
 
+## Dashboard weather summary
+
+The summary waits for the current location and unit's overview. The hero renders independently. A location or unit change reserves the skeleton until matching data arrives. A local-period rollover keeps the previous summary dimmed while refreshing. Template mode displays “Auto summary,” stale weather displays “Saved data,” and a retryable failure shows an inline Retry action. Offline and weather-provider failures hide the card. The playground shows these states. [Summary details](./ai-summary.md)
+
 The Weather History Explorer and Saved records use the shared error card, retry control, offline banner, delayed skeleton, and live region. The saved-records views preserve the unit of each stored response.
 
 | State                         | Saved records                                                               | Saved record detail                                                                    |

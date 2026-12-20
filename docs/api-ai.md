@@ -1,5 +1,11 @@
 # AI configuration and local tools
 
+## Daily summary
+
+`GET /api/ai/summary?lat=6.9271&lon=79.8612&unit=celsius` accepts latitude, longitude, and a temperature unit, including Celsius by default. The success envelope contains text, title, period, tips, grounding, mode, forecast basis and generation time. `X-Cache` identifies a hit, miss or coalesced request. The default limit is 30 requests per minute per IP. A provider failure still returns a forecast-derived template. Weather failures use the usual 502 or 504 envelopes.
+
+`POST /api/ai/dev/summary` accepts coordinates, unit, and optional `nowIso`, `skipLlm`, `skipCache`, and `includeFacts`. It requires `ENABLE_AI_DEV_ROUTES=true` outside production. The `ai:summary` and `eval:summary` scripts support local checks. [Summary facts, limits and examples](./ai-summary.md)
+
 ## `GET /api/ai/status`
 
 Returns the standard success envelope. `data` contains `available`, `provider` (`gemini`, `mock`, or `unconfigured`), `model`, the six `tools`, and `limits.maxToolCallsPerRequest`. Availability describes local configuration. This endpoint sends no request to Gemini and returns no credentials.

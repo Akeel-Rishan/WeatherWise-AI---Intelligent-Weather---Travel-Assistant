@@ -25,8 +25,11 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'rainChance',
     'rainChanceMax',
     'peakRainChance',
+    'peakChance',
+    'rainChanceNow',
+    'maxChance',
   ]),
-  speed: new Set(['speed', 'gusts', 'windSpeed', 'windMax', 'gustMax', 'maxSpeed']),
+  speed: new Set(['speed', 'gusts', 'windSpeed', 'windGusts', 'windMax', 'gustMax', 'maxSpeed']),
   precipitation: new Set([
     'precipitationNow',
     'rainTotalMm',
@@ -75,6 +78,7 @@ export function buildFactIndex(
       if (value !== undefined) {
         const kind =
           fieldClass.get(key) ??
+          (key === 'chance' && parent === 'peakRain' ? 'percent' : undefined) ??
           (key === 'value'
             ? (fieldClass.get(parent) ?? (path.includes('temperature') ? 'temperature' : undefined))
             : key === 'mean' && parent === 'temperature'

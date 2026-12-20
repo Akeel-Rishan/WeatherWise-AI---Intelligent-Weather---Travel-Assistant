@@ -14,6 +14,7 @@ import { LocationAttribution } from '@/components/location/location-attribution'
 import { LocationSearch } from '@/components/location/location-search';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { AiSummarySection } from '@/components/weather/ai-summary-card';
 import { HeroCard } from '@/components/weather/hero-card';
 import { StatsGrid } from '@/components/weather/stats-grid';
 import { WeatherSkeleton } from '@/components/weather/weather-skeleton';
@@ -248,7 +249,7 @@ export function DashboardContent() {
               className="contents"
               style={{ visibility: showSkeleton ? 'visible' : 'hidden' }}
             >
-              <WeatherSkeleton />
+              <WeatherSkeleton showSummary={online} />
               <ForecastSkeleton />
             </div>
           </div>
@@ -283,6 +284,14 @@ export function DashboardContent() {
                 isPlaceholderData={pending}
                 hideSavedBadge={!online || failed}
                 onRefresh={() => void refresh()}
+              />
+            </SectionErrorBoundary>
+            <SectionErrorBoundary label="weather summary" resetKey={selected.id}>
+              <AiSummarySection
+                location={selected}
+                overview={weather}
+                ready={forecast.isSuccess && !forecast.isPlaceholderData && !unitPending}
+                online={online}
               />
             </SectionErrorBoundary>
             <SectionErrorBoundary

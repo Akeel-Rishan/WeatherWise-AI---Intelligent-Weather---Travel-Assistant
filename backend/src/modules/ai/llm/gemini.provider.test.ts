@@ -149,6 +149,15 @@ it('bounds the full request and handles caller cancellation', async () => {
   expect(generate).toHaveBeenCalledOnce();
 });
 
+it('honors a request-level zero retry budget', async () => {
+  const generate = vi.fn().mockRejectedValue({ status: 503 });
+  const provider = createGeminiProvider(settings, generate);
+  await expect(provider.generate({ ...request, maxRetries: 0 })).rejects.toMatchObject({
+    code: 'AI_UNAVAILABLE',
+  });
+  expect(generate).toHaveBeenCalledOnce();
+});
+
 it('retries network and 5xx once, only retries 429 with an explicit delay, and never logs private provider errors', async () => {
   const backendLog = vi.spyOn(logger, 'error');
   const callsLog = vi.spyOn(logger, 'info');

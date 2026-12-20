@@ -10,6 +10,8 @@ import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { popularLocations } from '@/config/popular-locations';
 import { getWeatherOverview } from '@/lib/api/weather';
+import { getAiSummary } from '@/lib/api/summary';
+import { summaryFixture } from '@/test/fixtures/weather/summary';
 import { shouldRetryQuery } from '@/lib/query-client';
 import { useLocationStore } from '@/stores/location-store';
 import { useSettingsStore } from '@/stores/settings-store';
@@ -45,6 +47,7 @@ vi.mock('@/components/forecast/forecast-section', () => ({
   ),
 }));
 vi.mock('@/lib/api/weather', () => ({ getWeatherOverview: vi.fn() }));
+vi.mock('@/lib/api/summary', () => ({ getAiSummary: vi.fn() }));
 const getOverview = vi.mocked(getWeatherOverview);
 const [colombo, kandy] = popularLocations;
 
@@ -85,6 +88,23 @@ beforeEach(async () => {
   commits.chart.mockClear();
   commits.stats.mockClear();
   getOverview.mockReset().mockResolvedValue(colomboWeather);
+  vi.mocked(getAiSummary)
+    .mockReset()
+    .mockImplementation(async ({ unit }) =>
+      unit === 'celsius'
+        ? summaryFixture
+        : {
+            ...summaryFixture,
+            summary: {
+              text: 'Clouds linger through the afternoon, with temperatures reaching 83°F.',
+            },
+            basis: {
+              ...summaryFixture.basis,
+              unit,
+              units: { ...summaryFixture.basis.units, temperature: '°F' },
+            },
+          },
+    );
   useSettingsStore.getState().setTemperatureUnit('celsius');
   await useSettingsStore.persist.rehydrate();
 });
@@ -269,13 +289,22 @@ it('hides a previous location while retaining readings during a unit change for 
   await hydrate(colombo);
   renderDashboard();
   const hero = await screen.findByRole('article', { name: 'Current weather' });
+  const summary = await screen.findByRole('region', { name: 'This afternoon' });
+  expect(hero.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(getOverview.mock.invocationCallOrder[0]).toBeLessThan(
+    vi.mocked(getAiSummary).mock.invocationCallOrder[0],
+  );
   const announcement = screen.getByText('Weather updated for Colombo: 28°C, overcast.');
   act(() => useSettingsStore.getState().requestUnit('fahrenheit'));
+  expect(screen.queryByRole('region', { name: 'This afternoon' })).toBeNull();
+  expect(screen.getByLabelText('Loading weather summary')).toBeInTheDocument();
   expect(hero).toHaveAttribute('data-updating', 'true');
   expect(within(hero).getByText('28°C')).toBeInTheDocument();
   expect(screen.queryByLabelText('Loading weather for Colombo')).toBeNull();
   await act(async () => resolveUnit(colomboFahrenheit));
   expect(await within(hero).findByText('83°F')).toBeInTheDocument();
+  expect(await screen.findByText(/temperatures reaching 83°F/)).toBeVisible();
+  expect(screen.queryByText(/temperatures reaching 28°C/)).toBeNull();
   expect(announcement).toHaveTextContent('Weather updated for Colombo: 83°F, overcast.');
   act(() => useLocationStore.getState().selectLocation(kandy));
   expect(screen.getByLabelText('Loading weather for Kandy')).toHaveAttribute('aria-busy', 'true');

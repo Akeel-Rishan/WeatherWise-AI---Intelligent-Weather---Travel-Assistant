@@ -89,7 +89,16 @@ const metadata = z.object({
   localDate: nullableString,
 });
 export const cardSchema = z.object({
-  type: z.enum(['current', 'forecast', 'hourly', 'historical', 'saved', 'activity', 'comparison']),
+  type: z.enum([
+    'current',
+    'forecast',
+    'hourly',
+    'historical',
+    'saved',
+    'activity',
+    'comparison',
+    'trip',
+  ]),
   title: z.string(),
   location: resolvedLocation.nullable(),
   unit,

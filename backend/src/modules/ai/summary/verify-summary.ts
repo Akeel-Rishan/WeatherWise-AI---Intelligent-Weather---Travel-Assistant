@@ -6,7 +6,7 @@ import { summaryPromptData } from './summary-prompt.js';
 
 const clock =
   /(?<![\w:])(?:(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b|([01]?\d|2[0-3]):([0-5]\d)\b|\b(noon|midnight)\b)/gi;
-function clocks(text: string) {
+export function clocks(text: string) {
   return [...text.matchAll(clock)].map((m) => ({
     raw: m[0],
     index: m.index,

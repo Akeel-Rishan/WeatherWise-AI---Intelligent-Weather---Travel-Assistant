@@ -1,4 +1,7 @@
 import { Award, Scale, TrendingUp, ShieldAlert } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { tripLink } from '@/lib/trip/search-params';
 import type { Ref } from 'react';
 import { ScoreGauge, SuitabilityBadge } from '@/components/planner/score-gauge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -81,6 +84,26 @@ export function WinnerCard({
           {winner.strength === 'tie' && tieTradeoff && (
             <p className="text-sm text-content-muted">{tieTradeoff.text}</p>
           )}
+          <div>
+            <Button asChild variant="outline" className="min-h-11 whitespace-normal">
+              <Link
+                href={tripLink(
+                  {
+                    latitude: leader.latitude,
+                    longitude: leader.longitude,
+                    name: leader.name,
+                    admin1: leader.admin1 ?? undefined,
+                    country: leader.country ?? undefined,
+                    countryCode: leader.countryCode ?? undefined,
+                  },
+                  data.activity.id,
+                  data.range.when ?? data.range.startDate + '..' + data.range.endDate,
+                )}
+              >
+                Plan a trip to {leader.name}
+              </Link>
+            </Button>
+          </div>
         </>
       ) : (
         <p>Not enough destinations to compare.</p>

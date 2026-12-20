@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { activityBandSchema } from './activities';
+import { activityBandSchema, activityId } from './activities';
+import { tripTypeIds, preferenceIds, slotModes, rainLevels } from './trip';
 
 export const unitSchema = z.enum(['celsius', 'fahrenheit']);
 const latitude = z.number().min(-90).max(90);
@@ -115,6 +116,43 @@ const activityData = z.object({
   warnings: z.array(z.object({ date: z.iso.date(), type: z.string() })).optional(),
 });
 export const chatCardSchema = z.discriminatedUnion('type', [
+  cardBase.extend({
+    type: z.literal('trip'),
+    data: z.object({
+      trip: z.object({
+        startDate: z.iso.date(),
+        endDate: z.iso.date(),
+        days: z.number().int(),
+        label: z.string(),
+        when: z.string().nullable(),
+        tripType: z.object({ id: z.enum(tripTypeIds), label: z.string() }),
+        activities: z.array(z.object({ id: activityId, label: z.string() })),
+        preferences: z.array(z.enum(preferenceIds)),
+        includeTravelDays: z.boolean(),
+      }),
+      days: z.array(
+        z.object({
+          day: z.number(),
+          weekday: z.string(),
+          date: z.iso.date(),
+          high: z.number().nullable(),
+          low: z.number().nullable(),
+          rainChanceMax: z.number().nullable(),
+          condition: z.string().nullable(),
+          slots: z.object({
+            morning: z.object({ mode: z.enum(slotModes) }),
+            afternoon: z.object({ mode: z.enum(slotModes) }),
+            evening: z.object({ mode: z.enum(slotModes) }),
+          }),
+        }),
+      ),
+      packing: z.object({ essential: z.array(z.string()) }),
+      rain: z.object({ level: z.enum(rainLevels) }),
+      considerations: z.array(z.string()),
+      warnings: z.object({ officialWarningsReminder: z.boolean() }),
+      disclaimer: z.string(),
+    }),
+  }),
   cardBase.extend({
     type: z.literal('comparison'),
     data: z.object({

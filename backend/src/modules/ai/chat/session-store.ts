@@ -1,11 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import type { ResolvedLocationSummary } from '../tools/types.js';
+import type { Preference, TripType } from '../../travel/config/trip-types.js';
+import type { ActivityId } from '../../activities/activity-profiles.js';
 
 export type Focus = {
   location: ResolvedLocationSummary | null;
   when: string | null;
   activity: string | null;
   comparisonPlaces?: string[];
+  tripType?: TripType;
+  tripActivities?: ActivityId[];
+  tripPreferences?: Preference[];
+  tripTravelDays?: boolean;
 };
 export type ChatTurn = { userText: string; assistantText: string; toolDigest: string; at: string };
 export type Session = {

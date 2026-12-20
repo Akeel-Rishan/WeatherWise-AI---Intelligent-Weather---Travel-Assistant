@@ -26,3 +26,7 @@ The Saved records URL carries the search, filters, sort, page size and page. Def
 Desktop headers sort Location, Date range and Saved. Date range sorts by start date by default. The sort selector is available at every width and also offers end date and last updated in both directions. The active date or timestamp header reflects the selected sort.
 
 The live region announces “1 record found”, “N records found”, “No records found” or “Page X of Y” after the new result settles.
+
+## Trip plan
+
+`/dev/states` includes the trip empty, loading, offline, forecast failure, stale, travel, indoor, carry-light and overview variants. The overview query starts after the forecast plan succeeds for the same inputs and reserves space independently. The trip stores its inputs in the URL. Only packing ticks and custom checklist labels are stored locally, under `ww-packing-v1`. Its plan key includes the resolved dates, destination coordinates, trip type, activities, preferences, travel days and rules version. It omits the display unit so changing units preserves packing progress.

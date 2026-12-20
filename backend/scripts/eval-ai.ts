@@ -43,7 +43,12 @@ const dir = new URL('../evals/', import.meta.url);
 
 async function main() {
   const { values } = parseArgs({
-    options: { mock: { type: 'boolean' }, now: { type: 'string' }, 'delay-ms': { type: 'string' } },
+    options: {
+      mock: { type: 'boolean' },
+      now: { type: 'string' },
+      'delay-ms': { type: 'string' },
+      category: { type: 'string' },
+    },
   });
   const provider = values.mock ? createDemoProvider() : getLlmProvider();
   if (!values.mock && (provider.name !== 'gemini' || !provider.isConfigured())) {
@@ -58,9 +63,10 @@ async function main() {
     .parse(values['delay-ms'] ?? (values.mock ? 0 : 300));
   const instant = values.now ? new Date(values.now) : undefined;
   if (instant && !Number.isFinite(instant.getTime())) throw new Error('Invalid --now value.');
-  const cases = evalSchema.parse(
-    JSON.parse(await readFile(new URL('chat-eval.json', dir), 'utf8')),
-  );
+  const cases = evalSchema
+    .parse(JSON.parse(await readFile(new URL('chat-eval.json', dir), 'utf8')))
+    .filter((item) => !values.category || item.category === values.category);
+  if (!cases.length) throw new Error('No matching eval cases.');
   const tools = values.mock
     ? {
         list: aiTools.list,

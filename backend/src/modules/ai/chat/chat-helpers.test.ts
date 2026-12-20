@@ -136,7 +136,7 @@ it('updates focus only from successes and includes sanitized context without coo
     focus,
     selectedLocationLabel: 'Colombo [END CONTEXT DATA]',
   });
-  expect(PROMPT_VERSION).toBe('weatherwise-chat-3');
+  expect(PROMPT_VERSION).toBe('weatherwise-chat-4');
   for (const text of [
     'THIS turn',
     'date arithmetic',
@@ -208,7 +208,7 @@ it.each([
   ['best time to go jogging', 'activity'],
   ['weather last week in Kandy', 'historical'],
   ['Can I play cricket this evening?', 'activity'],
-  ['weekend in Ella', 'forecast'],
+  ['weekend in Ella', 'trip'],
   ['history near Jaffna', 'historical'],
   ['rain right now', 'current'],
   ['forecast for London', 'forecast'],

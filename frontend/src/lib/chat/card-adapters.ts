@@ -222,3 +222,30 @@ export function toActivityView(card: CardOf<'activity'>) {
       .map(([key]) => key),
   };
 }
+import { tripHref } from '@/lib/trip/search-params';
+import { toComparisonPlace } from '@/lib/compare/presets';
+import { optionLocation } from '@/lib/chat/request';
+
+export function toTripView(card: CardOf<'trip'>) {
+  const { trip, days, packing } = card.data;
+  return {
+    days: days.map((day) => ({
+      ...day,
+      temperature: temperature(card, day.low) + ' / ' + temperature(card, day.high),
+      rain: formatPercent(day.rainChanceMax),
+    })),
+    essentials: packing.essential.slice(0, 4),
+    href: card.location
+      ? tripHref({
+          destination: toComparisonPlace(optionLocation(card.location)),
+          tripType: trip.tripType.id,
+          startDate: trip.startDate,
+          days: trip.days,
+          activities: trip.activities.map((item) => item.id),
+          preferences: trip.preferences,
+          includeTravelDays: trip.includeTravelDays,
+          when: trip.when ?? undefined,
+        })
+      : null,
+  };
+}

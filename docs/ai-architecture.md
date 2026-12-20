@@ -119,3 +119,7 @@ Use the location and date focus for follow-ups such as what about hiking or and 
 {JSON context for this turn}
 [END CONTEXT DATA]
 ```
+
+## Trip planning and overview
+
+The trip plan and packing checklist are deterministic. The tool `generateTravelRecommendations` uses the same plan service as the Travel Planner route and returns a compact result. Follow-ups retain the resolved trip dates and destination in the in-memory chat focus. The trip overview runs independently and has its own budget, cache, fallback metrics and grounding checks. It sends only precomputed trip facts to the model. See the [Travel API](api-travel.md).

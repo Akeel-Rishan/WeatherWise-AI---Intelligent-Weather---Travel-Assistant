@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 export const PLANNER_TABS = [
   { id: 'activities', label: 'Activities', href: '/travel-planner' },
   { id: 'compare', label: 'Compare', href: '/travel-planner/compare' },
+  { id: 'trip', label: 'Trip plan', href: '/travel-planner/trip' },
 ];
 export function PlannerTabs() {
   const pathname = usePathname();

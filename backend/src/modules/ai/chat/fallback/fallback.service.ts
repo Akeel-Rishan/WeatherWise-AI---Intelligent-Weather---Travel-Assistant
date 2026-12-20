@@ -4,6 +4,7 @@ import type { ResolvedLocationSummary } from '../../tools/types.js';
 import type { ToolExecution } from '../data.js';
 import type { Focus } from '../session-store.js';
 import { routeMessage } from './router.js';
+import { venueScopeReply } from './trip-intent.js';
 import { renderLookup, renderLookups } from './templates.js';
 
 type Execute = (name: string, args: unknown) => Promise<ToolExecution>;
@@ -16,6 +17,7 @@ const names = {
   activity: 'calculateActivityScore',
   activity_range: 'findBestTimeWindow',
   compare: 'compareDestinations',
+  trip: 'generateTravelRecommendations',
 };
 export async function runFallback({
   message,
@@ -51,6 +53,7 @@ export async function runFallback({
       : 'The AI assistant is temporarily unavailable, so here is the latest available data.';
   let clarification = getClarification(entries);
   if (clarification) return { text: clarificationText(clarification), clarification };
+  if (route.intent === 'trip' && route.venue) return { text: venueScopeReply, clarification: null };
   if ('unsupportedDays' in route && route.unsupportedDays)
     return {
       text: 'Forecasts cover up to seven local days. Would you like the nearest available forecast?',
@@ -71,7 +74,13 @@ export async function runFallback({
     route.intent !== 'compare' &&
     location.kind === 'none'
   )
-    return { text: 'Which place should I check?', clarification: null };
+    return {
+      text:
+        route.intent === 'trip'
+          ? 'Which destination are you planning for?'
+          : 'Which place should I check?',
+      clarification: null,
+    };
   if (!matching.length && !signal.aborted && degradedReason !== 'grounding_failed') {
     const place =
       location.kind === 'query'
@@ -94,14 +103,16 @@ export async function runFallback({
               activity: route.activity,
               when: route.when,
             }
-          : {
-              location: place,
-              ...(route.intent === 'current' ? {} : { when: route.when }),
-              ...(route.intent === 'activity' || route.intent === 'activity_range'
-                ? { activity: route.activity }
-                : {}),
-              ...('hourRange' in route ? route.hourRange : {}),
-            };
+          : route.intent === 'trip'
+            ? { ...route.args, location: place }
+            : {
+                location: place,
+                ...(route.intent === 'current' ? {} : { when: route.when }),
+                ...(route.intent === 'activity' || route.intent === 'activity_range'
+                  ? { activity: route.activity }
+                  : {}),
+                ...('hourRange' in route ? route.hourRange : {}),
+              };
     const primary = await execute(name, args);
     matching = [primary];
     if (primary.result.ok && route.intent === 'current' && !signal.aborted)

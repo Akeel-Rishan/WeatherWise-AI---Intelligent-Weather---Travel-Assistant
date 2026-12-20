@@ -1,0 +1,906 @@
+{
+  "destination": {
+    "name": "Ella",
+    "latitude": 6.8667,
+    "longitude": 81.0466,
+    "admin1": null,
+    "country": null,
+    "countryCode": null,
+    "timezone": "Asia/Colombo",
+    "timezoneAbbreviation": "GMT+5:30",
+    "utcOffsetSeconds": 19800,
+    "elevation": 9
+  },
+  "trip": {
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-21",
+    "days": 3,
+    "when": "next_3_days",
+    "resolvedFrom": "when",
+    "label": "Sat 19 Dec – Mon 21 Dec",
+    "tripType": {
+      "id": "hiking_trip",
+      "label": "Hiking trip"
+    },
+    "activities": [
+      {
+        "id": "hiking",
+        "label": "Hiking",
+        "iconKey": "Mountain"
+      },
+      {
+        "id": "photography",
+        "label": "Photography",
+        "iconKey": "Camera"
+      }
+    ],
+    "activitiesDefaulted": true,
+    "preferences": ["carry_light"],
+    "includeTravelDays": true
+  },
+  "availableWindow": {
+    "from": "2026-12-19",
+    "to": "2026-12-25"
+  },
+  "unit": "celsius",
+  "units": {
+    "temperature": "°C",
+    "wind": "km/h",
+    "precipitation": "mm",
+    "pressure": "hPa",
+    "visibility": "km"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-19",
+      "weekday": "Sat",
+      "relativeLabel": "today",
+      "condition": {
+        "code": 61,
+        "label": "Light rain",
+        "description": "Light rain is falling.",
+        "category": "rain",
+        "icon": "rain",
+        "isPrecipitation": true,
+        "severity": 1
+      },
+      "high": 19,
+      "low": 12,
+      "feelsLikeHigh": 19,
+      "feelsLikeLow": 12,
+      "rainChanceMax": 70,
+      "rainTotalMm": 8,
+      "windMax": 10,
+      "gustMax": 18,
+      "uvMax": 4,
+      "uvLevel": "low",
+      "sunrise": "2026-12-19T06:00",
+      "sunset": "2026-12-19T18:00",
+      "hazards": {
+        "thunderstorm": false,
+        "heavyRain": false,
+        "strongGusts": false,
+        "highUv": false,
+        "heat": false,
+        "lowVisibility": false
+      },
+      "tags": ["Wettest day"],
+      "headline": "Rain chance peaks at 70% around 8 AM.",
+      "planB": true,
+      "slots": {
+        "morning": {
+          "kind": "travel",
+          "mode": "travel",
+          "score": null,
+          "from": "06:00",
+          "to": "12:00",
+          "bestActivity": null,
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "08:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": [
+            "Rain chance peaks at 70% around 8 AM",
+            "Comfortable temperatures (12°C–19°C)"
+          ],
+          "travelNote": "Travel and arrival. Peak rain chance 70% around 8 AM.",
+          "suggestions": []
+        },
+        "afternoon": {
+          "kind": "activity",
+          "mode": "indoor",
+          "score": 73,
+          "from": "12:00",
+          "to": "17:00",
+          "bestActivity": "hiking",
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "12:00",
+            "rainMm": 8,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": ["Heavy rain in this slot", "Rain chance peaks at 70% around 12 PM"],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "idea",
+              "text": "An indoor nature exhibit"
+            },
+            {
+              "kind": "idea",
+              "text": "Museums and galleries"
+            },
+            {
+              "kind": "idea",
+              "text": "A café or tea house stop"
+            }
+          ]
+        },
+        "evening": {
+          "kind": "activity",
+          "mode": "indoor",
+          "score": 43,
+          "from": "17:00",
+          "to": "21:00",
+          "bestActivity": null,
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 12,
+            "rainChanceMax": 70,
+            "rainPeakAt": "17:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0.75
+          },
+          "reasons": ["Rain chance peaks at 70% around 5 PM", "Feels cool (12°C)"],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "idea",
+              "text": "Dinner at a restaurant"
+            },
+            {
+              "kind": "idea",
+              "text": "Live music or a cultural show"
+            },
+            {
+              "kind": "idea",
+              "text": "Relaxing at your accommodation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": 2,
+      "date": "2026-12-20",
+      "weekday": "Sun",
+      "relativeLabel": "tomorrow",
+      "condition": {
+        "code": 61,
+        "label": "Light rain",
+        "description": "Light rain is falling.",
+        "category": "rain",
+        "icon": "rain",
+        "isPrecipitation": true,
+        "severity": 1
+      },
+      "high": 19,
+      "low": 12,
+      "feelsLikeHigh": 19,
+      "feelsLikeLow": 12,
+      "rainChanceMax": 70,
+      "rainTotalMm": 8,
+      "windMax": 10,
+      "gustMax": 18,
+      "uvMax": 4,
+      "uvLevel": "moderate",
+      "sunrise": "2026-12-20T06:00",
+      "sunset": "2026-12-20T18:00",
+      "hazards": {
+        "thunderstorm": false,
+        "heavyRain": false,
+        "strongGusts": false,
+        "highUv": false,
+        "heat": false,
+        "lowVisibility": false
+      },
+      "tags": ["Best outdoor day"],
+      "headline": "Rain chance peaks at 70% around 6 AM.",
+      "planB": true,
+      "slots": {
+        "morning": {
+          "kind": "activity",
+          "mode": "outdoor",
+          "score": 73,
+          "from": "06:00",
+          "to": "12:00",
+          "bestActivity": "hiking",
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "06:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": [
+            "Rain chance peaks at 70% around 6 AM",
+            "Comfortable temperatures (12°C–12°C)"
+          ],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "planned",
+              "activityId": "hiking",
+              "text": "Hiking · best 6–10 AM (73/100)"
+            },
+            {
+              "kind": "planned",
+              "activityId": "photography",
+              "text": "Photography · best 6–8 AM (71/100)"
+            },
+            {
+              "kind": "idea",
+              "text": "Scenic viewpoints and photo stops"
+            }
+          ]
+        },
+        "afternoon": {
+          "kind": "activity",
+          "mode": "indoor",
+          "score": 73,
+          "from": "12:00",
+          "to": "17:00",
+          "bestActivity": "hiking",
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "12:00",
+            "rainMm": 8,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": ["Heavy rain in this slot", "Rain chance peaks at 70% around 12 PM"],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "idea",
+              "text": "Museums and galleries"
+            },
+            {
+              "kind": "idea",
+              "text": "A café or tea house stop"
+            },
+            {
+              "kind": "idea",
+              "text": "Shopping and craft markets"
+            }
+          ]
+        },
+        "evening": {
+          "kind": "activity",
+          "mode": "indoor",
+          "score": 43,
+          "from": "17:00",
+          "to": "21:00",
+          "bestActivity": null,
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 12,
+            "rainChanceMax": 70,
+            "rainPeakAt": "17:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0.75
+          },
+          "reasons": ["Rain chance peaks at 70% around 5 PM", "Feels cool (12°C)"],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "idea",
+              "text": "Live music or a cultural show"
+            },
+            {
+              "kind": "idea",
+              "text": "Relaxing at your accommodation"
+            },
+            {
+              "kind": "idea",
+              "text": "A tea or dessert stop"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": 3,
+      "date": "2026-12-21",
+      "weekday": "Mon",
+      "relativeLabel": null,
+      "condition": {
+        "code": 61,
+        "label": "Light rain",
+        "description": "Light rain is falling.",
+        "category": "rain",
+        "icon": "rain",
+        "isPrecipitation": true,
+        "severity": 1
+      },
+      "high": 19,
+      "low": 12,
+      "feelsLikeHigh": 19,
+      "feelsLikeLow": 12,
+      "rainChanceMax": 70,
+      "rainTotalMm": 8,
+      "windMax": 10,
+      "gustMax": 18,
+      "uvMax": 4,
+      "uvLevel": "moderate",
+      "sunrise": "2026-12-21T06:00",
+      "sunset": "2026-12-21T18:00",
+      "hazards": {
+        "thunderstorm": false,
+        "heavyRain": false,
+        "strongGusts": false,
+        "highUv": false,
+        "heat": false,
+        "lowVisibility": false
+      },
+      "tags": [],
+      "headline": "Rain chance peaks at 70% around 6 AM.",
+      "planB": true,
+      "slots": {
+        "morning": {
+          "kind": "activity",
+          "mode": "outdoor",
+          "score": 73,
+          "from": "06:00",
+          "to": "12:00",
+          "bestActivity": "hiking",
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "06:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": [
+            "Rain chance peaks at 70% around 6 AM",
+            "Comfortable temperatures (12°C–12°C)"
+          ],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "planned",
+              "activityId": "hiking",
+              "text": "Hiking · best 6–10 AM (73/100)"
+            },
+            {
+              "kind": "planned",
+              "activityId": "photography",
+              "text": "Photography · best 6–8 AM (71/100)"
+            },
+            {
+              "kind": "idea",
+              "text": "A garden or park visit"
+            }
+          ]
+        },
+        "afternoon": {
+          "kind": "activity",
+          "mode": "indoor",
+          "score": 73,
+          "from": "12:00",
+          "to": "17:00",
+          "bestActivity": "hiking",
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 19,
+            "rainChanceMax": 70,
+            "rainPeakAt": "12:00",
+            "rainMm": 8,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0
+          },
+          "reasons": ["Heavy rain in this slot", "Rain chance peaks at 70% around 12 PM"],
+          "travelNote": null,
+          "suggestions": [
+            {
+              "kind": "idea",
+              "text": "A café or tea house stop"
+            },
+            {
+              "kind": "idea",
+              "text": "Shopping and craft markets"
+            },
+            {
+              "kind": "idea",
+              "text": "Cultural or heritage centres"
+            }
+          ]
+        },
+        "evening": {
+          "kind": "travel",
+          "mode": "travel",
+          "score": null,
+          "from": "17:00",
+          "to": "21:00",
+          "bestActivity": null,
+          "metrics": {
+            "feelsLikeMin": 12,
+            "feelsLikeMax": 12,
+            "rainChanceMax": 70,
+            "rainPeakAt": "17:00",
+            "rainMm": 0,
+            "windMax": 10,
+            "gustMax": 18,
+            "uvMax": 4,
+            "humidityAvg": 55,
+            "visibilityMin": 20,
+            "thunderstorm": false,
+            "condition": {
+              "code": 61,
+              "label": "Light rain",
+              "description": "Light rain is falling.",
+              "category": "rain",
+              "icon": "rain",
+              "isPrecipitation": true,
+              "severity": 1
+            },
+            "darkShare": 0.75
+          },
+          "reasons": ["Rain chance peaks at 70% around 5 PM", "Feels cool (12°C)"],
+          "travelNote": "Return journey. Peak rain chance 70% around 5 PM.",
+          "suggestions": []
+        }
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "activityId": "hiking",
+      "activity": "Hiking",
+      "date": "2026-12-19",
+      "weekday": "Sat",
+      "start": "08:00",
+      "end": "12:00",
+      "score": 73,
+      "labelText": "Moderate",
+      "text": "Best day for hiking: Sat 2026-12-19, 8 AM–12 PM, 73/100 (Moderate)"
+    },
+    {
+      "activityId": "photography",
+      "activity": "Photography",
+      "date": "2026-12-19",
+      "weekday": "Sat",
+      "start": "08:00",
+      "end": "10:00",
+      "score": 71,
+      "labelText": "Moderate",
+      "text": "Best day for photography: Sat 2026-12-19, 8–10 AM, 71/100 (Moderate)"
+    }
+  ],
+  "packing": {
+    "groups": [
+      {
+        "category": "clothing",
+        "label": "Clothing",
+        "items": [
+          {
+            "id": "fleece",
+            "category": "clothing",
+            "label": "Sweater or fleece",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "The coolest hours feel like 12°C."
+          },
+          {
+            "id": "warm_jacket",
+            "category": "clothing",
+            "label": "Warm jacket",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "The coolest hours feel like 12°C."
+          },
+          {
+            "id": "tops",
+            "category": "clothing",
+            "label": "Light breathable tops",
+            "priority": "recommended",
+            "quantityHint": "x4",
+            "reason": "Daytime feels like up to 19°C."
+          },
+          {
+            "id": "long_sleeve",
+            "category": "clothing",
+            "label": "Long-sleeve layer",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Evenings feel as cool as 12°C."
+          },
+          {
+            "id": "quick_dry",
+            "category": "clothing",
+            "label": "Quick-dry clothing",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          },
+          {
+            "id": "underwear_socks",
+            "category": "clothing",
+            "label": "Underwear and socks",
+            "priority": "recommended",
+            "quantityHint": "x4",
+            "reason": "A change for each day and one spare."
+          }
+        ]
+      },
+      {
+        "category": "rain_protection",
+        "label": "Rain protection",
+        "items": [
+          {
+            "id": "umbrella",
+            "category": "rain_protection",
+            "label": "Compact umbrella",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          },
+          {
+            "id": "rain_jacket",
+            "category": "rain_protection",
+            "label": "Rain jacket or poncho",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          },
+          {
+            "id": "bag_cover",
+            "category": "rain_protection",
+            "label": "Waterproof bag cover or dry bag",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          },
+          {
+            "id": "phone_pouch",
+            "category": "rain_protection",
+            "label": "Waterproof pouch for electronics",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          }
+        ]
+      },
+      {
+        "category": "sun_heat",
+        "label": "Sun and heat",
+        "items": [
+          {
+            "id": "sunscreen",
+            "category": "sun_heat",
+            "label": "Sunscreen",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "UV reaches 4."
+          }
+        ]
+      },
+      {
+        "category": "footwear",
+        "label": "Footwear",
+        "items": [
+          {
+            "id": "walking_shoes",
+            "category": "footwear",
+            "label": "Comfortable walking shoes",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "Useful for time on foot."
+          },
+          {
+            "id": "hiking_boots",
+            "category": "footwear",
+            "label": "Hiking shoes or boots with good grip",
+            "priority": "essential",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat. Expect some wet surfaces."
+          },
+          {
+            "id": "waterproof_shoes",
+            "category": "footwear",
+            "label": "Waterproof footwear",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          }
+        ]
+      },
+      {
+        "category": "activity_gear",
+        "label": "Activity gear",
+        "items": [
+          {
+            "id": "daypack",
+            "category": "activity_gear",
+            "label": "Small daypack",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Keep layers and water together during outings."
+          },
+          {
+            "id": "lens_cloth",
+            "category": "activity_gear",
+            "label": "Lens cloth",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Photography is on the plan."
+          },
+          {
+            "id": "camera_cover",
+            "category": "activity_gear",
+            "label": "Camera rain cover",
+            "priority": "recommended",
+            "quantityHint": null,
+            "reason": "Rain chance peaks at 70% on Sat."
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "essential": 6,
+      "recommended": 11,
+      "optional": 0,
+      "total": 17
+    },
+    "carryLightApplied": true
+  },
+  "rainPreparation": {
+    "level": "high",
+    "peakChance": 70,
+    "peakWeekday": "Sat",
+    "tips": [
+      "Pack compact umbrella.",
+      "Pack rain jacket or poncho.",
+      "Pack waterproof pouch for electronics.",
+      "Keep an indoor option ready for Sat afternoon."
+    ],
+    "packingItemIds": ["umbrella", "rain_jacket", "phone_pouch"],
+    "rainDays": [
+      {
+        "date": "2026-12-19",
+        "weekday": "Sat",
+        "relativeLabel": "today",
+        "peakChance": 70,
+        "peakAt": "08:00",
+        "totalMm": 8,
+        "windows": [
+          {
+            "from": "08:00",
+            "to": "21:00"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-20",
+        "weekday": "Sun",
+        "relativeLabel": "tomorrow",
+        "peakChance": 70,
+        "peakAt": "06:00",
+        "totalMm": 8,
+        "windows": [
+          {
+            "from": "06:00",
+            "to": "21:00"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-21",
+        "weekday": "Mon",
+        "relativeLabel": null,
+        "peakChance": 70,
+        "peakAt": "06:00",
+        "totalMm": 8,
+        "windows": [
+          {
+            "from": "06:00",
+            "to": "21:00"
+          }
+        ]
+      }
+    ]
+  },
+  "considerations": [
+    {
+      "kind": "cool_evenings",
+      "severity": "info",
+      "text": "Evenings can feel as cool as 12°C.",
+      "dates": []
+    },
+    {
+      "kind": "daylight",
+      "severity": "info",
+      "text": "Sunset around 6 PM on the first forecast day. Finish daylight activities before dark.",
+      "dates": []
+    }
+  ],
+  "warnings": {
+    "officialWarningsReminder": false,
+    "hazards": []
+  },
+  "alternatives": [
+    {
+      "trigger": "rain",
+      "text": "Keep a sheltered option for rain.",
+      "pool": ["An indoor nature exhibit", "Museums and galleries", "A café or tea house stop"]
+    },
+    {
+      "trigger": "cold",
+      "text": "Use an indoor option during the coolest hours.",
+      "pool": ["An indoor nature exhibit", "Museums and galleries", "A café or tea house stop"]
+    }
+  ],
+  "horizonNote": null,
+  "notes": [
+    "Specific attractions and venues aren't included; suggestions are activity types.",
+    "Today's remaining hours only."
+  ],
+  "rules": {
+    "rulesVersion": "1.0.0",
+    "tripRulesVersion": "1.0.0",
+    "slotHours": {
+      "morning": {
+        "from": 6,
+        "to": 12
+      },
+      "afternoon": {
+        "from": 12,
+        "to": 17
+      },
+      "evening": {
+        "from": 17,
+        "to": 21
+      }
+    },
+    "outdoorThreshold": 65,
+    "formulaNote": "70% average hourly score + 30% weakest hour"
+  },
+  "meta": {
+    "source": "Open-Meteo",
+    "attribution": "Weather data by Open-Meteo",
+    "fetchedAt": "2026-12-19T03:00:00.000Z",
+    "cached": false,
+    "stale": false,
+    "generatedAt": "2026-12-19T03:00:00.000Z"
+  },
+  "disclaimer": "Suitability scores are planning estimates based on forecast data. They are not a safety guarantee."
+}

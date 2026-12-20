@@ -126,3 +126,7 @@ type ChatStreamEvent =
 Open the POST stream with `fetch` and parse UTF-8 text using SSE's blank-line boundary. Each event contains one `event:` line and one JSON `data:` line. Order is `session`, zero or more `status` events, then one `final` or `error`. A `: heartbeat` line is a comment. Initial validation, quota, and capacity errors use HTTP status codes and the usual JSON error envelope. Aborting the stream cancels the pending turn.
 
 Escape user-supplied and third-party display text. Render reply markdown with a restricted parser. Keep provider details, prompts, raw tool arguments and opaque turn data out of client state. Each saved card may include records in different units. Read the record's own unit before formatting its measurements.
+
+## Trip cards
+
+The additive `trip` card uses the existing card envelope and location shape. Its data contains the effective trip type, dates, activities, compact day readings and modes, packing labels, rain concern, considerations and warnings. The assistant reads the units from the card metadata and can open the itinerary with a URL that preserves the resolved inputs.

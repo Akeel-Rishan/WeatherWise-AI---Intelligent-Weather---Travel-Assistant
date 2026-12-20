@@ -3,6 +3,7 @@ import { recognizeActivity } from '../../../activities/activity-profiles.js';
 import { findActivity } from '../focus.js';
 import type { Focus } from '../session-store.js';
 import { comparisonIntent } from './compare-intent.js';
+import { tripIntent } from './trip-intent.js';
 
 export type Intent =
   | 'historical'
@@ -12,7 +13,8 @@ export type Intent =
   | 'saved'
   | 'activity'
   | 'activity_range'
-  | 'compare';
+  | 'compare'
+  | 'trip';
 type PlaceRef =
   | { kind: 'query'; query: string }
   | { kind: 'here' }
@@ -24,7 +26,7 @@ const known =
   /^(?:colombo|ella|kandy|galle|nuwara|eliya|auckland|london|angeles|springfield|jaffna)$/i;
 function placeIn(text: string) {
   for (const match of text.matchAll(
-    /(?=\b(?:in|at|for|near|around|to)\s+([\p{L}\p{M}\d'’., -]+)(?=[?!;:\n]|$))/giu,
+    /(?=\b(?:in|at|for|near|around|to|visit)\s+([\p{L}\p{M}\d'’., -]+)(?=[?!;:\n]|$))/giu,
   )) {
     const tokens = match[1].trim().split(/\s+/);
     const kept: string[] = [];
@@ -65,6 +67,12 @@ export function routeMessage(
   const location = resolvePlace(text, focus, selectedLocation);
   const comparison = comparisonIntent(text, focus);
   if (comparison) return { ...comparison, location, intent: 'compare' as const };
+  const trip = tripIntent(
+    text,
+    focus,
+    location.kind === 'query' || location.kind === 'here' || Boolean(focus.tripType),
+  );
+  if (trip) return { ...trip, location, intent: 'trip' as const };
   const namedActivity = findActivity(text);
   const activity = namedActivity ?? recognizeActivity(focus.activity ?? '');
   const explicit = text.match(/\b\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?\b/)?.[0];

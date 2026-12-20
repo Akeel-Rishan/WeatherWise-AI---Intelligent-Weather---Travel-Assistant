@@ -49,3 +49,9 @@ curl -sS -X DELETE http://localhost:4000/api/ai/sessions/00000000-0000-4000-8000
 ```
 
 The default limit is ten chat or session requests per minute per IP and 200 accepted messages per UTC day. A daily limit response includes `Retry-After` and `error.details.retryAfterSeconds`. A simultaneous turn on the same session returns 409. A full global concurrency gate returns 503. When the session turn cap is reached, the client should offer New chat. `GET /api/ai/status` includes count and rolling latency metrics alongside configuration status. [Client types and SSE grammar](./ai-chat-contract.md)
+
+## Weather-aware trip planning
+
+`generateTravelRecommendations` takes a destination, optional trip type, activity array, preferences, dates and optional arrival or return slots. It resolves the place before reading its forecast and defaults to a three-day sightseeing trip starting tomorrow. Explicit ranges take precedence over the day count. The tool returns the itinerary, packing essentials and warnings from the deterministic service.
+
+`GET /api/ai/status` adds `tripOverviewsGenerated`, `tripOverviewTemplate` and `tripOverviewGroundingFails`. The development-only inspection route is described in the [Travel API](api-travel.md).

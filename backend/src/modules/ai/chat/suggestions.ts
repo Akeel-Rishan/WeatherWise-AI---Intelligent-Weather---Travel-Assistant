@@ -12,6 +12,17 @@ export function buildSuggestions(
   const suggestions = new Set<string>();
   const place = focus.location?.name.text;
   for (const { type, data } of response.cards) {
+    if (type === 'trip' && place) {
+      const highlight = rows(data.highlights)[0];
+      const activity = string(highlight?.activity),
+        weekday = string(highlight?.weekday);
+      if (activity && weekday)
+        suggestions.add('Show the hourly plan for ' + activity + ' on ' + weekday);
+      const preferences = object(data.trip).preferences;
+      if (!Array.isArray(preferences) || !preferences.includes('carry_light'))
+        suggestions.add('What should I pack for ' + place + ' if I want to pack light?');
+      suggestions.add('What if we go a day later?');
+    }
     if (type === 'comparison') {
       const leader = object(data.winner);
       const name = string(object(leader.name).text);

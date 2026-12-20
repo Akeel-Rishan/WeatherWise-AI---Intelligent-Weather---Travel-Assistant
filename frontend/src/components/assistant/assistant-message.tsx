@@ -17,6 +17,7 @@ import { HistoricalCard } from './cards/historical-card';
 import { SavedCard } from './cards/saved-card';
 import { ActivityCard } from './cards/activity-card';
 import { ComparisonCard } from './cards/comparison-card';
+import { TripCard } from './cards/trip-card';
 
 function WeatherCard({ card }: { card: Card }) {
   switch (card.type) {
@@ -34,6 +35,8 @@ function WeatherCard({ card }: { card: Card }) {
       return <ActivityCard card={card} />;
     case 'comparison':
       return <ComparisonCard card={card} />;
+    case 'trip':
+      return <TripCard card={card} />;
   }
 }
 export const AssistantMessage = memo(function AssistantMessage({

@@ -76,3 +76,8 @@ export const compareKeys = {
   ) => ['compare', 'result', destinations, activity, range, duration, unit] as const,
   idle: () => ['compare', 'idle'] as const,
 };
+export const tripKeys = {
+  window: (lat: string, lon: string) => ['trip', 'window', lat, lon] as const,
+  plan: (signature: string) => ['trip', 'plan', signature] as const,
+  overview: (signature: string) => ['trip', 'overview', signature] as const,
+};

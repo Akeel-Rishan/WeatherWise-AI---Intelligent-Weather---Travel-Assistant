@@ -220,6 +220,72 @@ function lookupSections(entry: ToolExecution) {
       ),
       activityDisclaimer,
     ];
+  } else if (name === 'generateTravelRecommendations') {
+    const trip = object(data.trip);
+    const packing = object(data.packing);
+    const rainPrep = object(data.rain);
+    const labels = (value: unknown) =>
+      Array.isArray(value) ? value.flatMap((item) => string(item) ?? []) : [];
+    lines = [
+      'Trip plan · ' + safeText(trip.label),
+      ...days.map((day) => {
+        const slots = object(day.slots);
+        const periods = ['morning', 'afternoon', 'evening'].map((key) => {
+          const slot = object(slots[key]);
+          const idea = labels(slot.ideas)[0] ?? string(slot.note);
+          return (
+            key.charAt(0).toUpperCase() +
+            key.slice(1) +
+            ' ' +
+            safeText(slot.mode) +
+            (idea ? ' (' + idea + ')' : '')
+          );
+        });
+        return (
+          '- Day ' +
+          day.day +
+          ' · ' +
+          safeText(day.weekday) +
+          ' ' +
+          safeText(day.date) +
+          ': ' +
+          format(day.low, t) +
+          ' to ' +
+          format(day.high, t) +
+          ', rain chance ' +
+          format(day.rainChanceMax, '%') +
+          '. ' +
+          periods.join('. ') +
+          '.'
+        );
+      }),
+      ...rows(data.highlights)
+        .slice(0, 2)
+        .map(
+          (h) =>
+            'Best time for ' +
+            safeText(h.activity) +
+            ': ' +
+            safeText(h.weekday) +
+            ' ' +
+            formatActivityRange(safeText(h.start), safeText(h.end)) +
+            ' (' +
+            format(h.score, '/100') +
+            ').',
+        ),
+      ...(labels(packing.essential).length
+        ? ['Pack: ' + labels(packing.essential).join(', ') + '.']
+        : []),
+      ...(labels(packing.recommended).length
+        ? ['Also consider ' + labels(packing.recommended).slice(0, 3).join(', ') + '.']
+        : []),
+      ...labels(rainPrep.tips).slice(0, 1),
+      ...labels(data.considerations).slice(0, 1),
+      ...(object(data.warnings).officialWarningsReminder
+        ? ['Check official local weather warnings.']
+        : []),
+      string(data.disclaimer) ?? activityDisclaimer,
+    ];
   } else if (name === 'getHistoricalWeather') {
     const stats = object(data.stats),
       temperature = object(stats.temperature);

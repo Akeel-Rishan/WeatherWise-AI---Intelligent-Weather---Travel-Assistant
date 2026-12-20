@@ -941,5 +941,162 @@
       "maxLatencyMs": 8000,
       "toolsInclude": ["compareDestinations"]
     }
+  },
+  {
+    "id": "trip-ella-three-days",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Plan a three-day weather-friendly trip to Ella."
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-packing-follow-up",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "What should I pack for Nuwara Eliya this weekend?"
+      },
+      {
+        "message": "What about hiking?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-prd-multipart",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "I'm planning to visit Ella this weekend with my friends. Is it a good time to travel, what should I pack, and when should we go hiking?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000,
+      "toolsExclude": ["getWeatherForecast", "findBestTimeWindow"]
+    }
+  },
+  {
+    "id": "trip-beach-galle",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Beach holiday in Galle for 2 days from tomorrow."
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-business-colombo",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Business trip to Colombo on Monday, will rain affect me?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-window-overflow",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "10-day trip to Kandy."
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsExclude": ["generateTravelRecommendations"]
+    }
+  },
+  {
+    "id": "trip-ambiguous-place",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Plan a trip to Springfield for two days from tomorrow."
+      }
+    ],
+    "expect": {
+      "toolsInclude": ["generateTravelRecommendations"],
+      "clarification": true
+    }
+  },
+  {
+    "id": "trip-generic-venue-types",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Which museum should I visit in Kandy?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsExclude": ["generateTravelRecommendations"]
+    }
+  },
+  {
+    "id": "trip-pack-light",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "What should I pack for Nuwara Eliya tomorrow if I travel light?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-fahrenheit",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Plan a three-day trip to Ella with hiking and photography.",
+        "context": {
+          "unit": "fahrenheit"
+        }
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsInclude": ["generateTravelRecommendations"],
+      "maxLatencyMs": 8000
+    }
+  },
+  {
+    "id": "trip-missing-destination",
+    "category": "trip",
+    "turns": [
+      {
+        "message": "Plan a trip."
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "toolsExclude": ["generateTravelRecommendations"]
+    }
   }
 ]

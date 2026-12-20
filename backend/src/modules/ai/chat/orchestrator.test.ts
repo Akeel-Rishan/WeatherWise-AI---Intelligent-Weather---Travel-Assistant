@@ -54,6 +54,7 @@ const names = [
   'calculateActivityScore',
   'findBestTimeWindow',
   'compareDestinations',
+  'generateTravelRecommendations',
 ];
 const call = (
   name = 'getCurrentWeather',
@@ -108,6 +109,55 @@ function setup(
       .run();
   return { service, store, run, execute };
 }
+
+it('makes one trip call and corrects an invented venue or packing label against the same result', async () => {
+  const tripReading: ToolResult = {
+    ...reading,
+    data: {
+      trip: {
+        tripType: { id: 'hiking_trip' },
+        activities: [{ id: 'hiking' }],
+        startDate: '2026-12-20',
+        endDate: '2026-12-22',
+        label: 'Sun 20 Dec to Tue 22 Dec',
+      },
+      packing: { essential: ['Compact umbrella'], recommended: [], optional: [] },
+      days: [
+        {
+          day: 1,
+          date: '2026-12-20',
+          weekday: 'Sun',
+          low: 24,
+          high: 29,
+          slots: {
+            morning: { mode: 'outdoor' },
+            afternoon: { mode: 'indoor' },
+            evening: { mode: 'flexible' },
+          },
+        },
+      ],
+      highlights: [{ activity: 'Hiking', weekday: 'Sun', start: '08:00', end: '12:00', score: 87 }],
+    },
+  };
+  const provider = createMockProvider([
+    { response: toolAnswer(call('generateTravelRecommendations')) },
+    { response: answer('Visit Golden Valley Museum. Pack a warm jacket.') },
+    { response: answer('Sunday is best for hiking at 87/100. Pack a compact umbrella.') },
+  ]);
+  const execute = vi.fn(async () => tripReading);
+  const reply = await setup(provider, execute).run('Plan a three-day hiking trip to Colombo.');
+  expect(reply).toMatchObject({
+    mode: 'ai',
+    grounding: { status: 'verified' },
+    cards: [{ type: 'trip' }],
+  });
+  expect(reply.reply.text).toContain('87/100');
+  expect(execute).toHaveBeenCalledTimes(1);
+  expect(provider.requests[2].toolMode).toBe('none');
+  expect(JSON.stringify(provider.requests[2].messages.at(-1))).toMatch(
+    /Warm jacket.*Golden Valley Museum/,
+  );
+});
 
 it('uses the provided unit, verifies, passes through provider metadata, and sends plain history on follow-up', async () => {
   const opaque = {};

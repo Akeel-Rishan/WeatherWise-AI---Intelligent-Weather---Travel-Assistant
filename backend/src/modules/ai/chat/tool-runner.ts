@@ -30,6 +30,7 @@ export function createToolRunner({
   authorized,
   message,
   comparisonFollowUp,
+  tripFollowUp,
   emit,
 }: {
   tools: ChatTools;
@@ -38,6 +39,14 @@ export function createToolRunner({
   authorized: ResolvedLocationSummary[];
   message: string;
   comparisonFollowUp?: { places: string[]; activity: string; when: string };
+  tripFollowUp?: {
+    when: string;
+    location: { latitude: number; longitude: number; name: string };
+    tripType?: string;
+    activities?: string[];
+    preferences?: string[];
+    includeTravelDays?: boolean;
+  };
   emit: (event: ChatEvent) => void;
 }) {
   const ids = new Set((message.match(idPattern) ?? []).map((id) => id.toLowerCase()));
@@ -72,6 +81,8 @@ export function createToolRunner({
       input = string(location.query);
     if (name === 'compareDestinations' && comparisonFollowUp)
       return { ...args, ...comparisonFollowUp };
+    if (name === 'generateTravelRecommendations' && tripFollowUp)
+      return { ...args, ...tripFollowUp };
     if (
       choice &&
       input &&

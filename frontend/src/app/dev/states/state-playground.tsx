@@ -7,6 +7,7 @@ import { AssistantStatePlayground } from '@/components/assistant/assistant-state
 import { AiSummaryPlayground } from '@/components/weather/ai-summary-playground';
 import { PlannerPlayground } from '@/components/planner/planner-playground';
 import { ComparePlayground } from '@/components/compare/compare-playground';
+import { TripPlayground } from '@/components/trip/trip-playground';
 import { ErrorState, type ErrorStateVariant } from '@/components/feedback/error-state';
 import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
@@ -211,6 +212,7 @@ export function StatePlayground() {
         <AiSummaryPlayground />
         <PlannerPlayground />
         <ComparePlayground />
+        <TripPlayground />
       </div>
     </AppShell>
   );

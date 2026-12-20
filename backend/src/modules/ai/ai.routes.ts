@@ -13,6 +13,7 @@ import { AppError } from '../../utils/AppError.js';
 import { declarations, devToolRequest, execute, status } from './ai.controller.js';
 import { createChatRouter } from './chat/chat.routes.js';
 import { createSummaryRouter } from './summary/summary.routes.js';
+import { createTravelDevRouter } from '../travel/plan.routes.js';
 
 export function createAiRouter({ ENABLE_AI_DEV_ROUTES, NODE_ENV } = env) {
   const router = Router();
@@ -20,6 +21,7 @@ export function createAiRouter({ ENABLE_AI_DEV_ROUTES, NODE_ENV } = env) {
   router.use(createChatRouter());
   router.use(createSummaryRouter(ENABLE_AI_DEV_ROUTES && NODE_ENV !== 'production'));
   if (ENABLE_AI_DEV_ROUTES && NODE_ENV !== 'production') {
+    router.use(createTravelDevRouter());
     router.use(
       '/dev/tools',
       rateLimit({
@@ -70,6 +72,9 @@ openApiRegistry.registerPath({
             summaryCacheHits: z.number(),
             summaryGroundingFails: z.number(),
             summaryBudgetHits: z.number(),
+            tripOverviewsGenerated: z.number(),
+            tripOverviewTemplate: z.number(),
+            tripOverviewGroundingFails: z.number(),
           }),
         }),
       ),

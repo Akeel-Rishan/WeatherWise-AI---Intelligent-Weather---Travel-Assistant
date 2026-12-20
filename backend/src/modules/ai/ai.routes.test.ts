@@ -61,9 +61,10 @@ it('gates development routes in production and omits them from OpenAPI', async (
         'calculateActivityScore',
         'findBestTimeWindow',
         'compareDestinations',
+        'generateTravelRecommendations',
       ]),
     );
-    expect(list.body.data).toHaveLength(9);
+    expect(list.body.data).toHaveLength(10);
     const result = await request(app)
       .post('/api/ai/dev/tools/getCurrentWeather')
       .send({ args: { location: { query: 'here' } } })

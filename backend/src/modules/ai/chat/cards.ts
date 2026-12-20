@@ -16,6 +16,7 @@ const types: Record<string, Card['type']> = {
   calculateActivityScore: 'activity',
   findBestTimeWindow: 'activity',
   compareDestinations: 'comparison',
+  generateTravelRecommendations: 'trip',
 };
 const labels: Record<string, string> = {
   resolveLocation: 'Location lookup',
@@ -27,6 +28,7 @@ const labels: Record<string, string> = {
   calculateActivityScore: 'Activity suitability',
   findBestTimeWindow: 'Best activity windows',
   compareDestinations: 'Destination comparison',
+  generateTravelRecommendations: 'Trip plan',
 };
 
 export function placeKey(location?: { latitude: number; longitude: number } | null) {

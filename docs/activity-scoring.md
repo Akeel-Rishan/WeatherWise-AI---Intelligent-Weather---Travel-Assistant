@@ -89,3 +89,7 @@ On 21 December 2026 at 08:00, the hourly forecast returned feels-like 28.3°C, 5
 | beach       | 95      | 63        | 70         | 20         | 15           | 30         | 88    | —             |
 
 The running rain chance control point at 60% was raised from 50 to 68 so running scores above cricket in the light-rain scenario. The additional heavy-rain cap covers the prescribed 90%/4 mm scenario. Night running starts at a lower renormalized baseline because the 100-point UV score is excluded. The 15-point penalty is applied to that nighttime baseline, giving 69 versus 85 during the day.
+
+## Travel Planner casual profile
+
+The [Travel Planner](travel-planner.md) reuses hourly factor scores, daylight, eligible windows and hazard checks. Its internal casual profile scores outdoor time when there is no complete planned activity window. The Activity catalog is unchanged.

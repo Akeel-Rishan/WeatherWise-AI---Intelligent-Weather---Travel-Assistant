@@ -26,6 +26,10 @@ import { runFallback } from './fallback/fallback.service.js';
 import { findActivity, updateFocus } from './focus.js';
 import { rankingViolations } from './grounding/ranking-check.js';
 import { comparisonIntent } from './fallback/compare-intent.js';
+import { routeMessage } from './fallback/router.js';
+import { venueScopeReply } from './fallback/trip-intent.js';
+import { namedVenues, unlistedPacking } from './grounding/pack-check.js';
+import { object, string } from './data.js';
 import { buildFactIndex } from './grounding/fact-index.js';
 import { verifyAnswer } from './grounding/verify.js';
 import { buildHistory } from './history.js';
@@ -90,6 +94,8 @@ export async function runChatTurn({
     locationChoice ? (session.turns.at(-1)?.userText ?? message) : message,
     initialFocus,
   );
+  const routed = routeMessage(message, { focus: initialFocus, selectedLocation: selected });
+  const trip = routed.intent === 'trip' ? routed : undefined;
   const selectedSummary = selected
     ? summarizeLocation({
         ...selected,
@@ -123,6 +129,17 @@ export async function runChatTurn({
     choice: locationChoice,
     authorized: [initialFocus.location, selectedSummary].filter((place) => place != null),
     message,
+    tripFollowUp:
+      trip?.follow && trip.location.kind === 'focus'
+        ? {
+            ...trip.args,
+            location: {
+              latitude: trip.location.latitude,
+              longitude: trip.location.longitude,
+              name: trip.location.name,
+            },
+          }
+        : undefined,
     comparisonFollowUp:
       comparison && locationChoice && session.pendingComparisonPlace
         ? {
@@ -220,6 +237,16 @@ export async function runChatTurn({
   if (fixed) return finish(fixed, 'ai', null, null);
   if (!locationChoice && comparison && comparison.places.length < 2)
     return finish('Which places should I compare?', 'ai', null, null);
+  if (trip?.venue) return finish(venueScopeReply, 'ai', null, null);
+  if (trip?.unsupportedDays)
+    return finish(
+      'Forecasts cover up to seven local days. Choose a shorter trip within the forecast window.',
+      'ai',
+      null,
+      null,
+    );
+  if (trip?.location.kind === 'none')
+    return finish('Which destination are you planning for?', 'ai', null, null);
   onEvent({ type: 'status', data: { phase: 'thinking', label: 'Thinking' } });
   try {
     if (!provider.isConfigured()) throw llmUnavailable();
@@ -256,10 +283,17 @@ export async function runChatTurn({
       : '';
     conversation.push({ role: 'user', text: picked + message });
     const declarations = tools.list();
-    const comparisonDeclaration =
+    const scopedName =
       comparison && comparison.places.length >= 2
-        ? declarations.find((tool) => tool.name === 'compareDestinations')
-        : undefined;
+        ? 'compareDestinations'
+        : trip
+          ? 'generateTravelRecommendations'
+          : undefined;
+    const scopedDeclaration = declarations.find((tool) => tool.name === scopedName);
+    const completedScoped = () =>
+      runner.entries.some(
+        ({ name }) => name === 'compareDestinations' || name === 'generateTravelRecommendations',
+      );
     // A later dashboard summary can reuse the provider/tool loop with its own prompt and output contract.
     async function generate(toolMode: 'auto' | 'none' | 'any') {
       iterations++;
@@ -270,7 +304,7 @@ export async function runChatTurn({
             provider.generate({
               systemInstruction,
               messages: [...conversation],
-              tools: comparisonDeclaration ? [comparisonDeclaration] : declarations,
+              tools: scopedDeclaration ? [scopedDeclaration] : declarations,
               toolMode,
               signal: aiDeadline,
             }),
@@ -317,7 +351,7 @@ export async function runChatTurn({
     async function handleCalls(answer: LlmResponse) {
       if (answer.toolCalls.length > 24) throw llmBadResponse();
       const calls = answer.toolCalls;
-      if (comparisonDeclaration && (calls.length !== 1 || calls[0].name !== 'compareDestinations'))
+      if (scopedDeclaration && (calls.length !== 1 || calls[0].name !== scopedName))
         throw llmBadResponse();
       conversation.push({
         role: 'assistant',
@@ -348,9 +382,10 @@ export async function runChatTurn({
     }
     let raw: string | undefined;
     for (let round = 0; round < config.AI_MAX_ITERATIONS && runner.available > 0; round++) {
-      const compared = runner.entries.some((entry) => entry.name === 'compareDestinations');
-      const answer = await candidate(compared ? 'none' : comparisonDeclaration ? 'any' : 'auto');
-      if (compared && answer.toolCalls.length) throw llmBadResponse();
+      const completed = completedScoped();
+      const answer = await candidate(completed ? 'none' : scopedDeclaration ? 'any' : 'auto');
+      if (completed && answer.toolCalls.length) throw llmBadResponse();
+      if (!completed && scopedDeclaration && !answer.toolCalls.length) throw llmBadResponse();
       if (!answer.toolCalls.length) {
         raw = answer.text ?? undefined;
         break;
@@ -377,6 +412,23 @@ export async function runChatTurn({
       );
       const verification = verifyAnswer(normalized, facts, { unit });
       const ranking = rankingViolations(normalized, weatherEntries);
+      const travel = weatherEntries.find(
+        (entry) => entry.name === 'generateTravelRecommendations' && entry.result.ok,
+      );
+      if (travel?.result.ok) {
+        const packing = object(object(travel.result.data).packing);
+        const labels = Object.values(packing).flatMap((value) =>
+          Array.isArray(value) ? value.flatMap((item) => string(item) ?? []) : [],
+        );
+        const place = travel.result.meta.location;
+        ranking.push(
+          ...unlistedPacking(normalized, labels),
+          ...namedVenues(
+            normalized,
+            [place?.name.text, place?.admin1?.text].flatMap((value) => value ?? []),
+          ),
+        );
+      }
       grounding = {
         status: ranking.length ? 'unverified' : verification.status,
         claimsChecked: verification.claimsChecked + ranking.length,
@@ -410,9 +462,7 @@ export async function runChatTurn({
             JSON.stringify(rejectedClaims),
         },
       );
-      const canCall =
-        runner.available > 0 &&
-        !runner.entries.some((entry) => entry.name === 'compareDestinations');
+      const canCall = runner.available > 0 && !completedScoped();
       const correction = await candidate(
         canCall ? (runner.entries.length ? 'auto' : 'any') : 'none',
       );

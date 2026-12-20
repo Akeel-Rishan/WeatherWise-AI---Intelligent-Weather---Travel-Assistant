@@ -9,7 +9,7 @@ import {
   openMeteoForecastSchema,
 } from './providers/open-meteo-forecast.provider.js';
 import { weatherCache } from './weather.cache.js';
-import { getCurrent, getDaily, getHourly, getOverview } from './weather.service.js';
+import { getCurrent, getDaily, getHourly, getLocalClock, getOverview } from './weather.service.js';
 
 vi.mock('./providers/open-meteo-forecast.provider.js', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./providers/open-meteo-forecast.provider.js')>()),
@@ -85,6 +85,19 @@ it('uses the rounded cell for caching and preserves the requested coordinates pe
   });
   expect(nearby.meta.cached).toBe(true);
   expect(next.meta.cached).toBe(false);
+});
+
+it('gets the local clock from the shared forecast bundle using the injected instant', async () => {
+  await getOverview(request);
+  const clock = await getLocalClock(point.lat, point.lon, () => new Date('2026-12-19T03:00:00Z'));
+  expect(clock).toEqual({
+    timezone: 'Asia/Colombo',
+    utcOffsetSeconds: 19800,
+    localDate: '2026-12-19',
+    localTime: '08:30',
+    weekday: 'Sat',
+  });
+  expect(fetchForecast).toHaveBeenCalledExactlyOnceWith(6.93, 79.86);
 });
 
 it('coalesces ten concurrent cold requests across endpoints into one provider call', async () => {

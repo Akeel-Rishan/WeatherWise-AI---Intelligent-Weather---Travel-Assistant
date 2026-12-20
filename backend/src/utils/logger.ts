@@ -14,6 +14,8 @@ export const logger = pino({
       'res.headers["set-cookie"]',
       'DATABASE_URL',
       'DIRECT_URL',
+      'GEMINI_API_KEY',
+      'req.headers["x-goog-api-key"]',
     ],
     remove: true,
   },

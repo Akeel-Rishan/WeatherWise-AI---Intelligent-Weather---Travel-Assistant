@@ -6,6 +6,7 @@ import { formatValidationIssues } from '../../middleware/validate.js';
 import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
 import { roundCoordinate } from './lib/coordinates.js';
+import { clockInTimeZone } from './lib/time.js';
 import { unitsFor } from './lib/units.js';
 import { fetchForecast } from './providers/open-meteo-forecast.provider.js';
 import { weatherCache, type CachedForecast } from './weather.cache.js';
@@ -33,7 +34,7 @@ import type {
 type ProjectionContext = { location: WeatherLocation; meta: WeatherMeta; forecast: CachedForecast };
 
 async function withForecast<T>(
-  endpoint: 'overview' | 'current' | 'hourly' | 'forecast',
+  endpoint: 'overview' | 'current' | 'hourly' | 'forecast' | 'local-clock',
   input: CurrentQuery,
   project: (context: ProjectionContext) => T,
 ): Promise<T> {
@@ -95,6 +96,12 @@ async function withForecast<T>(
       'Weather lookup completed',
     );
   }
+}
+
+export function getLocalClock(lat: number, lon: number, now: () => Date = () => new Date()) {
+  return withForecast('local-clock', { lat, lon, unit: 'celsius' }, ({ location }) =>
+    clockInTimeZone(now(), location.timezone),
+  );
 }
 
 export function getOverview(input: OverviewQuery): Promise<WeatherOverview> {

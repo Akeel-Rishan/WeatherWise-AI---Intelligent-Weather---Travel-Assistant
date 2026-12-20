@@ -91,3 +91,25 @@ export function dateInTimeZone(now: Date, timeZone: string): string {
     parts.find((part) => part.type === type)?.value;
   return `${get('year')?.padStart(4, '0')}-${get('month')}-${get('day')}`;
 }
+
+export function clockInTimeZone(now: Date, timezone: string) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? '';
+  const localDate = `${get('year').padStart(4, '0')}-${get('month')}-${get('day')}`;
+  const localTime = `${get('hour')}:${get('minute')}`;
+  const local = utcTimestamp(parseLocalIso(`${localDate}T${localTime}`));
+  const utcOffsetSeconds =
+    (local.getTime() + Number(get('second')) * 1000 - Math.floor(now.getTime() / 1000) * 1000) /
+    1000;
+  return { timezone, utcOffsetSeconds, localDate, localTime, weekday: getWeekdayShort(localDate) };
+}

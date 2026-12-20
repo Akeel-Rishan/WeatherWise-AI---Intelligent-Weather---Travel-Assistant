@@ -48,6 +48,11 @@ Use `sendSuccess(res, data)` for JSON success responses. Throw a typed `AppError
 | 502    | `UPSTREAM_ERROR`      | An upstream service failed                              |
 | 503    | `SERVICE_UNAVAILABLE` | The API or a dependency is unavailable                  |
 | 504    | `UPSTREAM_TIMEOUT`    | An upstream service exceeded its timeout                |
+| 422    | `AI_BLOCKED`          | The AI provider blocked the request                     |
+| 429    | `AI_RATE_LIMITED`     | The AI provider reported a quota or rate limit          |
+| 502    | `AI_BAD_RESPONSE`     | The AI provider returned an invalid response            |
+| 503    | `AI_UNAVAILABLE`      | Gemini is unconfigured or temporarily unavailable       |
+| 504    | `AI_TIMEOUT`          | The AI provider exceeded its deadline                   |
 
 Use a short, actionable, public message. The error handler exposes stack frames in
 development for unexpected errors. Production responses use a generic message.

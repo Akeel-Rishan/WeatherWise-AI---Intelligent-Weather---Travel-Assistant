@@ -68,6 +68,28 @@ const envSchema = z.object({
   HISTORICAL_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(200),
   HISTORICAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
   RAINY_DAY_THRESHOLD_MM: z.coerce.number().nonnegative().default(1),
+  LLM_PROVIDER: z.enum(['gemini', 'mock']).default('gemini'),
+  GEMINI_API_KEY: z.string().trim().optional(),
+  LLM_MODEL: z
+    .string()
+    .trim()
+    .regex(/^(?:[\w.-]+)?$/, 'Use a Gemini model identifier.')
+    .optional(),
+  LLM_TIMEOUT_MS: z.coerce.number().int().min(1).max(120_000).default(20_000),
+  LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(1024),
+  LLM_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.3),
+  LLM_MAX_RETRIES: z.coerce.number().int().min(0).max(1).default(1),
+  LLM_DEBUG_LOG: z.stringbool().default(false),
+  AI_MAX_TOOL_CALLS_PER_REQUEST: z.coerce.number().int().positive().default(6),
+  AI_TOOL_TIMEOUT_MS: z.coerce.number().int().min(1).max(120_000).default(10_000),
+  AI_TOOL_OUTPUT_MAX_BYTES: z.coerce.number().int().positive().default(8000),
+  AI_PREFERRED_COUNTRY_CODE: z
+    .string()
+    .trim()
+    .regex(/^(?:[A-Za-z]{2})?$/)
+    .transform((value) => value.toUpperCase() || undefined)
+    .optional(),
+  ENABLE_AI_DEV_ROUTES: z.stringbool().default(false),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -77,4 +99,7 @@ if (!result.success) {
   throw new Error(`Invalid backend environment configuration:\n${issues.join('\n')}`);
 }
 
-export const env = result.data;
+export const env = {
+  ...result.data,
+  ENABLE_AI_DEV_ROUTES: result.data.NODE_ENV !== 'production' && result.data.ENABLE_AI_DEV_ROUTES,
+};

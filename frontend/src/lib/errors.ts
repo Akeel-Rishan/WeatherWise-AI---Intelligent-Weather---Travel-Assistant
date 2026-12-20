@@ -79,6 +79,19 @@ export function normalizeError(error: unknown, isOnline = true): AppErrorView {
   if (!(error instanceof ApiError)) return errorView('unknown');
   const { status, code, requestId } = error;
   const metadata = { status, requestId };
+  if (status === 409 && /previous message/i.test(error.message))
+    return errorView('unknown', {
+      ...metadata,
+      title: "I'm still working on your previous message.",
+      message: '',
+      retryable: true,
+    });
+  if (status === 503 && /assistant is busy/i.test(error.message))
+    return errorView('upstream', {
+      ...metadata,
+      title: 'The assistant is busy.',
+      message: 'Try again in a moment.',
+    });
   if (status === 429 || code === 'RATE_LIMITED' || code === 'RATE_LIMIT_EXCEEDED') {
     const seconds = error.retryAfterSeconds ?? 15;
     return errorView('rate-limited', {

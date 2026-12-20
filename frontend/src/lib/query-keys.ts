@@ -9,6 +9,8 @@ export const queryKeys = {
   },
 } as const;
 
+export const aiKeys = { status: () => ['ai', 'status'] as const };
+
 export const historicalKeys = {
   result: (
     lat4: number | null,

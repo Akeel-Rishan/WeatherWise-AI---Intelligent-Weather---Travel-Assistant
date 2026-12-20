@@ -1,24 +1,14 @@
-import { Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 
-import { ComingSoon } from '@/components/layout/coming-soon';
-import { PageHeader } from '@/components/layout/page-header';
+import { AssistantPage, AssistantSkeleton } from '@/components/assistant/assistant-page';
 
 export const metadata: Metadata = { title: 'AI Assistant' };
 
-export default function AssistantPage() {
+export default function AssistantRoute() {
   return (
-    <>
-      <PageHeader
-        title="AI Assistant"
-        description="Ask weather questions in natural language."
-        icon={Sparkles}
-      />
-      <ComingSoon
-        title="Weather conversations"
-        description="Get answers about conditions, forecasts, and travel plans in a chat."
-        icon={Sparkles}
-      />
-    </>
+    <Suspense fallback={<AssistantSkeleton />}>
+      <AssistantPage />
+    </Suspense>
   );
 }

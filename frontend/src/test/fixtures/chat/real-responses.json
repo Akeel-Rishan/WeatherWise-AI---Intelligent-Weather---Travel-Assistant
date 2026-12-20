@@ -1,0 +1,859 @@
+{
+  "normal": {
+    "sessionId": "0971571a-3737-4b1e-a954-a09c6f452b56",
+    "sessionReset": false,
+    "messageId": "162c4715-60bc-4f6f-9fd4-25679c21c7e3",
+    "turn": 1,
+    "mode": "ai",
+    "degradedReason": null,
+    "reply": {
+      "text": "The Colombo weather lookup needs more information or did not return weather."
+    },
+    "clarification": null,
+    "interpretation": {
+      "location": null,
+      "when": null,
+      "unit": "celsius"
+    },
+    "cards": [],
+    "sources": [],
+    "toolsUsed": [
+      {
+        "name": "getCurrentWeather",
+        "ok": false,
+        "label": "Current weather",
+        "durationMs": 1397
+      }
+    ],
+    "suggestions": [],
+    "grounding": {
+      "status": "verified",
+      "claimsChecked": 0,
+      "ungroundedCount": 0
+    },
+    "usage": {
+      "iterations": 2,
+      "toolCalls": 1,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 1403
+    },
+    "generatedAt": "2026-12-20T07:03:30.681Z"
+  },
+  "fallback": {
+    "sessionId": "4f5eef61-89ce-4310-91e0-edf9002530c1",
+    "sessionReset": false,
+    "messageId": "31cd0b8f-4eb1-4db5-8d71-48f35ac273fc",
+    "turn": 1,
+    "mode": "fallback",
+    "degradedReason": "ai_unavailable",
+    "reply": {
+      "text": "The AI assistant is temporarily unavailable, so here is the latest available data.\n\n**Colombo, Western Province, Sri Lanka**\nOvercast. Temperature 27.8°C, feels like 29.5°C.\nRain chance 20%, wind 21.9 km/h, UV 1.6.\n\n- 2026-12-20 · Light drizzle, high 28.2°C, low 24°C, rain chance 45%.\n\nBe careful outdoors and check official local weather warnings for strong gusts.\nCarry an umbrella or rain jacket."
+    },
+    "clarification": null,
+    "interpretation": {
+      "location": {
+        "name": {
+          "text": "Colombo",
+          "untrusted": true
+        },
+        "admin1": {
+          "text": "Western Province",
+          "untrusted": true
+        },
+        "country": {
+          "text": "Sri Lanka",
+          "untrusted": true
+        },
+        "countryCode": "LK",
+        "latitude": 6.9355,
+        "longitude": 79.8487,
+        "timezone": "Asia/Colombo",
+        "displayName": {
+          "text": "Colombo, Western Province, Sri Lanka",
+          "untrusted": true
+        }
+      },
+      "when": "today",
+      "unit": "celsius"
+    },
+    "cards": [
+      {
+        "type": "forecast",
+        "title": "Forecast",
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        },
+        "unit": "celsius",
+        "units": {
+          "temperature": "°C",
+          "wind": "km/h",
+          "precipitation": "mm",
+          "pressure": "hPa",
+          "visibility": "km"
+        },
+        "data": {
+          "days": [
+            {
+              "date": "2026-12-20",
+              "weekday": "Sun",
+              "relativeLabel": "today",
+              "condition": "Light drizzle",
+              "high": 28.2,
+              "low": 24,
+              "feelsLikeHigh": 31.4,
+              "feelsLikeLow": 26.4,
+              "rainChanceMax": 45,
+              "rainTotalMm": 0.9,
+              "windMax": 21.9,
+              "gustMax": 52.6,
+              "uvMax": 1.7,
+              "uvLevel": {
+                "level": "low",
+                "label": "Low"
+              },
+              "sunrise": "2026-12-20T06:16",
+              "sunset": "2026-12-20T17:59"
+            }
+          ]
+        },
+        "meta": {
+          "fetchedAt": "2026-12-20T07:03:08.455Z",
+          "cached": true,
+          "stale": false,
+          "timezone": "Asia/Colombo",
+          "localDate": "2026-12-20"
+        }
+      },
+      {
+        "type": "current",
+        "title": "Current weather",
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        },
+        "unit": "celsius",
+        "units": {
+          "temperature": "°C",
+          "wind": "km/h",
+          "precipitation": "mm",
+          "pressure": "hPa",
+          "visibility": "km"
+        },
+        "data": {
+          "location": {
+            "name": {
+              "text": "Colombo",
+              "untrusted": true
+            },
+            "admin1": {
+              "text": "Western Province",
+              "untrusted": true
+            },
+            "country": {
+              "text": "Sri Lanka",
+              "untrusted": true
+            },
+            "countryCode": "LK",
+            "latitude": 6.9355,
+            "longitude": 79.8487,
+            "timezone": "Asia/Colombo",
+            "displayName": {
+              "text": "Colombo, Western Province, Sri Lanka",
+              "untrusted": true
+            }
+          },
+          "localTime": "12:30",
+          "isDay": true,
+          "condition": {
+            "label": "Overcast",
+            "category": "cloudy"
+          },
+          "temperature": 27.8,
+          "feelsLike": 29.5,
+          "humidity": 71,
+          "precipitationProbability": 20,
+          "precipitationNow": 0,
+          "cloudCover": 99,
+          "pressure": 1012,
+          "visibilityKm": 20.5,
+          "uvIndex": 1.6,
+          "uvLevel": {
+            "level": "low",
+            "label": "Low"
+          },
+          "wind": {
+            "speed": 21.9,
+            "gusts": 52.6,
+            "direction": "NNE"
+          },
+          "sunrise": "2026-12-20T06:16",
+          "sunset": "2026-12-20T17:59",
+          "today": {
+            "high": 28.2,
+            "low": 24
+          }
+        },
+        "meta": {
+          "fetchedAt": "2026-12-20T07:03:08.455Z",
+          "cached": true,
+          "stale": false,
+          "timezone": "Asia/Colombo",
+          "localDate": "2026-12-20"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "fetchedAt": "2026-12-20T07:03:08.455Z",
+        "cached": true,
+        "stale": false,
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        }
+      }
+    ],
+    "toolsUsed": [
+      {
+        "name": "getCurrentWeather",
+        "ok": true,
+        "label": "Current weather · Colombo",
+        "durationMs": 1
+      },
+      {
+        "name": "getWeatherForecast",
+        "ok": true,
+        "label": "Forecast · Colombo · today",
+        "durationMs": 1
+      }
+    ],
+    "suggestions": [],
+    "grounding": {
+      "status": "not_applicable",
+      "claimsChecked": 0,
+      "ungroundedCount": 0
+    },
+    "usage": {
+      "iterations": 0,
+      "toolCalls": 2,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 3
+    },
+    "generatedAt": "2026-12-20T07:03:30.701Z"
+  },
+  "clarification": {
+    "sessionId": "51c2f8d3-8f51-4b6c-b33f-1d4d103d47ea",
+    "sessionReset": false,
+    "messageId": "bffb0b1f-4d96-49e5-bf73-8d7e888167b6",
+    "turn": 1,
+    "mode": "fallback",
+    "degradedReason": "ai_unavailable",
+    "reply": {
+      "text": "Which place did you mean?\n\n- Springfield, Missouri, United States\n- Springfield, Illinois, United States\n- Springfield, Massachusetts, United States\n- Springfield, Ohio, United States\n- Springfield, Tennessee, United States"
+    },
+    "clarification": {
+      "kind": "location",
+      "question": "Which place did you mean?",
+      "options": [
+        {
+          "name": {
+            "text": "Springfield",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Missouri",
+            "untrusted": true
+          },
+          "country": {
+            "text": "United States",
+            "untrusted": true
+          },
+          "countryCode": "US",
+          "latitude": 37.2153,
+          "longitude": -93.2982,
+          "timezone": "America/Chicago",
+          "displayName": {
+            "text": "Springfield, Missouri, United States",
+            "untrusted": true
+          }
+        },
+        {
+          "name": {
+            "text": "Springfield",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Illinois",
+            "untrusted": true
+          },
+          "country": {
+            "text": "United States",
+            "untrusted": true
+          },
+          "countryCode": "US",
+          "latitude": 39.8017,
+          "longitude": -89.6437,
+          "timezone": "America/Chicago",
+          "displayName": {
+            "text": "Springfield, Illinois, United States",
+            "untrusted": true
+          }
+        },
+        {
+          "name": {
+            "text": "Springfield",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Massachusetts",
+            "untrusted": true
+          },
+          "country": {
+            "text": "United States",
+            "untrusted": true
+          },
+          "countryCode": "US",
+          "latitude": 42.1015,
+          "longitude": -72.5898,
+          "timezone": "America/New_York",
+          "displayName": {
+            "text": "Springfield, Massachusetts, United States",
+            "untrusted": true
+          }
+        },
+        {
+          "name": {
+            "text": "Springfield",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Ohio",
+            "untrusted": true
+          },
+          "country": {
+            "text": "United States",
+            "untrusted": true
+          },
+          "countryCode": "US",
+          "latitude": 39.9242,
+          "longitude": -83.8088,
+          "timezone": "America/New_York",
+          "displayName": {
+            "text": "Springfield, Ohio, United States",
+            "untrusted": true
+          }
+        },
+        {
+          "name": {
+            "text": "Springfield",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Tennessee",
+            "untrusted": true
+          },
+          "country": {
+            "text": "United States",
+            "untrusted": true
+          },
+          "countryCode": "US",
+          "latitude": 36.5092,
+          "longitude": -86.885,
+          "timezone": "America/Chicago",
+          "displayName": {
+            "text": "Springfield, Tennessee, United States",
+            "untrusted": true
+          }
+        }
+      ]
+    },
+    "interpretation": {
+      "location": null,
+      "when": null,
+      "unit": "celsius"
+    },
+    "cards": [],
+    "sources": [],
+    "toolsUsed": [
+      {
+        "name": "getCurrentWeather",
+        "ok": false,
+        "label": "Current weather",
+        "durationMs": 1
+      }
+    ],
+    "suggestions": [],
+    "grounding": {
+      "status": "not_applicable",
+      "claimsChecked": 0,
+      "ungroundedCount": 0
+    },
+    "usage": {
+      "iterations": 0,
+      "toolCalls": 1,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 1
+    },
+    "generatedAt": "2026-12-20T07:03:30.708Z"
+  },
+  "hourly": {
+    "sessionId": "43cad4a7-93b9-4fa5-9ded-ba7c2658c56a",
+    "sessionReset": false,
+    "messageId": "b910e786-aae3-4a0e-92b8-fe6e28861371",
+    "turn": 1,
+    "mode": "fallback",
+    "degradedReason": "ai_unavailable",
+    "reply": {
+      "text": "The AI assistant is temporarily unavailable, so here is the latest available data.\n\n**Colombo, Western Province, Sri Lanka**\nLowest-rain pair of consecutive hourly readings: 20:00–21:00 local, with a peak rain chance of 35%.\nTemperature 25.1°C to 27.1°C. Peak rain chance 39% at 17:00."
+    },
+    "clarification": null,
+    "interpretation": {
+      "location": {
+        "name": {
+          "text": "Colombo",
+          "untrusted": true
+        },
+        "admin1": {
+          "text": "Western Province",
+          "untrusted": true
+        },
+        "country": {
+          "text": "Sri Lanka",
+          "untrusted": true
+        },
+        "countryCode": "LK",
+        "latitude": 6.9355,
+        "longitude": 79.8487,
+        "timezone": "Asia/Colombo",
+        "displayName": {
+          "text": "Colombo, Western Province, Sri Lanka",
+          "untrusted": true
+        }
+      },
+      "when": "today",
+      "unit": "celsius"
+    },
+    "cards": [
+      {
+        "type": "hourly",
+        "title": "Hourly forecast",
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        },
+        "unit": "celsius",
+        "units": {
+          "temperature": "°C",
+          "wind": "km/h",
+          "precipitation": "mm",
+          "pressure": "hPa",
+          "visibility": "km"
+        },
+        "data": {
+          "date": "2026-12-20",
+          "rows": [
+            {
+              "time": "17:00",
+              "temperature": 27.1,
+              "feelsLike": 30.2,
+              "rainChance": 39,
+              "rainMm": 0,
+              "windSpeed": 15.9,
+              "gusts": 33.8,
+              "uvIndex": 0.3,
+              "condition": "Overcast",
+              "isDay": true
+            },
+            {
+              "time": "18:00",
+              "temperature": 26.5,
+              "feelsLike": 29.6,
+              "rainChance": 38,
+              "rainMm": 0,
+              "windSpeed": 15,
+              "gusts": 33.5,
+              "uvIndex": 0,
+              "condition": "Overcast",
+              "isDay": false
+            },
+            {
+              "time": "19:00",
+              "temperature": 26,
+              "feelsLike": 28.9,
+              "rainChance": 36,
+              "rainMm": 0.1,
+              "windSpeed": 15.5,
+              "gusts": 32.4,
+              "uvIndex": 0,
+              "condition": "Light drizzle",
+              "isDay": false
+            },
+            {
+              "time": "20:00",
+              "temperature": 25.9,
+              "feelsLike": 28.7,
+              "rainChance": 35,
+              "rainMm": 0.1,
+              "windSpeed": 14.8,
+              "gusts": 32,
+              "uvIndex": 0,
+              "condition": "Light drizzle",
+              "isDay": false
+            },
+            {
+              "time": "21:00",
+              "temperature": 25.5,
+              "feelsLike": 28,
+              "rainChance": 35,
+              "rainMm": 0.1,
+              "windSpeed": 16.6,
+              "gusts": 34.2,
+              "uvIndex": 0,
+              "condition": "Light drizzle",
+              "isDay": false
+            },
+            {
+              "time": "22:00",
+              "temperature": 25.1,
+              "feelsLike": 27.8,
+              "rainChance": 36,
+              "rainMm": 0.3,
+              "windSpeed": 14.7,
+              "gusts": 34.6,
+              "uvIndex": 0,
+              "condition": "Light drizzle",
+              "isDay": false
+            }
+          ],
+          "summary": {
+            "minTemp": 25.1,
+            "maxTemp": 27.1,
+            "peakRainChance": {
+              "value": 39,
+              "time": "17:00"
+            },
+            "totalRainMm": 0.6
+          }
+        },
+        "meta": {
+          "fetchedAt": "2026-12-20T07:03:08.455Z",
+          "cached": true,
+          "stale": false,
+          "timezone": "Asia/Colombo",
+          "localDate": "2026-12-20"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "fetchedAt": "2026-12-20T07:03:08.455Z",
+        "cached": true,
+        "stale": false,
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        }
+      }
+    ],
+    "toolsUsed": [
+      {
+        "name": "getHourlyForecast",
+        "ok": true,
+        "label": "Hourly forecast · Colombo · today",
+        "durationMs": 3
+      }
+    ],
+    "suggestions": [],
+    "grounding": {
+      "status": "not_applicable",
+      "claimsChecked": 0,
+      "ungroundedCount": 0
+    },
+    "usage": {
+      "iterations": 0,
+      "toolCalls": 1,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 5
+    },
+    "generatedAt": "2026-12-20T07:12:10.962Z"
+  },
+  "historical": {
+    "sessionId": "bbf7690f-210c-4734-b348-d9c58febbe28",
+    "sessionReset": false,
+    "messageId": "7aa1cd3e-3a78-450a-95c8-f7ce1d454822",
+    "turn": 1,
+    "mode": "fallback",
+    "degradedReason": "ai_unavailable",
+    "reply": {
+      "text": "The AI assistant is temporarily unavailable, so here is the latest available data.\n\n**Colombo, Western Province, Sri Lanka**\nOn 1 Dec 2026, temperatures ranged from 24.0°C to 33.5°C with an average of 28.1°C. Precipitation totalled 0.3 mm that day.\nMean temperature 28.1°C, total precipitation 0.3 mm."
+    },
+    "clarification": null,
+    "interpretation": {
+      "location": {
+        "name": {
+          "text": "Colombo",
+          "untrusted": true
+        },
+        "admin1": {
+          "text": "Western Province",
+          "untrusted": true
+        },
+        "country": {
+          "text": "Sri Lanka",
+          "untrusted": true
+        },
+        "countryCode": "LK",
+        "latitude": 6.9355,
+        "longitude": 79.8487,
+        "timezone": "Asia/Colombo",
+        "displayName": {
+          "text": "Colombo, Western Province, Sri Lanka",
+          "untrusted": true
+        }
+      },
+      "when": "2026-12-01",
+      "unit": "celsius"
+    },
+    "cards": [
+      {
+        "type": "historical",
+        "title": "Historical weather",
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        },
+        "unit": "celsius",
+        "units": {
+          "temperature": "°C",
+          "wind": "km/h",
+          "precipitation": "mm",
+          "pressure": "hPa",
+          "visibility": "km"
+        },
+        "data": {
+          "range": {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-01",
+            "days": 1
+          },
+          "summary": "On 1 Dec 2026, temperatures ranged from 24.0°C to 33.5°C with an average of 28.1°C. Precipitation totalled 0.3 mm that day.",
+          "stats": {
+            "temperature": {
+              "min": {
+                "date": "2026-12-01",
+                "value": 24
+              },
+              "max": {
+                "date": "2026-12-01",
+                "value": 33.5
+              },
+              "mean": 28.1
+            },
+            "rain": {
+              "totalMm": 0.3,
+              "rainyDays": 0,
+              "dryDays": 1,
+              "wettestDay": {
+                "date": "2026-12-01",
+                "value": 0.3
+              }
+            },
+            "wind": {
+              "maxSpeed": {
+                "date": "2026-12-01",
+                "value": 17.6
+              }
+            },
+            "coverage": {
+              "daysWithData": 1,
+              "daysMissing": 0
+            },
+            "provisionalDays": 0
+          },
+          "daily": [
+            {
+              "date": "2026-12-01",
+              "high": 33.5,
+              "low": 24,
+              "rainMm": 0.3
+            }
+          ]
+        },
+        "meta": {
+          "fetchedAt": "2026-12-20T07:03:30.722Z",
+          "cached": false,
+          "stale": false,
+          "timezone": "Asia/Colombo",
+          "localDate": "2026-12-20"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "name": "Open-Meteo",
+        "fetchedAt": "2026-12-20T07:03:30.722Z",
+        "cached": false,
+        "stale": false,
+        "location": {
+          "name": {
+            "text": "Colombo",
+            "untrusted": true
+          },
+          "admin1": {
+            "text": "Western Province",
+            "untrusted": true
+          },
+          "country": {
+            "text": "Sri Lanka",
+            "untrusted": true
+          },
+          "countryCode": "LK",
+          "latitude": 6.9355,
+          "longitude": 79.8487,
+          "timezone": "Asia/Colombo",
+          "displayName": {
+            "text": "Colombo, Western Province, Sri Lanka",
+            "untrusted": true
+          }
+        }
+      }
+    ],
+    "toolsUsed": [
+      {
+        "name": "getHistoricalWeather",
+        "ok": true,
+        "label": "Historical weather · Colombo · 2026-12-01",
+        "durationMs": 1310
+      }
+    ],
+    "suggestions": [],
+    "grounding": {
+      "status": "not_applicable",
+      "claimsChecked": 0,
+      "ungroundedCount": 0
+    },
+    "usage": {
+      "iterations": 0,
+      "toolCalls": 1,
+      "inputTokens": null,
+      "outputTokens": null,
+      "latencyMs": 1311
+    },
+    "generatedAt": "2026-12-20T07:03:32.033Z"
+  }
+}

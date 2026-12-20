@@ -3,7 +3,10 @@ import { z } from 'zod';
 import { ApiError, type ApiErrorBody, type ApiSuccess } from '@/types/api';
 import { isAborted } from '@/lib/errors';
 
-const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+export const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(
+  /\/+$/,
+  '',
+);
 
 const apiErrorBody = z.object({
   code: z.string(),
@@ -52,7 +55,9 @@ export function readApiError(
   const retryAfterSeconds =
     readRetryAfter(response.headers?.get('Retry-After') ?? null) ??
     (failed.success ? failed.data.retryAfterSeconds : undefined) ??
-    error?.retryAfterSeconds;
+    error?.retryAfterSeconds ??
+    z.object({ retryAfterSeconds: z.number().nonnegative() }).safeParse(error?.details).data
+      ?.retryAfterSeconds;
   return new ApiError(
     { ...(error ?? { code: 'INVALID_RESPONSE', message: fallback }), requestId, retryAfterSeconds },
     response.status,
@@ -64,11 +69,12 @@ export async function requestApi<T>(
   read: (response: Response, signal: AbortSignal) => Promise<T>,
   signal: AbortSignal | undefined,
   init: Omit<RequestInit, 'signal'> | undefined,
+  timeoutMs = requestTimeoutMs,
 ) {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   signal?.addEventListener('abort', cancel, { once: true });
-  const timer = setTimeout(cancel, requestTimeoutMs);
+  const timer = setTimeout(cancel, timeoutMs);
   try {
     signal?.throwIfAborted();
     const response = await fetch(`${apiUrl}${path}`, { ...init, signal: controller.signal });
@@ -93,6 +99,7 @@ export function apiFetch<T>(
   schema: z.ZodType<T>,
   signal?: AbortSignal,
   init?: Omit<RequestInit, 'signal'>,
+  timeoutMs?: number,
 ) {
   return requestApi(
     path,
@@ -107,5 +114,6 @@ export function apiFetch<T>(
     },
     signal,
     init,
+    timeoutMs,
   );
 }

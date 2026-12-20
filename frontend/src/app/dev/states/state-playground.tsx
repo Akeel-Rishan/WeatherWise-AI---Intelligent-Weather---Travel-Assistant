@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { AssistantStatePlayground } from '@/components/assistant/assistant-state-playground';
 import { ErrorState, type ErrorStateVariant } from '@/components/feedback/error-state';
 import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
@@ -203,6 +204,7 @@ export function StatePlayground() {
         <SavedHistoryPlayground />
         <ExportPlayground />
         <MapStatePlayground />
+        <AssistantStatePlayground />
       </div>
     </AppShell>
   );

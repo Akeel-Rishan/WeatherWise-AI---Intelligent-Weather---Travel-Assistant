@@ -21,6 +21,18 @@ export const aiKeys = {
   ) => ['ai', 'summary', lat, lon, unit, period, localDate] as const,
 };
 
+export const activityKeys = {
+  catalog: () => ['activities', 'catalog'] as const,
+  plan: (
+    lat: number,
+    lon: number,
+    activity: string,
+    date: string,
+    duration: number | 'default',
+    unit: TemperatureUnit,
+  ) => ['activities', 'plan', lat, lon, activity, unit, date, duration] as const,
+};
+
 export const historicalKeys = {
   result: (
     lat4: number | null,

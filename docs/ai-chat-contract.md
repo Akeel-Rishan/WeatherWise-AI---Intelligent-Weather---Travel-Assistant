@@ -1,5 +1,7 @@
 # Chat client contract
 
+Activity tool results may produce an `activity` card. Its data includes the profile and either the selected day's score, best window, blocks and hazards or the range's day summaries, top windows and warnings. The card includes the planning disclaimer and links to the planner with the place, activity, duration and date. See [the plan API](api-activities.md).
+
 Use JSON chat or its equivalent SSE endpoint. Send the last returned session UUID to keep context. If `sessionReset` is true, replace the client-side UUID and conversation state. A clarification chip must send the coordinates of an option returned by the previous turn. The server uses its stored label for the selected option.
 
 ```ts

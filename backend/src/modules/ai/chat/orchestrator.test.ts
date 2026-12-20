@@ -51,6 +51,8 @@ const names = [
   'getHourlyForecast',
   'getSavedWeather',
   'resolveLocation',
+  'calculateActivityScore',
+  'findBestTimeWindow',
 ];
 const call = (
   name = 'getCurrentWeather',
@@ -151,6 +153,56 @@ it('uses the provided unit, verifies, passes through provider metadata, and send
     'status',
     'status',
   ]);
+});
+
+it('corrects an unsupported activity score and returns a grounded activity card', async () => {
+  const args = { location: { query: 'here' }, activity: 'cricket', when: 'today' };
+  const provider = createMockProvider([
+    { response: toolAnswer(call('calculateActivityScore', args)) },
+    { response: answer('The best cricket window scores 98/100.') },
+    { response: answer('The best cricket window is 9 AM–noon at 76/100.') },
+  ]);
+  const execute = vi.fn(async (): Promise<ToolResult> => ({
+    ok: true,
+    data: {
+      activity: { id: 'cricket', label: 'Cricket', durationHours: 3 },
+      date: '2026-12-19',
+      score: 76,
+      bestWindow: { start: '09:00', end: '12:00', score: 76, label: 'highly_suitable' },
+    },
+    meta: reading.ok ? reading.meta : { sources: [] },
+  }));
+  const fixture = setup(provider, execute);
+  const reply = await fixture.run('Can I play cricket today?');
+  expect(reply).toMatchObject({
+    mode: 'ai',
+    reply: { text: expect.stringContaining('76/100') },
+    cards: [{ type: 'activity' }],
+    grounding: { status: 'verified', claimsChecked: 1 },
+  });
+  expect(execute).toHaveBeenCalledOnce();
+  expect(provider.requests).toHaveLength(3);
+  expect(reply.suggestions).toContain('Which day is best for cricket this week?');
+});
+
+it('preserves an explicitly requested local time of day when the model omits it', async () => {
+  const args = { location: { query: 'here' }, activity: 'cricket', when: 'today' };
+  const provider = createMockProvider([
+    { response: toolAnswer(call('calculateActivityScore', args)) },
+    { response: answer('No suitable hours are left this evening.') },
+  ]);
+  const execute = vi.fn(async (): Promise<ToolResult> => ({
+    ok: true,
+    data: { score: null, bestWindow: null, noWindowReason: 'No suitable hours left today' },
+    meta: { sources: ['Open-Meteo'] },
+  }));
+  const { run } = setup(provider, execute);
+  await run('Can I play cricket this evening?');
+  expect(execute).toHaveBeenCalledWith(
+    'calculateActivityScore',
+    { ...args, when: 'today evening' },
+    expect.anything(),
+  );
 });
 
 it('deduplicates parallel calls despite argument key order and forces tool-less generation at the cap', async () => {

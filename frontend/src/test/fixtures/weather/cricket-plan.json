@@ -1,0 +1,1195 @@
+{
+  "date": "2026-12-21",
+  "weekday": "Mon",
+  "relativeLabel": "tomorrow",
+  "dayOffset": 1,
+  "windows": [
+    {
+      "start": "08:00",
+      "end": "11:00",
+      "score": 76,
+      "label": "highly_suitable",
+      "labelText": "Highly suitable",
+      "confidence": "high",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 51% around 8 AM",
+          "value": 51,
+          "at": "08:00"
+        },
+        {
+          "kind": "limiting",
+          "factor": "humidity",
+          "text": "Humid conditions (83%)",
+          "value": 83
+        },
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (28.3°C–30.4°C)",
+          "value": 30.4,
+          "at": "10:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 28.3,
+        "feelsLikeMax": 30.4,
+        "rainChanceMax": 51,
+        "rainMm": 0.1,
+        "windMax": 16.5,
+        "gustMax": 39.6,
+        "uvMax": 3.5,
+        "humidityMax": 83,
+        "visibilityMin": 16.6
+      }
+    },
+    {
+      "start": "13:00",
+      "end": "16:00",
+      "score": 72,
+      "label": "moderate",
+      "labelText": "Moderate",
+      "confidence": "high",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 57% around 3 PM",
+          "value": 57,
+          "at": "15:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 30.8,
+        "feelsLikeMax": 31.7,
+        "rainChanceMax": 57,
+        "rainMm": 0,
+        "windMax": 15.6,
+        "gustMax": 40.3,
+        "uvMax": 5.8,
+        "humidityMax": 75,
+        "visibilityMin": 8.5
+      }
+    }
+  ],
+  "summary": {
+    "score": 76,
+    "label": "highly_suitable",
+    "labelText": "Highly suitable",
+    "headline": "Best time for cricket: 8–11 AM (76/100, Highly suitable). Rain chance peaks at 69% around 5 PM.",
+    "bestWindow": {
+      "start": "08:00",
+      "end": "11:00",
+      "score": 76,
+      "label": "highly_suitable",
+      "labelText": "Highly suitable",
+      "confidence": "high",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 51% around 8 AM",
+          "value": 51,
+          "at": "08:00"
+        },
+        {
+          "kind": "limiting",
+          "factor": "humidity",
+          "text": "Humid conditions (83%)",
+          "value": 83
+        },
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (28.3°C–30.4°C)",
+          "value": 30.4,
+          "at": "10:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 28.3,
+        "feelsLikeMax": 30.4,
+        "rainChanceMax": 51,
+        "rainMm": 0.1,
+        "windMax": 16.5,
+        "gustMax": 39.6,
+        "uvMax": 3.5,
+        "humidityMax": 83,
+        "visibilityMin": 16.6
+      }
+    },
+    "noWindowReason": null,
+    "confidence": "high",
+    "horizonNote": null,
+    "hazards": {
+      "thunderstorm": false,
+      "heavyRain": false,
+      "strongGusts": false,
+      "highUv": false,
+      "heat": false,
+      "lowVisibility": false
+    },
+    "officialWarningsReminder": false
+  },
+  "activity": {
+    "id": "cricket",
+    "label": "Cricket",
+    "iconKey": "Trophy",
+    "durationHours": 3
+  },
+  "location": {
+    "latitude": 6.9271,
+    "longitude": 79.8612,
+    "timezone": "Asia/Colombo",
+    "timezoneAbbreviation": "GMT+5:30",
+    "utcOffsetSeconds": 19800,
+    "elevation": 8
+  },
+  "unit": "celsius",
+  "units": {
+    "temperature": "°C",
+    "wind": "km/h",
+    "precipitation": "mm",
+    "pressure": "hPa",
+    "visibility": "km"
+  },
+  "meta": {
+    "source": "Open-Meteo",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
+    "fetchedAt": "2026-12-20T11:02:18.606Z",
+    "cached": true,
+    "stale": false,
+    "localDate": "2026-12-20",
+    "localTime": "16:32"
+  },
+  "disclaimer": "Suitability scores are planning estimates based on forecast data. They are not a safety guarantee.",
+  "blocks": [
+    {
+      "start": "06:00",
+      "end": "08:00",
+      "score": 73,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "moderate",
+      "labelText": "Moderate",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 51% around 7 AM",
+          "value": 51,
+          "at": "07:00"
+        },
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (26.5°C–26.7°C)",
+          "value": 26.7,
+          "at": "07:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 26.5,
+        "feelsLikeMax": 26.7,
+        "rainChanceMax": 51,
+        "rainMm": 0.2,
+        "windMax": 15.7,
+        "gustMax": 33.1,
+        "uvMax": 0.5,
+        "humidityMax": 85,
+        "visibilityMin": 6.3
+      }
+    },
+    {
+      "start": "08:00",
+      "end": "10:00",
+      "score": 76,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "highly_suitable",
+      "labelText": "Highly suitable",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 51% around 8 AM",
+          "value": 51,
+          "at": "08:00"
+        },
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (28.3°C–29.6°C)",
+          "value": 29.6,
+          "at": "09:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 28.3,
+        "feelsLikeMax": 29.6,
+        "rainChanceMax": 51,
+        "rainMm": 0.1,
+        "windMax": 14.5,
+        "gustMax": 34.6,
+        "uvMax": 1.8,
+        "humidityMax": 83,
+        "visibilityMin": 16.6
+      }
+    },
+    {
+      "start": "10:00",
+      "end": "12:00",
+      "score": 74,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "moderate",
+      "labelText": "Moderate",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 50% around 10 AM",
+          "value": 50,
+          "at": "10:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 30.4,
+        "feelsLikeMax": 30.9,
+        "rainChanceMax": 50,
+        "rainMm": 0,
+        "windMax": 16.5,
+        "gustMax": 40.3,
+        "uvMax": 6.8,
+        "humidityMax": 76,
+        "visibilityMin": 20
+      }
+    },
+    {
+      "start": "12:00",
+      "end": "14:00",
+      "score": 71,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "moderate",
+      "labelText": "Moderate",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 49% around 12 PM",
+          "value": 49,
+          "at": "12:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 31.7,
+        "feelsLikeMax": 32.5,
+        "rainChanceMax": 49,
+        "rainMm": 0,
+        "windMax": 15.6,
+        "gustMax": 39.6,
+        "uvMax": 5.8,
+        "humidityMax": 72,
+        "visibilityMin": 20.5
+      }
+    },
+    {
+      "start": "14:00",
+      "end": "16:00",
+      "score": 72,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "moderate",
+      "labelText": "Moderate",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 57% around 3 PM",
+          "value": 57,
+          "at": "15:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 30.8,
+        "feelsLikeMax": 31.4,
+        "rainChanceMax": 57,
+        "rainMm": 0,
+        "windMax": 15.6,
+        "gustMax": 40.3,
+        "uvMax": 4.9,
+        "humidityMax": 75,
+        "visibilityMin": 8.5
+      }
+    },
+    {
+      "start": "16:00",
+      "end": "18:00",
+      "score": 65,
+      "eligible": true,
+      "ineligibleReason": null,
+      "confidence": "high",
+      "label": "moderate",
+      "labelText": "Moderate",
+      "reasons": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 69% around 5 PM",
+          "value": 69,
+          "at": "17:00"
+        },
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (29.9°C–30.2°C)",
+          "value": 30.2,
+          "at": "16:00"
+        }
+      ],
+      "metrics": {
+        "feelsLikeMin": 29.9,
+        "feelsLikeMax": 30.2,
+        "rainChanceMax": 69,
+        "rainMm": 0.4,
+        "windMax": 13.4,
+        "gustMax": 35.3,
+        "uvMax": 2.1,
+        "humidityMax": 83,
+        "visibilityMin": 6.7
+      }
+    }
+  ],
+  "hours": [
+    {
+      "time": "00:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 72,
+        "temperature": 100,
+        "wind": 99.5,
+        "uv": null,
+        "humidity": 58.66666666666667,
+        "visibility": 82.5
+      },
+      "capsApplied": [],
+      "temperature": 24.7,
+      "feelsLike": 27.1,
+      "rainChance": 32,
+      "rainMm": 0,
+      "windSpeed": 15.2,
+      "windGusts": 32.8,
+      "uvIndex": 0,
+      "humidity": 82,
+      "visibilityKm": 7.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "01:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 67.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 56.33333333333333,
+        "visibility": 74.8
+      },
+      "capsApplied": [],
+      "temperature": 24.4,
+      "feelsLike": 26.7,
+      "rainChance": 35,
+      "rainMm": 0.1,
+      "windSpeed": 14.9,
+      "windGusts": 32,
+      "uvIndex": 0,
+      "humidity": 83,
+      "visibilityKm": 6.4,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "02:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 61.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 54,
+        "visibility": 72
+      },
+      "capsApplied": [],
+      "temperature": 24.2,
+      "feelsLike": 26.7,
+      "rainChance": 39,
+      "rainMm": 0.3,
+      "windSpeed": 14.1,
+      "windGusts": 31,
+      "uvIndex": 0,
+      "humidity": 84,
+      "visibilityKm": 6,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "03:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 57,
+        "temperature": 100,
+        "wind": 99.5,
+        "uv": null,
+        "humidity": 54,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.1,
+      "feelsLike": 26.5,
+      "rainChance": 42,
+      "rainMm": 0.1,
+      "windSpeed": 15.2,
+      "windGusts": 31,
+      "uvIndex": 0,
+      "humidity": 84,
+      "visibilityKm": 12.3,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "04:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 51,
+        "temperature": 100,
+        "wind": 98.75,
+        "uv": null,
+        "humidity": 54,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.2,
+      "feelsLike": 26.4,
+      "rainChance": 46,
+      "rainMm": 0,
+      "windSpeed": 15.5,
+      "windGusts": 32.8,
+      "uvIndex": 0,
+      "humidity": 84,
+      "visibilityKm": 16.2,
+      "condition": "Overcast"
+    },
+    {
+      "time": "05:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 46.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 54,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.1,
+      "feelsLike": 26.4,
+      "rainChance": 49,
+      "rainMm": 0,
+      "windSpeed": 15,
+      "windGusts": 32.4,
+      "uvIndex": 0,
+      "humidity": 84,
+      "visibilityKm": 17.4,
+      "condition": "Overcast"
+    },
+    {
+      "time": "06:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 76,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 45,
+        "temperature": 100,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 56.33333333333333,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.2,
+      "feelsLike": 26.5,
+      "rainChance": 50,
+      "rainMm": 0,
+      "windSpeed": 15,
+      "windGusts": 32,
+      "uvIndex": 0,
+      "humidity": 83,
+      "visibilityKm": 10.6,
+      "condition": "Overcast"
+    },
+    {
+      "time": "07:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 72,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 43.5,
+        "temperature": 100,
+        "wind": 98.25,
+        "uv": 100,
+        "humidity": 51.66666666666667,
+        "visibility": 74.1
+      },
+      "capsApplied": [],
+      "temperature": 24.3,
+      "feelsLike": 26.7,
+      "rainChance": 51,
+      "rainMm": 0.2,
+      "windSpeed": 15.7,
+      "windGusts": 33.1,
+      "uvIndex": 0.5,
+      "humidity": 85,
+      "visibilityKm": 6.3,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "08:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 76,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 43.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 56.33333333333333,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 25.2,
+      "feelsLike": 28.3,
+      "rainChance": 51,
+      "rainMm": 0.1,
+      "windSpeed": 13.4,
+      "windGusts": 33.8,
+      "uvIndex": 1.5,
+      "humidity": 83,
+      "visibilityKm": 16.6,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "09:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 77,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 45,
+        "temperature": 100,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 63.333333333333336,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 26.4,
+      "feelsLike": 29.6,
+      "rainChance": 50,
+      "rainMm": 0,
+      "windSpeed": 14.5,
+      "windGusts": 34.6,
+      "uvIndex": 1.8,
+      "humidity": 80,
+      "visibilityKm": 19.2,
+      "condition": "Overcast"
+    },
+    {
+      "time": "10:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 76,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 45,
+        "temperature": 93.33333333333336,
+        "wind": 96.25,
+        "uv": 100,
+        "humidity": 72.66666666666667,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 27.4,
+      "feelsLike": 30.4,
+      "rainChance": 50,
+      "rainMm": 0,
+      "windSpeed": 16.5,
+      "windGusts": 39.6,
+      "uvIndex": 3.5,
+      "humidity": 76,
+      "visibilityKm": 20,
+      "condition": "Overcast"
+    },
+    {
+      "time": "11:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 73,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 46.5,
+        "temperature": 85.00000000000003,
+        "wind": 98,
+        "uv": 73.75,
+        "humidity": 75,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 27.8,
+      "feelsLike": 30.9,
+      "rainChance": 49,
+      "rainMm": 0,
+      "windSpeed": 15.8,
+      "windGusts": 40.3,
+      "uvIndex": 6.8,
+      "humidity": 75,
+      "visibilityKm": 20.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "12:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 70,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 46.5,
+        "temperature": 58.333333333333336,
+        "wind": 98.5,
+        "uv": 100,
+        "humidity": 80,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 28.6,
+      "feelsLike": 32.5,
+      "rainChance": 49,
+      "rainMm": 0,
+      "windSpeed": 15.6,
+      "windGusts": 39.6,
+      "uvIndex": 4,
+      "humidity": 72,
+      "visibilityKm": 20.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "13:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 72,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 46.5,
+        "temperature": 71.66666666666667,
+        "wind": 98.75,
+        "uv": 88.75,
+        "humidity": 80,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 28.5,
+      "feelsLike": 31.7,
+      "rainChance": 49,
+      "rainMm": 0,
+      "windSpeed": 15.5,
+      "windGusts": 38.9,
+      "uvIndex": 5.8,
+      "humidity": 72,
+      "visibilityKm": 20.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "14:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 73,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 43.5,
+        "temperature": 76.66666666666669,
+        "wind": 98.5,
+        "uv": 100,
+        "humidity": 83.33333333333333,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 28.5,
+      "feelsLike": 31.4,
+      "rainChance": 51,
+      "rainMm": 0,
+      "windSpeed": 15.6,
+      "windGusts": 40.3,
+      "uvIndex": 4.9,
+      "humidity": 70,
+      "visibilityKm": 22.8,
+      "condition": "Overcast"
+    },
+    {
+      "time": "15:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 71,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 34.5,
+        "temperature": 86.66666666666666,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 75,
+        "visibility": 89.5
+      },
+      "capsApplied": [],
+      "temperature": 27.6,
+      "feelsLike": 30.8,
+      "rainChance": 57,
+      "rainMm": 0,
+      "windSpeed": 14.7,
+      "windGusts": 37.8,
+      "uvIndex": 3.1,
+      "humidity": 75,
+      "visibilityKm": 8.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "16:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 66,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 21,
+        "temperature": 96.66666666666669,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 63.333333333333336,
+        "visibility": 76.9
+      },
+      "capsApplied": [],
+      "temperature": 26.7,
+      "feelsLike": 30.2,
+      "rainChance": 66,
+      "rainMm": 0.2,
+      "windSpeed": 13.4,
+      "windGusts": 35.3,
+      "uvIndex": 2.1,
+      "humidity": 80,
+      "visibilityKm": 6.7,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "17:00",
+      "eligible": true,
+      "ineligibleReason": null,
+      "daylight": true,
+      "score": 64,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 16.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 56.33333333333333,
+        "visibility": 81.1
+      },
+      "capsApplied": [],
+      "temperature": 26.2,
+      "feelsLike": 29.9,
+      "rainChance": 69,
+      "rainMm": 0.2,
+      "windSpeed": 12.9,
+      "windGusts": 31,
+      "uvIndex": 0.8,
+      "humidity": 83,
+      "visibilityKm": 7.3,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "18:00",
+      "eligible": false,
+      "ineligibleReason": "After dark",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 24,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 51.66666666666667,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 25.6,
+      "feelsLike": 29.3,
+      "rainChance": 64,
+      "rainMm": 0.1,
+      "windSpeed": 12.2,
+      "windGusts": 27.7,
+      "uvIndex": 0.1,
+      "humidity": 85,
+      "visibilityKm": 12.2,
+      "condition": "Light drizzle"
+    },
+    {
+      "time": "19:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 39,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 54,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 25.3,
+      "feelsLike": 28.5,
+      "rainChance": 54,
+      "rainMm": 0,
+      "windSpeed": 13.9,
+      "windGusts": 29.2,
+      "uvIndex": 0,
+      "humidity": 84,
+      "visibilityKm": 16.7,
+      "condition": "Overcast"
+    },
+    {
+      "time": "20:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 52.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 58.66666666666667,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 25.3,
+      "feelsLike": 28.3,
+      "rainChance": 45,
+      "rainMm": 0,
+      "windSpeed": 14,
+      "windGusts": 29.9,
+      "uvIndex": 0,
+      "humidity": 82,
+      "visibilityKm": 17.7,
+      "condition": "Overcast"
+    },
+    {
+      "time": "21:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 63,
+        "temperature": 100,
+        "wind": 99.75,
+        "uv": null,
+        "humidity": 56.33333333333333,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 25.2,
+      "feelsLike": 28,
+      "rainChance": 38,
+      "rainMm": 0,
+      "windSpeed": 15.1,
+      "windGusts": 32,
+      "uvIndex": 0,
+      "humidity": 83,
+      "visibilityKm": 12.2,
+      "condition": "Overcast"
+    },
+    {
+      "time": "22:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 70.5,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 51.66666666666667,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.9,
+      "feelsLike": 27.8,
+      "rainChance": 33,
+      "rainMm": 0,
+      "windSpeed": 13.9,
+      "windGusts": 32,
+      "uvIndex": 0,
+      "humidity": 85,
+      "visibilityKm": 16.5,
+      "condition": "Overcast"
+    },
+    {
+      "time": "23:00",
+      "eligible": false,
+      "ineligibleReason": "Outside typical hours",
+      "daylight": false,
+      "score": null,
+      "confidence": "high",
+      "coverage": 1,
+      "factors": {
+        "rain": 76.25,
+        "temperature": 100,
+        "wind": 100,
+        "uv": null,
+        "humidity": 51.66666666666667,
+        "visibility": 100
+      },
+      "capsApplied": [],
+      "temperature": 24.7,
+      "feelsLike": 27.7,
+      "rainChance": 29,
+      "rainMm": 0,
+      "windSpeed": 14.1,
+      "windGusts": 29.2,
+      "uvIndex": 0,
+      "humidity": 85,
+      "visibilityKm": 17.7,
+      "condition": "Overcast"
+    }
+  ],
+  "outlook": [
+    {
+      "date": "2026-12-20",
+      "weekday": "Sun",
+      "relativeLabel": "today",
+      "bestScore": null,
+      "bestLabel": "insufficient_data",
+      "bestWindow": null,
+      "confidence": "low"
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "Mon",
+      "relativeLabel": "tomorrow",
+      "bestScore": 76,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "08:00",
+        "end": "11:00"
+      },
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "Tue",
+      "relativeLabel": null,
+      "bestScore": 92,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "07:00",
+        "end": "10:00"
+      },
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "Wed",
+      "relativeLabel": null,
+      "bestScore": 93,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "06:00",
+        "end": "09:00"
+      },
+      "confidence": "high"
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "Thu",
+      "relativeLabel": null,
+      "bestScore": 94,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "06:00",
+        "end": "09:00"
+      },
+      "confidence": "medium"
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Fri",
+      "relativeLabel": null,
+      "bestScore": 93,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "06:00",
+        "end": "09:00"
+      },
+      "confidence": "medium"
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "Sat",
+      "relativeLabel": null,
+      "bestScore": 86,
+      "bestLabel": "highly_suitable",
+      "bestWindow": {
+        "start": "06:00",
+        "end": "09:00"
+      },
+      "confidence": "medium"
+    }
+  ],
+  "rules": {
+    "rulesVersion": "1.0.0",
+    "weights": [
+      {
+        "factor": "rain",
+        "label": "Rain chance and amount",
+        "weight": 0.34
+      },
+      {
+        "factor": "temperature",
+        "label": "Feels-like temperature",
+        "weight": 0.22
+      },
+      {
+        "factor": "wind",
+        "label": "Wind",
+        "weight": 0.12
+      },
+      {
+        "factor": "uv",
+        "label": "UV index",
+        "weight": 0.1
+      },
+      {
+        "factor": "humidity",
+        "label": "Humidity",
+        "weight": 0.12
+      },
+      {
+        "factor": "visibility",
+        "label": "Visibility",
+        "weight": 0.1
+      }
+    ],
+    "idealTemperature": {
+      "min": 20,
+      "max": 30
+    },
+    "daylight": "required",
+    "hours": {
+      "from": 6,
+      "to": 19
+    },
+    "windowFormula": "70% average hourly score + 30% weakest hour",
+    "bands": [
+      {
+        "min": 75,
+        "id": "highly_suitable",
+        "label": "Highly suitable"
+      },
+      {
+        "min": 50,
+        "id": "moderate",
+        "label": "Moderate"
+      },
+      {
+        "min": 35,
+        "id": "less_suitable",
+        "label": "Less suitable"
+      },
+      {
+        "min": 0,
+        "id": "unfavourable",
+        "label": "Unfavourable"
+      }
+    ]
+  }
+}

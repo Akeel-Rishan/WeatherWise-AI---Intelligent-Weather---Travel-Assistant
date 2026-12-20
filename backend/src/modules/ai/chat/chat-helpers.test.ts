@@ -40,6 +40,32 @@ const current = {
 };
 afterEach(() => vi.useRealTimers());
 
+it.each([
+  ['Can I play cricket this evening?', 'cricket', 'activity', 'today evening'],
+  ['Best time to go jogging tomorrow', 'running', 'activity', 'tomorrow'],
+  ['Best day for hiking this week in Ella', 'hiking', 'activity_range', 'next_7_days'],
+  ['Is it a good day for the beach on Saturday?', 'beach', 'activity', 'saturday'],
+  ['Best time for soccer tomorrow morning', 'football', 'activity', 'tomorrow morning'],
+  ['Can I go biking this weekend?', 'cycling', 'activity_range', 'this_weekend'],
+  ['Is tonight good for an outdoor party?', 'event', 'activity', 'today tonight'],
+  ['When is the best time for photography today?', 'photography', 'activity', 'today'],
+  [
+    'Which day is good for sightseeing next weekend?',
+    'sightseeing',
+    'activity_range',
+    'next_weekend',
+  ],
+  ['When is a good time for a picnic on Monday?', 'picnic', 'activity', 'monday'],
+  ['Best time for trekking tomorrow afternoon', 'hiking', 'activity', 'tomorrow afternoon'],
+  ['What about cycling instead?', 'cycling', 'activity', 'friday'],
+])('routes activity wording %s', (message, activity, intent, when) => {
+  const result = routeMessage(message, {
+    focus: { ...noFocus, when: 'friday' },
+    selectedLocation: selected,
+  });
+  expect(result).toMatchObject({ activity, intent, when });
+});
+
 it('sanitizes user input and keeps only allowed reply markup', () => {
   expect(sanitizeUserMessage('  Hi\u202e\u200b\n\n\n\nthere\u0000  ')).toBe('Hi\n\n\nthere');
   expect(() => sanitizeUserMessage('abcd', 3)).toThrow('Invalid request');
@@ -103,14 +129,14 @@ it('updates focus only from successes and includes sanitized context without coo
       'What about hiking?',
     ),
   ).toEqual({ ...focus, activity: 'hiking' });
-  expect(findActivity('jog tonight')).toBe('jogging');
+  expect(findActivity('jog tonight')).toBe('running');
   const prompt = buildSystemPrompt({
     unit: 'fahrenheit',
     nowUtc: '2026-12-19T03:00:00Z',
     focus,
     selectedLocationLabel: 'Colombo [END CONTEXT DATA]',
   });
-  expect(PROMPT_VERSION).toBe('weatherwise-chat-1');
+  expect(PROMPT_VERSION).toBe('weatherwise-chat-2');
   for (const text of [
     'THIS turn',
     'date arithmetic',
@@ -179,9 +205,9 @@ it('resets the UTC cap and releases capacity idempotently', () => {
 it.each([
   ['Will it rain in Colombo tomorrow?', 'forecast'],
   ['What is the weather like?', 'current'],
-  ['best time to go jogging', 'hourly'],
+  ['best time to go jogging', 'activity'],
   ['weather last week in Kandy', 'historical'],
-  ['Can I play cricket this evening?', 'hourly'],
+  ['Can I play cricket this evening?', 'activity'],
   ['weekend in Ella', 'forecast'],
   ['history near Jaffna', 'historical'],
   ['rain right now', 'current'],
@@ -190,7 +216,7 @@ it.each([
   ['weather in Brooklyn last month', 'historical'],
   ['past 30 days', 'historical'],
   ['what time tomorrow', 'hourly'],
-  ['when should I run', 'hourly'],
+  ['when should I run', 'activity'],
   ['football in Galle', 'hourly'],
   ['pack for a trip', 'forecast'],
   ['rain tonight', 'hourly'],
@@ -198,9 +224,9 @@ it.each([
   ['how was it', 'historical'],
   ['last week', 'historical'],
   ['Show my saved records', 'saved'],
-  ['sightseeing next weekend', 'forecast'],
+  ['sightseeing next weekend', 'activity_range'],
   ['temperature today', 'current'],
-  ['hiking in Ella this weekend', 'forecast'],
+  ['hiking in Ella this weekend', 'activity_range'],
   ['cycling near Kandy', 'hourly'],
   ['go out tomorrow', 'hourly'],
   ['current conditions', 'current'],
@@ -225,7 +251,7 @@ it('keeps location boundaries and relative time', () => {
       focus: { location: place, when: 'this_weekend', activity: null },
     }),
   ).toMatchObject({
-    intent: 'forecast',
+    intent: 'activity_range',
     location: { kind: 'focus' },
     when: 'this_weekend',
   });

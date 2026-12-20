@@ -212,7 +212,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getHourlyForecast"]
+      "toolsInclude": ["calculateActivityScore"]
     }
   },
   {
@@ -237,7 +237,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getHourlyForecast"]
+      "toolsInclude": ["calculateActivityScore"]
     }
   },
   {
@@ -262,7 +262,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getHourlyForecast"]
+      "toolsInclude": ["calculateActivityScore"]
     }
   },
   {
@@ -287,7 +287,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getHourlyForecast"]
+      "toolsInclude": ["calculateActivityScore"]
     }
   },
   {
@@ -668,7 +668,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getWeatherForecast"]
+      "toolsInclude": ["calculateActivityScore"]
     }
   },
   {
@@ -693,7 +693,125 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getHourlyForecast"]
+      "toolsInclude": ["calculateActivityScore"]
+    }
+  },
+  {
+    "id": "activity-cricket-evening",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "Can I play cricket this evening?",
+        "context": {
+          "unit": "celsius",
+          "selectedLocation": {
+            "name": "Colombo",
+            "country": "Sri Lanka",
+            "countryCode": "LK",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["calculateActivityScore"]
+    }
+  },
+  {
+    "id": "activity-jog-tomorrow",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "What's the best time to go jogging tomorrow?",
+        "context": {
+          "unit": "celsius",
+          "selectedLocation": {
+            "name": "Colombo",
+            "country": "Sri Lanka",
+            "countryCode": "LK",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["calculateActivityScore"]
+    }
+  },
+  {
+    "id": "activity-ella-week",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "Which day is best for hiking in Ella this week?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["findBestTimeWindow"]
+    }
+  },
+  {
+    "id": "activity-beach-saturday",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "Is Saturday good for the beach?",
+        "context": {
+          "unit": "celsius",
+          "selectedLocation": {
+            "name": "Colombo",
+            "country": "Sri Lanka",
+            "countryCode": "LK",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["calculateActivityScore"]
+    }
+  },
+  {
+    "id": "activity-ambiguous",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "Can I go hiking in Springfield tomorrow?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsExclude": ["findBestTimeWindow"],
+      "clarification": true
+    }
+  },
+  {
+    "id": "activity-out-of-range",
+    "category": "activity",
+    "turns": [
+      {
+        "message": "Is 2090-05-10 a good day for cycling in Colombo?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["calculateActivityScore"]
     }
   }
 ]

@@ -4,14 +4,7 @@ import { object, string, type ToolExecution } from './data.js';
 import type { Focus } from './session-store.js';
 
 export function findActivity(text: string) {
-  const match =
-    /\b(cricket|football|running|run|jogging|jog|cycling|hiking|photography|picnic|beach|sightseeing|events?)\b/i
-      .exec(text)?.[0]
-      .toLowerCase();
-  if (match === 'run') return 'running';
-  if (match === 'jog') return 'jogging';
-  if (match === 'events') return 'event';
-  return match;
+  return recognizeActivity(text);
 }
 export function updateFocus(
   previous: Focus,
@@ -33,6 +26,9 @@ export function updateFocus(
     if (resolved) focus.location = resolved;
     const when = string(object(entry.args).when);
     if (when) focus.when = when;
+    const activity = string(object(entry.args).activity);
+    if (activity) focus.activity = recognizeActivity(activity) ?? focus.activity;
   }
   return focus;
 }
+import { recognizeActivity } from '../../activities/activity-profiles.js';

@@ -1,5 +1,7 @@
 # WeatherWise AI provider and tools
 
+The read-only `calculateActivityScore` and `findBestTimeWindow` tools use the Activity Planner's metric scoring service and shared forecast cache. Their results drive the activity card and the deterministic fallback as well as Gemini responses. See [Activity scoring](activity-scoring.md).
+
 The Dashboard uses a separate, tool-free generation path. It narrates a compact weather facts block, checks figures and explicit times, and independently caches grounded or template summaries. [Daily summary architecture](./ai-summary.md)
 
 The provider layer, tool registry, and existing data services are independent. The provider sends and receives normalized conversation messages. The registry exposes six read-only declarations, validates model arguments, and executes the selected handler with caller-provided context. Handlers call the same location, weather, and saved-history services as the HTTP API. Tools are framework-agnostic and can be wrapped later. The chat orchestrator owns the production loop, system instruction, session state, and chat rate limits.
@@ -96,7 +98,7 @@ Fallback precedence is saved history when requested, then historical, hourly, fo
 
 Step 5.4 can reuse the provider-and-tool loop for a dashboard summary with a separate output contract. Steps 5.5–5.7 can add deterministic activity, timing, comparison, and travel tools through the registry. [Grounding rules](./ai-grounding.md) · [Evaluation](./ai-evaluation.md)
 
-## System prompt `weatherwise-chat-1`
+## System prompt `weatherwise-chat-2`
 
 The static text below is followed by a JSON context block containing the UTC clock, caller unit, optional selected-location label and local clock, and conversation focus. Coordinates are excluded from the system prompt. A server-confirmed clarification choice is supplied separately on the user turn.
 

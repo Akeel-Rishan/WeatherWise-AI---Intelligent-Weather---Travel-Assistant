@@ -22,6 +22,7 @@ export function guidelineFacts(unit: 'celsius' | 'fahrenheit') {
     uv: [g.uv],
     pressure: [],
     count: [],
+    score: [],
   };
 }
 export const guidelinePrompt =

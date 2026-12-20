@@ -38,7 +38,7 @@ function forecastKey(lat: number, lon: number) {
 }
 
 async function withForecast<T>(
-  endpoint: 'overview' | 'current' | 'hourly' | 'forecast' | 'local-clock',
+  endpoint: 'overview' | 'current' | 'hourly' | 'forecast' | 'local-clock' | 'week-hourly',
   input: CurrentQuery,
   project: (context: ProjectionContext) => T,
 ): Promise<T> {
@@ -194,4 +194,24 @@ export function getDaily(input: DailyQuery): Promise<WeatherDaily> {
     daily: formatDaily(forecast.daily.slice(0, input.days), input.unit),
     meta,
   }));
+}
+
+export function getWeekHourly(input: Pick<CurrentQuery, 'lat' | 'lon'>) {
+  return withForecast(
+    'week-hourly',
+    { ...input, unit: 'celsius' },
+    ({ forecast, location, meta }) => {
+      const hourlyByDate: Partial<Record<string, ReturnType<typeof formatHourly>>> = {};
+      for (const row of formatHourly(forecast.hourly, 'celsius')) {
+        const date = row.time.slice(0, 10);
+        (hourlyByDate[date] ??= []).push(row);
+      }
+      return {
+        location,
+        daily: formatDaily(forecast.daily.slice(0, 7), 'celsius'),
+        hourlyByDate,
+        meta,
+      };
+    },
+  );
 }

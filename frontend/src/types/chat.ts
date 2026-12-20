@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { activityBandSchema } from './activities';
 
 export const unitSchema = z.enum(['celsius', 'fahrenheit']);
 const latitude = z.number().min(-90).max(90);
@@ -78,7 +79,43 @@ const savedRecord = z.object({
   notes: tagged.nullish(),
   stats,
 });
+const activityWindow = z.object({
+  start: z.string(),
+  end: z.string(),
+  score: z.number().min(0).max(100),
+  label: activityBandSchema,
+  reasons: z.array(z.string()).optional(),
+  metrics: z.object({ rainChanceMax: num, feelsLikeMax: num, windMax: num, uvMax: num }).optional(),
+});
+const activityData = z.object({
+  activity: z.object({ id: z.string(), label: z.string(), durationHours: z.number().optional() }),
+  date: z.iso.date().optional(),
+  weekday: str,
+  relativeLabel: z.enum(['today', 'tomorrow']).nullish(),
+  score: num,
+  label: activityBandSchema.optional(),
+  bestWindow: activityWindow.nullish(),
+  blocks: z
+    .array(
+      z.object({
+        time: z.string(),
+        score: z.number().nullable(),
+        label: activityBandSchema,
+        note: str,
+      }),
+    )
+    .optional(),
+  hazards: z.record(z.string(), z.boolean()).optional(),
+  officialWarningsReminder: z.boolean().optional(),
+  horizonNote: str,
+  noWindowReason: str,
+  disclaimer: z.string(),
+  days: z.array(z.object({ date: z.iso.date(), bestWindow: activityWindow.nullable() })).optional(),
+  top: z.array(activityWindow.extend({ date: z.iso.date(), weekday: z.string() })).optional(),
+  warnings: z.array(z.object({ date: z.iso.date(), type: z.string() })).optional(),
+});
 export const chatCardSchema = z.discriminatedUnion('type', [
+  cardBase.extend({ type: z.literal('activity'), data: activityData }),
   cardBase.extend({
     type: z.literal('current'),
     data: z.object({

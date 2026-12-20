@@ -1,5 +1,8 @@
 import { number, object, rows, string, weatherUnit, type ToolExecution } from '../data.js';
 import { buildAdvice } from './advice.js';
+import { activityDisclaimer, activityToolNote } from '../../../activities/activity.types.js';
+import { formatActivityRange } from '../../../activities/scoring/reasons.js';
+import { labelFor } from '../../../activities/scoring/labels.js';
 
 const format = (value: unknown, suffix: string) =>
   number(value) === undefined ? '—' : String(value) + suffix;
@@ -131,6 +134,62 @@ function lookupSections(entry: ToolExecution) {
       uvMax: extrema(hours, 'uvIndex', 'max'),
       gustMax: extrema(hours, 'gusts', 'max'),
     });
+  } else if (name === 'calculateActivityScore' || name === 'findBestTimeWindow') {
+    const best = object(data.bestWindow ?? rows(data.top)[0]);
+    const score = number(best.score),
+      start = string(best.start),
+      end = string(best.end);
+    const what = string(object(data.activity).label)?.toLowerCase() ?? 'the activity';
+    const day = string(best.date ?? data.date);
+    lines = [
+      score !== undefined && start && end
+        ? 'Best time for ' +
+          what +
+          (day ? ' on ' + day : '') +
+          ': ' +
+          formatActivityRange(start, end) +
+          ' (' +
+          score +
+          '/100, ' +
+          labelFor(score).labelText +
+          ').'
+        : (string(data.noWindowReason) ?? 'No suitable activity window was found') + '.',
+    ];
+    if (Array.isArray(best.reasons))
+      lines.push(
+        ...best.reasons
+          .flatMap((item) => (typeof item === 'string' ? [item + '.'] : []))
+          .slice(0, 2),
+      );
+    lines.push(
+      ...rows(data.blocks)
+        .filter((block) => number(block.score) !== undefined)
+        .slice(0, 3)
+        .map((block) => {
+          const [from, to] = (string(block.time) ?? '').split('-');
+          return (
+            '- ' +
+            (from && to ? formatActivityRange(from, to) : 'Time unavailable') +
+            ' · ' +
+            format(block.score, '/100') +
+            ' (' +
+            labelFor(number(block.score) ?? null).labelText +
+            ').'
+          );
+        }),
+    );
+    if (data.officialWarningsReminder === true || rows(data.warnings).length)
+      lines.push('Check official local weather warnings.');
+    lines.push(activityDisclaimer);
+    if (!data.officialWarningsReminder && !rows(data.warnings).length) {
+      const metrics = object(best.metrics);
+      advice = buildAdvice({
+        unit,
+        rainChanceMax: number(metrics.rainChanceMax),
+        uvMax: number(metrics.uvMax),
+        feelsLikeHigh: number(metrics.feelsLikeMax),
+      }).slice(0, 1);
+    }
   } else if (name === 'getHistoricalWeather') {
     const stats = object(data.stats),
       temperature = object(stats.temperature);
@@ -158,7 +217,10 @@ function lookupSections(entry: ToolExecution) {
     if (!lines.length) lines = ['No matching saved weather records were found.'];
   }
   if (!lines.length) return undefined;
-  const notes = result.notes?.filter((note): note is string => typeof note === 'string') ?? [];
+  const notes =
+    result.notes?.filter(
+      (note): note is string => typeof note === 'string' && note !== activityToolNote,
+    ) ?? [];
   return {
     place,
     lines,

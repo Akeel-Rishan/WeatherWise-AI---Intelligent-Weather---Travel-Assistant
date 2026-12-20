@@ -107,6 +107,7 @@ const envSchema = z.object({
   AI_SUMMARY_MAX_GENERATIONS_PER_HOUR: z.coerce.number().int().nonnegative().default(200),
   AI_SUMMARY_MAX_CONCURRENT: z.coerce.number().int().positive().default(2),
   SUMMARY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
+  ACTIVITY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
   AI_MAX_ITERATIONS: z.coerce.number().int().positive().default(5),
   AI_GROUNDING_ENABLED: z.stringbool().default(true),
   AI_FALLBACK_ENABLED: z.stringbool().default(true),

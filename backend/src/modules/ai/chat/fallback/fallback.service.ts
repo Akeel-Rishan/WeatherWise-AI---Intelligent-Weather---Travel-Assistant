@@ -13,6 +13,8 @@ const names = {
   hourly: 'getHourlyForecast',
   historical: 'getHistoricalWeather',
   saved: 'getSavedWeather',
+  activity: 'calculateActivityScore',
+  activity_range: 'findBestTimeWindow',
 };
 export async function runFallback({
   message,
@@ -77,6 +79,9 @@ export async function runFallback({
         : {
             location: place,
             ...(route.intent === 'current' ? {} : { when: route.when }),
+            ...(route.intent === 'activity' || route.intent === 'activity_range'
+              ? { activity: route.activity }
+              : {}),
             ...('hourRange' in route ? route.hourRange : {}),
           };
     const primary = await execute(name, args);

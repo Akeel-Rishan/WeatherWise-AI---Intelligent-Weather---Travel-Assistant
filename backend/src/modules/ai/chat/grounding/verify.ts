@@ -10,6 +10,7 @@ const tolerance = {
   pressure: 1,
   uv: 0.6,
   count: 0,
+  score: 1,
 };
 export function verifyAnswer(
   text: string,

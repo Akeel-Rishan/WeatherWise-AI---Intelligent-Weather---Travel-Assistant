@@ -1,5 +1,7 @@
 # Frontend states
 
+The planner playground includes empty, loading, forecast error, ready, saved, no-window and missing-data samples, plus the activity chat card. The planner holds the prior result during day and duration changes. A location, activity or unit change loads the new query without displaying a mismatched result. A completed interactive change focuses the summary heading without scrolling and announces the best time, score and recommendation. See [the plan API](api-activities.md).
+
 ## Dashboard weather summary
 
 The summary waits for the current location and unit's overview. The hero renders independently. A location or unit change reserves the skeleton until matching data arrives. A local-period rollover keeps the previous summary dimmed while refreshing. Template mode displays “Auto summary,” stale weather displays “Saved data,” and a retryable failure shows an inline Retry action. Offline and weather-provider failures hide the card. The playground shows these states. [Summary details](./ai-summary.md)

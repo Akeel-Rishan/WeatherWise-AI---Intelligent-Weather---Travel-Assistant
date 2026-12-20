@@ -1,5 +1,7 @@
 # Numeric weather grounding
 
+The verifier has a separate `score` claim class for `N/100`, `score of N`, `scored N`, `N% suitable`, `N% suitability`, and `suitability [score] [of] N`. These spans are excluded from percent matching. Bare percentages are verified as weather percentages. Score claims require a score fact from a tool result with a tolerance of one point. See [Activity scoring](activity-scoring.md).
+
 The verifier indexes measured numbers from successful tools in the current turn. It recognizes temperatures (Celsius, Fahrenheit or bare degrees), rain probabilities and percentages, wind and gust speeds, precipitation, pressure, and UV. Negative values, explicit ranges, and rounding phrases are supported. Times, dates, list numbers, and phrases such as “three days” are outside this check. A bare degree mark uses the caller's temperature unit.
 
 | Measurement class                         |       Maximum absolute difference |

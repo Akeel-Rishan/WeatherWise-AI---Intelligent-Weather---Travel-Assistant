@@ -13,6 +13,8 @@ const types: Record<string, Card['type']> = {
   getHourlyForecast: 'hourly',
   getHistoricalWeather: 'historical',
   getSavedWeather: 'saved',
+  calculateActivityScore: 'activity',
+  findBestTimeWindow: 'activity',
 };
 const labels: Record<string, string> = {
   resolveLocation: 'Location lookup',
@@ -21,6 +23,8 @@ const labels: Record<string, string> = {
   getHourlyForecast: 'Hourly forecast',
   getHistoricalWeather: 'Historical weather',
   getSavedWeather: 'Saved weather',
+  calculateActivityScore: 'Activity suitability',
+  findBestTimeWindow: 'Best activity windows',
 };
 
 export function placeKey(location?: { latitude: number; longitude: number } | null) {

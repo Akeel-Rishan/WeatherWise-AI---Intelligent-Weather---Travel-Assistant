@@ -20,6 +20,7 @@
     "ai:tool": "node ./node_modules/tsx/dist/cli.mjs scripts/ai-tool.ts",
     "ai:chat": "node ./node_modules/tsx/dist/cli.mjs scripts/chat-cli.ts",
     "ai:summary": "node ./node_modules/tsx/dist/cli.mjs scripts/summary-cli.ts",
+    "activity:matrix": "node ./node_modules/tsx/dist/cli.mjs scripts/activity-matrix.ts",
     "eval:summary": "node ./node_modules/tsx/dist/cli.mjs scripts/eval-summary.ts",
     "eval:ai": "node ./node_modules/tsx/dist/cli.mjs scripts/eval-ai.ts",
     "smoke:ai": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-ai.ts",

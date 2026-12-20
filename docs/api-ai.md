@@ -1,5 +1,7 @@
 # AI configuration and local tools
 
+`calculateActivityScore` accepts a location, catalog activity and one forecast day. `findBestTimeWindow` accepts the same location and activity plus a range of up to seven forecast days and an optional duration of 1–6 hours. The tools return scores, reasons and warning flags from [the Activity Planner](api-activities.md).
+
 ## Daily summary
 
 `GET /api/ai/summary?lat=6.9271&lon=79.8612&unit=celsius` accepts latitude, longitude, and a temperature unit, including Celsius by default. The success envelope contains text, title, period, tips, grounding, mode, forecast basis and generation time. `X-Cache` identifies a hit, miss or coalesced request. The default limit is 30 requests per minute per IP. A provider failure still returns a forecast-derived template. Weather failures use the usual 502 or 504 envelopes.

@@ -165,3 +165,30 @@ export function toSavedView(card: CardOf<'saved'>) {
     notes: record.notes?.text,
   }));
 }
+import { formatHour, formatTimeRange } from '@/lib/planner/format';
+export function toActivityView(card: CardOf<'activity'>) {
+  const data = card.data;
+  const top = data.top?.[0];
+  const best = data.bestWindow ?? top;
+  const date = data.date ?? top?.date ?? data.days?.[0]?.date;
+  return {
+    title: data.activity.label,
+    date,
+    time: best ? formatTimeRange(best.start, best.end) : null,
+    score: best?.score ?? data.score ?? null,
+    label: best?.label ?? data.label ?? ('insufficient_data' as const),
+    blocks:
+      data.blocks?.slice(0, 4).map((block) => {
+        const [start, end] = block.time.split('-');
+        return {
+          ...block,
+          time: start && end ? formatHour(start) + ' – ' + formatHour(end) : block.time,
+        };
+      }) ?? [],
+    reasons: best?.reasons ?? [],
+    warning: Boolean(data.officialWarningsReminder || data.warnings?.length),
+    hazards: Object.entries(data.hazards ?? {})
+      .filter(([, active]) => active)
+      .map(([key]) => key),
+  };
+}

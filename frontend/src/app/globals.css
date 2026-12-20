@@ -28,6 +28,40 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --suitability-high: var(--success-text);
+  --suitability-high-surface: var(--success-surface);
+  --suitability-moderate: var(--brand-text);
+  --suitability-moderate-surface: var(--accent);
+  --suitability-low: var(--weather-sunny);
+  --suitability-low-surface: color-mix(in srgb, var(--weather-sunny) 10%, var(--card));
+  --suitability-poor: var(--danger-text);
+  --suitability-poor-surface: var(--danger-surface);
+  --suitability-neutral: var(--content-muted);
+}
+
+[data-suitability] {
+  --score-color: var(--suitability-neutral);
+  --score-surface: var(--muted);
+  color: var(--score-color);
+}
+[data-suitability='high'] {
+  --score-color: var(--suitability-high);
+  --score-surface: var(--suitability-high-surface);
+}
+[data-suitability='moderate'] {
+  --score-color: var(--suitability-moderate);
+  --score-surface: var(--suitability-moderate-surface);
+}
+[data-suitability='low'] {
+  --score-color: var(--suitability-low);
+  --score-surface: var(--suitability-low-surface);
+}
+[data-suitability='poor'] {
+  --score-color: var(--suitability-poor);
+  --score-surface: var(--suitability-poor-surface);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

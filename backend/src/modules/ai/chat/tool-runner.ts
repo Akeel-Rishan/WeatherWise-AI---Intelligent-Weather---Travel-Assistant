@@ -1,4 +1,5 @@
 import type { ToolCall, ToolDeclaration } from '../llm/types.js';
+import { activityDayAndHours, activityDayPart } from '../lib/activity-time.js';
 import {
   fail,
   type ResolvedLocationSummary,
@@ -38,6 +39,7 @@ export function createToolRunner({
   emit: (event: ChatEvent) => void;
 }) {
   const ids = new Set((message.match(idPattern) ?? []).map((id) => id.toLowerCase()));
+  const dayPart = activityDayPart(message);
   const cache = new Map<string, Promise<ToolExecution>>();
   const allowed = new Set(tools.list().map(({ name }) => name));
   const points = new Set(authorized.map(placeKey));
@@ -99,7 +101,15 @@ export function createToolRunner({
 
   function execute(name: string, raw: unknown, signal: AbortSignal) {
     signal.throwIfAborted();
-    const args = prepare(name, raw);
+    const prepared = prepare(name, raw);
+    const activityArgs = object(prepared);
+    const when = activityArgs.when;
+    const args =
+      name === 'calculateActivityScore' &&
+      dayPart &&
+      (when === undefined || typeof when === 'string')
+        ? { ...activityArgs, when: activityDayAndHours(when ?? 'today').date + ' ' + dayPart }
+        : prepared;
     const key = name + '|' + canonical(args);
     const previous = cache.get(key);
     if (previous) return untilAbort(() => previous, signal);

@@ -13,6 +13,8 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'low',
     'feelsLikeHigh',
     'feelsLikeLow',
+    'feelsLikeMin',
+    'feelsLikeMax',
     'minTemp',
     'maxTemp',
     'temperatureMax',
@@ -28,6 +30,7 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'peakChance',
     'rainChanceNow',
     'maxChance',
+    'humidityMax',
   ]),
   speed: new Set(['speed', 'gusts', 'windSpeed', 'windGusts', 'windMax', 'gustMax', 'maxSpeed']),
   precipitation: new Set([
@@ -49,6 +52,7 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'provisionalDays',
     'total',
   ]),
+  score: new Set(['score', 'bestScore']),
 };
 const fieldClass = new Map(
   Object.entries(fields).flatMap(([kind, keys]) =>

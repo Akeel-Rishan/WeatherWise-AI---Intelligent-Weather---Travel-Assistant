@@ -1,8 +1,10 @@
 import type { ChatPlace } from '../chat.schemas.js';
+import { recognizeActivity } from '../../../activities/activity-profiles.js';
 import { findActivity } from '../focus.js';
 import type { Focus } from '../session-store.js';
 
-export type Intent = 'historical' | 'hourly' | 'forecast' | 'current' | 'saved';
+export type Intent =
+  'historical' | 'hourly' | 'forecast' | 'current' | 'saved' | 'activity' | 'activity_range';
 type PlaceRef =
   | { kind: 'query'; query: string }
   | { kind: 'here' }
@@ -14,13 +16,18 @@ const known =
   /^(?:colombo|ella|kandy|galle|nuwara|eliya|auckland|london|angeles|springfield|jaffna)$/i;
 function placeIn(text: string) {
   for (const match of text.matchAll(
-    /\b(?:in|at|for|near|around|to)\s+([\p{L}\p{M}\d'’., -]+)(?=[?!;:\n]|$)/giu,
+    /(?=\b(?:in|at|for|near|around|to)\s+([\p{L}\p{M}\d'’., -]+)(?=[?!;:\n]|$))/giu,
   )) {
     const tokens = match[1].trim().split(/\s+/);
     const kept: string[] = [];
     for (const token of tokens) {
       const word = token.replace(/[.,]$/, '');
-      if (stop.test(word) || !(/^\p{Lu}/u.test(word) || known.test(word))) break;
+      if (
+        stop.test(word) ||
+        (!kept.length && recognizeActivity(word)) ||
+        !(/^\p{Lu}/u.test(word) || known.test(word))
+      )
+        break;
       kept.push(token);
       if (kept.length >= 4) break;
     }
@@ -48,7 +55,8 @@ export function routeMessage(
   { focus, selectedLocation }: { focus: Focus; selectedLocation?: ChatPlace },
 ) {
   const location = resolvePlace(text, focus, selectedLocation);
-  const activity = findActivity(text) ?? focus.activity;
+  const namedActivity = findActivity(text);
+  const activity = namedActivity ?? recognizeActivity(focus.activity ?? '');
   const explicit = text.match(/\b\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?\b/)?.[0];
   const context = { location, activity };
   if (/\b(?:saved (?:weather|record|history)|my saved|saved colombo)\b/i.test(text))
@@ -89,6 +97,39 @@ export function routeMessage(
   if (futureDay > 6 || (next && Number(next[1]) > 7))
     return { ...context, intent: 'forecast' as const, when: null, unsupportedDays: true };
   const follow = /^\s*(?:and |what about |how about )/i.test(text);
+  if (
+    activity &&
+    (namedActivity || follow) &&
+    (explicit ||
+      period ||
+      next ||
+      follow ||
+      /\b(?:today|tonight|morning|afternoon|evening|best|when|what time|good day|this week|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(
+        text,
+      ))
+  ) {
+    const weekday = text
+      .match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i)?.[0]
+      .toLowerCase();
+    const dayPart = text.match(/\b(morning|afternoon|evening|tonight)\b/i)?.[0].toLowerCase();
+    const multi = Boolean(
+      /weekend|this week|best day/i.test(text) ||
+      next ||
+      explicit?.includes('..') ||
+      (follow && !weekday && !period && !explicit && /weekend|^next_|\.\./.test(focus.when ?? '')),
+    );
+    const date = explicit ?? weekday ?? period ?? (follow ? focus.when : undefined);
+    const when = multi
+      ? (date ??
+        (next && ['3', '5', '7'].includes(next[1]) ? 'next_' + next[1] + '_days' : 'next_7_days'))
+      : [date ?? 'today', dayPart].filter(Boolean).join(' ');
+    return {
+      ...context,
+      activity,
+      intent: multi ? ('activity_range' as const) : ('activity' as const),
+      when,
+    };
+  }
   const when =
     explicit ??
     period ??

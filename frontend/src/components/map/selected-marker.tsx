@@ -1,32 +1,30 @@
 'use client';
 
-import { Marker } from 'react-leaflet';
+import { AdvancedMarker } from '@vis.gl/react-google-maps';
 
+import { mapCenter } from '@/lib/map/camera';
 import type { MapPoint } from '@/lib/map/geo';
 
-import { selectedIcon } from './marker-icons';
+import { MarkerPin } from './marker-icons';
 
 export function SelectedMarker({
   point,
   name,
-  keyboard = true,
+  keyboard,
 }: {
   point: MapPoint;
   name: string;
-  keyboard?: boolean;
+  keyboard: boolean;
 }) {
-  const label = `Selected location: ${name}`;
   return (
-    <Marker
-      position={[point.lat, point.lon]}
-      icon={selectedIcon}
-      alt={label}
-      title={label}
-      keyboard={keyboard}
-      interactive={keyboard}
-      eventHandlers={{
-        add: ({ target }) => target.getElement()?.setAttribute('aria-label', label),
-      }}
-    />
+    <AdvancedMarker
+      title={`Selected location: ${name}`}
+      position={mapCenter(point)}
+      anchorTop="-38px"
+      clickable={keyboard}
+      zIndex={1}
+    >
+      <MarkerPin variant="selected" />
+    </AdvancedMarker>
   );
 }

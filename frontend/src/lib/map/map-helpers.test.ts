@@ -8,6 +8,7 @@ import {
 } from '@/lib/historical/search-params';
 import { locationSchema } from '@/types/location';
 
+import { mapCamera, shouldAnimate } from './camera';
 import {
   clampLatitude,
   isValidPoint,
@@ -19,6 +20,28 @@ import {
   toPinParam,
 } from './geo';
 import { buildPointLocation } from './point-location';
+
+describe('map camera', () => {
+  it.each([
+    ['selected', 10],
+    ['pin', 10],
+    ['locate', 12],
+    ['preview', 9],
+  ] as const)(
+    'uses the %s camera zoom and keeps the target within the map bounds',
+    (target, zoom) => {
+      expect(mapCamera({ lat: -89, lon: 80 }, target)).toEqual({
+        center: { lat: -85, lng: 80 },
+        zoom,
+      });
+    },
+  );
+  it('defaults to Sri Lanka and honors reduced motion', () => {
+    expect(mapCamera(null)).toEqual({ center: { lat: 7.8731, lng: 80.7718 }, zoom: 7 });
+    expect(shouldAnimate(true)).toBe(false);
+    expect(shouldAnimate(false)).toBe(true);
+  });
+});
 
 describe('map coordinates', () => {
   it.each([

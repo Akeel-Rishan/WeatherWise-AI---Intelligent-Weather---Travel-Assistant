@@ -1,38 +1,45 @@
 'use client';
 
-import { Browser, type Marker } from 'leaflet';
-import { useCallback, useRef, useState } from 'react';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { APIProvider, Map, useAdvancedMarkerRef, type MapEvent } from '@vis.gl/react-google-maps';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTheme } from 'next-themes';
 
-import 'leaflet/dist/leaflet.css';
-import '@/styles/leaflet-theme.css';
+import '@/styles/google-map-theme.css';
 
-import { useMapTiles } from '@/hooks/use-map-tiles';
-import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
-import {
-  DEFAULT_MAP_VIEW,
-  MAX_BOUNDS,
-  MAX_ZOOM,
-  MIN_ZOOM,
-  TILE_ATTRIBUTION,
-  TILE_URL,
-  ZOOM_PIN,
-  ZOOM_PREVIEW,
-  ZOOM_SELECTED,
-} from '@/lib/map/constants';
+import { useOnlineStatus } from '@/hooks/use-online-status';
+import { mapCamera, mapCenter } from '@/lib/map/camera';
+import { GOOGLE_MAPS, MAP_RESTRICTION, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
 import { normalizePoint } from '@/lib/map/geo';
 
 import { MapClickHandler } from './map-click-handler';
 import { MapPointPopup } from './map-point-popup';
 import { MapSkeleton } from './map-skeleton';
-import { MapTileNotice } from './map-tile-notice';
+import { MapStatusNotice, type MapFailure } from './map-status-notice';
 import type { WeatherMapProps } from './map-types';
 import { MapViewController } from './map-view-controller';
 import { PinMarker } from './pin-marker';
 import { SelectedMarker } from './selected-marker';
 import { UserMarker } from './user-marker';
+import { useMapsAuthFailure } from './use-maps-auth-failure';
 
-export function WeatherMapInner({
+const libraries = ['marker'];
+const MAP_LOAD_TIMEOUT_MS = 15_000;
+type LoadFailure = Extract<MapFailure, 'network' | 'auth'>;
+
+export function WeatherMapInner(props: WeatherMapProps) {
+  const { apiKey, mapId } = GOOGLE_MAPS;
+  return (
+    <div className="relative isolate z-0 h-full min-w-0 overflow-hidden rounded-2xl border bg-muted">
+      {!apiKey || !mapId ? (
+        <MapStatusNotice failure={apiKey ? 'missing-id' : 'missing-key'} />
+      ) : (
+        <GoogleWeatherMap {...props} apiKey={apiKey} mapId={mapId} />
+      )}
+    </div>
+  );
+}
+
+function GoogleWeatherMap({
   variant,
   selected,
   pin,
@@ -43,117 +50,135 @@ export function WeatherMapInner({
   onPopupClose,
   onCommands,
   onZoom,
-}: WeatherMapProps) {
+  apiKey,
+  mapId,
+}: WeatherMapProps & { apiKey: string; mapId: string }) {
   const preview = variant === 'preview';
-  const reducedMotion = usePrefersReducedMotion();
-  const tiles = useMapTiles();
+  const { resolvedTheme } = useTheme();
+  const online = useOnlineStatus();
+  const [attempt, setAttempt] = useState(0);
   const [ready, setReady] = useState(false);
-  const didReady = useCallback(() => setReady(true), []);
-  const pinMarker = useRef<Marker>(null);
-  const userMarker = useRef<Marker>(null);
+  const [failure, setFailure] = useState<LoadFailure | null>(null);
+  const [pinRef, pinMarker] = useAdvancedMarkerRef();
+  const [userRef, userMarker] = useAdvancedMarkerRef();
+  const lastFailure = useRef<LoadFailure | null>(null);
+  const [camera, setCamera] = useState<ReturnType<typeof mapCamera> | null>(null);
   const selectedPoint = selected
     ? normalizePoint({ lat: selected.latitude, lng: selected.longitude })
     : null;
-  const initial = pin ?? selectedPoint;
-  const center: [number, number] = initial ? [initial.lat, initial.lon] : DEFAULT_MAP_VIEW.center;
-  const zoom = pin
-    ? ZOOM_PIN
-    : selectedPoint
-      ? preview
-        ? ZOOM_PREVIEW
-        : ZOOM_SELECTED
-      : DEFAULT_MAP_VIEW.zoom;
+  const initial = target
+    ? { center: mapCenter(target.point), zoom: target.zoom }
+    : pin
+      ? mapCamera(pin, 'pin')
+      : mapCamera(selectedPoint, preview ? 'preview' : 'selected');
   const previewTarget =
     preview && selectedPoint
-      ? { point: selectedPoint, zoom: ZOOM_PREVIEW, revision: 0 }
-      : undefined;
+      ? { point: selectedPoint, zoom: mapCamera(selectedPoint, 'preview').zoom, revision: 0 }
+      : null;
 
+  const authFailed = useCallback(() => {
+    lastFailure.current = 'auth';
+    setFailure('auth');
+  }, []);
+  useMapsAuthFailure(authFailed);
+  const networkFailed = useCallback(() => {
+    setFailure(lastFailure.current === 'auth' ? 'auth' : 'network');
+  }, []);
+  const tilesLoaded = useCallback(() => {
+    if (lastFailure.current === 'auth') return;
+    setReady(true);
+    setFailure(null);
+  }, []);
+
+  useEffect(() => {
+    if (ready || failure || !online) return;
+    const timer = window.setTimeout(networkFailed, MAP_LOAD_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [attempt, failure, networkFailed, online, ready]);
+
+  const trackCamera = useCallback(({ map }: MapEvent) => {
+    const center = map.getCenter()?.toJSON();
+    const zoom = map.getZoom();
+    if (center && zoom !== undefined) setCamera({ center, zoom });
+  }, []);
+  const visibleFailure = failure ?? (online ? null : 'network');
+
+  function retry() {
+    lastFailure.current = null;
+    setReady(false);
+    setFailure(null);
+    setAttempt((value) => value + 1);
+  }
+
+  // Use the last camera when Google reconstructs the map after a theme change or retry.
+  const defaults = camera ?? initial;
   return (
-    <div className="relative isolate z-0 h-full min-w-0 overflow-hidden rounded-2xl border bg-muted">
-      <MapContainer
-        center={center}
-        zoom={zoom}
-        className="wx-leaflet isolate z-0 h-full w-full"
-        minZoom={MIN_ZOOM}
-        maxZoom={MAX_ZOOM}
-        maxBounds={MAX_BOUNDS}
-        maxBoundsViscosity={1}
-        worldCopyJump={false}
-        zoomControl={false}
-        attributionControl
-        keyboard
-        scrollWheelZoom={!preview}
-        closePopupOnClick={false}
-        zoomAnimation={!reducedMotion}
-        fadeAnimation={!reducedMotion}
-      >
-        <TileLayer
-          key={tiles.revision}
-          url={TILE_URL}
-          attribution={TILE_ATTRIBUTION}
-          noWrap
-          crossOrigin="anonymous"
-          updateWhenIdle={Browser.mobile}
-          eventHandlers={{ tileerror: tiles.tileError, tileload: tiles.tileLoaded }}
-        />
-        {/* Register weather overlay panes and their controls here when overlay data is available. */}
-        <MapClickHandler onPin={onPin} />
-        <MapViewController
-          target={previewTarget ?? target}
-          onCommands={onCommands}
-          onZoom={onZoom}
-          onReady={didReady}
-        />
-        {selected && selectedPoint && (
-          <SelectedMarker
-            key={selected.id}
-            point={selectedPoint}
-            name={selected.name}
-            keyboard={!preview}
-          />
-        )}
-        {/* Additional destinations and route polylines belong in separate panes. */}
-        {!preview && pin && (
-          <PinMarker point={pin} markerRef={pinMarker}>
-            {popup?.owner === 'pin' && (
-              <MapPointPopup
-                marker={pinMarker}
-                revision={popup.revision}
-                waitForFlight={Boolean(
-                  target && target.revision > 0 && target.revision === popup.revision,
-                )}
-                onClose={() => onPopupClose?.('pin')}
-              >
-                {popup.content}
-              </MapPointPopup>
-            )}
-          </PinMarker>
-        )}
-        {!preview && user && (
-          <UserMarker
-            point={user.point}
-            accuracyMeters={user.accuracyMeters}
-            markerRef={userMarker}
+    <>
+      <APIProvider key={attempt} apiKey={apiKey} libraries={libraries} onError={networkFailed}>
+        {failure !== 'auth' && (
+          <Map
+            className="wx-google-map h-full w-full"
+            defaultCenter={defaults.center}
+            defaultZoom={defaults.zoom}
+            mapId={mapId}
+            colorScheme={resolvedTheme === 'dark' ? 'DARK' : 'LIGHT'}
+            minZoom={MIN_ZOOM}
+            maxZoom={MAX_ZOOM}
+            restriction={MAP_RESTRICTION}
+            disableDefaultUI
+            keyboardShortcuts
+            clickableIcons={false}
+            gestureHandling="greedy"
+            scrollwheel={!preview}
+            headingInteractionEnabled={false}
+            tiltInteractionEnabled={false}
+            onIdle={trackCamera}
+            onTilesLoaded={tilesLoaded}
           >
-            {popup?.owner === 'user' && (
+            {/* Future weather overlays belong in this map once overlay data is available. */}
+            <MapClickHandler onPin={onPin} />
+            <MapViewController
+              target={previewTarget ?? target}
+              onCommands={ready ? onCommands : undefined}
+              onZoom={onZoom}
+            />
+            {selected && selectedPoint && (
+              <SelectedMarker point={selectedPoint} name={selected.name} keyboard={!preview} />
+            )}
+            {/* Add multi-destination markers and route polylines here in a later phase. */}
+            {!preview && pin && <PinMarker point={pin} markerRef={pinRef} />}
+            {!preview && user && (
+              <UserMarker
+                point={user.point}
+                accuracyMeters={user.accuracyMeters}
+                markerRef={userRef}
+              />
+            )}
+            {!preview && popup && (
               <MapPointPopup
-                marker={userMarker}
-                revision={popup.revision}
-                waitForFlight={Boolean(target && target.revision === popup.revision)}
-                onClose={() => onPopupClose?.('user')}
+                key={`${popup.owner}:${popup.revision}`}
+                anchor={popup.owner === 'pin' ? pinMarker : userMarker}
+                waitForCamera={target?.revision === popup.revision && popup.revision > 0}
+                onClose={() => onPopupClose?.(popup.owner)}
               >
                 {popup.content}
               </MapPointPopup>
             )}
-          </UserMarker>
+          </Map>
         )}
-      </MapContainer>
-      {!ready && (
+      </APIProvider>
+      {!ready && !visibleFailure && (
         <div className="absolute inset-0 z-10">
           <MapSkeleton variant={variant} />
         </div>
       )}
-      {tiles.failed && <MapTileNotice onRetry={tiles.retry} />}
-    </div>
+      {visibleFailure && (
+        <MapStatusNotice
+          failure={visibleFailure}
+          onRetry={retry}
+          overlay={ready && failure !== 'auth'}
+        />
+      )}
+    </>
   );
 }

@@ -1,11 +1,13 @@
 'use client';
 
+import { useMap } from '@vis.gl/react-google-maps';
 import { useEffect, useRef } from 'react';
-import { useMap, useMapEvent } from 'react-leaflet';
 
 import { useMapResize } from '@/hooks/use-map-resize';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
-import { normalizePoint } from '@/lib/map/geo';
+import { mapCenter, shouldAnimate } from '@/lib/map/camera';
+import { DEFAULT_MAP_VIEW, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
+import { normalizePoint, toPinParam } from '@/lib/map/geo';
 
 import type { MapTarget, WeatherMapProps } from './map-types';
 
@@ -13,50 +15,43 @@ export function MapViewController({
   target,
   onCommands,
   onZoom,
-  onReady,
-}: Pick<WeatherMapProps, 'onCommands' | 'onZoom'> & {
-  target?: MapTarget | null;
-  onReady: () => void;
-}) {
+}: Pick<WeatherMapProps, 'onCommands' | 'onZoom'> & { target?: MapTarget | null }) {
   const map = useMap();
   const reducedMotion = usePrefersReducedMotion();
   const movedTo = useRef('');
   useMapResize(map);
-  useMapEvent('zoomend', () => onZoom?.(map.getZoom()));
 
   useEffect(() => {
-    const container = map.getContainer();
+    if (!map) return;
+    const container = map.getDiv();
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', 'Interactive weather map');
-    map.attributionControl?.setPrefix(false);
+    const readZoom = () => map.getZoom() ?? DEFAULT_MAP_VIEW.zoom;
+    const updateZoom = () => onZoom?.(readZoom());
+    const listener = map.addListener('zoom_changed', updateZoom);
     onCommands?.({
-      zoomIn: () => {
-        map.zoomIn(1, { animate: !reducedMotion });
-      },
-      zoomOut: () => {
-        map.zoomOut(1, { animate: !reducedMotion });
-      },
-      center: () => normalizePoint(map.getCenter()),
+      zoomIn: () => map.setZoom(Math.min(MAX_ZOOM, Math.floor(readZoom()) + 1)),
+      zoomOut: () => map.setZoom(Math.max(MIN_ZOOM, Math.ceil(readZoom()) - 1)),
+      center: () => normalizePoint(map.getCenter()?.toJSON() ?? DEFAULT_MAP_VIEW.center),
     });
-    onZoom?.(map.getZoom());
-    onReady();
-    return () => onCommands?.(null);
-  }, [map, onCommands, onZoom, onReady, reducedMotion]);
+    updateZoom();
+    return () => {
+      listener.remove();
+      onCommands?.(null);
+    };
+  }, [map, onCommands, onZoom]);
 
   useEffect(() => {
-    if (!target) {
-      movedTo.current = '';
-      return;
-    }
+    if (!map || !target) return;
     const { point, revision, zoom } = target;
-    const key = `${point.lat},${point.lon}:${zoom}:${revision}`;
+    const key = `${toPinParam(point)}:${zoom}:${revision}`;
     if (movedTo.current === key) return;
     movedTo.current = key;
-    const current = map.getCenter();
-    if (map.getZoom() === zoom && current.equals([point.lat, point.lon], 0.00001)) return;
-    map.stop();
-    if (reducedMotion) map.setView([point.lat, point.lon], zoom, { animate: false });
-    else map.flyTo([point.lat, point.lon], zoom, { duration: 0.8 });
+    const center = mapCenter(point);
+    if (map.getZoom() === zoom && map.getCenter()?.equals(center)) return;
+    if (shouldAnimate(reducedMotion)) map.panTo(center);
+    else map.setCenter(center);
+    if (map.getZoom() !== zoom) map.setZoom(zoom);
   }, [map, reducedMotion, target]);
   return null;
 }

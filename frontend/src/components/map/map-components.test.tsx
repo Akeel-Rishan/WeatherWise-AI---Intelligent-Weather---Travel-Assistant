@@ -1,13 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import {
-  act,
-  fireEvent,
-  render,
-  renderHook,
-  screen,
-  waitFor,
-  within,
-} from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -17,7 +9,6 @@ import { LiveRegion } from '@/components/feedback/live-region';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { popularLocations } from '@/config/popular-locations';
 import type { MapPointDetails } from '@/hooks/use-map-point';
-import { useMapTiles } from '@/hooks/use-map-tiles';
 import { createQueryClient } from '@/lib/query-client';
 import { useLocationStore } from '@/stores/location-store';
 import { colomboFahrenheit, nullWeather } from '@/test/fixtures/weather/fixtures';
@@ -33,7 +24,7 @@ const mocks = vi.hoisted(() => ({
   query: '',
   replace: vi.fn(),
   push: vi.fn(),
-  flyTo: vi.fn(),
+  moveTo: vi.fn(),
   fail: false,
 }));
 vi.mock('next/navigation', () => ({
@@ -41,12 +32,10 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/map',
   useSearchParams: () => new URLSearchParams(mocks.query),
 }));
-vi.mock('leaflet', () => ({ divIcon: vi.fn() }));
-vi.mock('react-leaflet', () => ({}));
 vi.mock('./weather-map-inner', () => ({
   WeatherMapInner: ({ variant, popup, target, onPin }: import('./map-types').WeatherMapProps) => {
     if (mocks.fail) throw new Error('Mock map failure');
-    if (target) mocks.flyTo(target.point, target.zoom);
+    if (target) mocks.moveTo(target.point, target.zoom);
     return (
       <div data-testid="mock-map" data-variant={variant}>
         <button onClick={() => onPin?.({ lat: 7.2906, lon: 80.6337 }, 3)}>Mock map click</button>
@@ -258,7 +247,7 @@ it('opens the initial pin, clears on global selection and leaves details visible
   act(() => useLocationStore.getState().selectLocation(popularLocations[1]));
   await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith('/map', { scroll: false }));
   expect(screen.queryByRole('button', { name: 'Clear pin' })).toBeNull();
-  expect(mocks.flyTo).toHaveBeenCalledWith(
+  expect(mocks.moveTo).toHaveBeenCalledWith(
     { lat: popularLocations[1].latitude, lon: popularLocations[1].longitude },
     10,
   );
@@ -267,32 +256,4 @@ it('opens the initial pin, clears on global selection and leaves details visible
   view.rerender(providers(<WeatherMapPageContent />));
   expect(screen.getByRole('button', { name: 'Reload map' })).toBeVisible();
   expect(screen.getByRole('heading', { name: 'Point details' })).toBeVisible();
-});
-
-it('requires three tile errors in five seconds, remounts on retry and clears after a recovered tile', () => {
-  const clock = vi.spyOn(performance, 'now').mockReturnValue(0);
-  const { result } = renderHook(useMapTiles);
-  act(() => {
-    result.current.tileError();
-    result.current.tileError();
-  });
-  expect(result.current.failed).toBe(false);
-  clock.mockReturnValue(6000);
-  act(() => {
-    result.current.tileError();
-    result.current.tileError();
-  });
-  expect(result.current.failed).toBe(false);
-  act(() => result.current.tileError());
-  expect(result.current.failed).toBe(true);
-  act(() => result.current.retry());
-  expect(result.current.revision).toBe(1);
-  act(() => {
-    result.current.tileError();
-    result.current.tileError();
-    result.current.tileError();
-  });
-  expect(result.current.failed).toBe(true);
-  act(() => result.current.tileLoaded());
-  expect(result.current.failed).toBe(false);
 });

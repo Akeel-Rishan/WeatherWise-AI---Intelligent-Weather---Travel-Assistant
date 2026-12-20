@@ -1,87 +1,91 @@
-.wx-leaflet {
+.wx-google-map {
   position: relative;
   isolation: isolate;
   z-index: 0;
+  container-type: size;
   background: var(--muted);
   color: var(--foreground);
-  font: inherit;
 }
 
-.dark .wx-leaflet .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.8);
-}
-
-.wx-leaflet:focus-visible,
-.wx-leaflet .wx-marker:focus-visible {
+.wx-google-map [role='region']:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: -3px;
 }
 
-.wx-leaflet .leaflet-control-attribution {
-  padding: 1px 5px;
-  border-top-left-radius: 5px;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  color: var(--foreground);
-  font-size: 11px;
-  line-height: 1.45;
+.wx-google-map gmp-advanced-marker:focus-visible .wx-marker {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-.wx-leaflet .leaflet-control-attribution a,
-.wx-leaflet .wx-point-popup a {
-  color: var(--brand-text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.wx-leaflet .wx-point-popup .leaflet-popup-content-wrapper,
-.wx-leaflet .wx-point-popup .leaflet-popup-tip {
+.wx-google-map .gm-style-iw-c:has(.wx-point-popup) {
+  max-width: min(280px, calc(100cqw - 66px)) !important;
+  padding: 0;
   border: 1px solid var(--border);
+  border-radius: 1rem;
   background: var(--popover);
   color: var(--popover-foreground);
 }
 
-.wx-leaflet .wx-point-popup .leaflet-popup-content-wrapper {
-  border-radius: 1rem;
-  padding: 0;
-}
-.wx-leaflet .wx-point-popup .leaflet-popup-content {
-  margin: 0;
-  padding: 12px;
-  max-width: min(280px, calc(100vw - 96px));
-  overflow-x: hidden;
+.wx-google-map .gm-style-iw-d:has(.wx-point-popup) {
+  max-height: max(160px, calc(100cqh - 82px)) !important;
+  overflow: auto !important;
   overscroll-behavior: contain;
-  font-size: 12px;
 }
-.wx-leaflet .wx-point-popup .leaflet-popup-content p {
-  margin: 0;
+
+.wx-google-map .gm-style-iw-t:has(.wx-point-popup) .gm-style-iw-tc::after {
+  background: var(--popover);
+}
+
+.wx-point-popup {
+  font-family: system-ui, sans-serif;
+}
+
+.wx-point-popup-content {
+  position: relative;
+  width: min(278px, calc(100cqw - 68px));
+  padding: 12px;
+}
+
+.wx-marker {
+  position: relative;
+  display: block;
 }
 
 .wx-marker svg {
+  display: block;
   overflow: visible;
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--foreground) 28%, transparent));
 }
+
 .wx-marker path {
   stroke-width: 2px;
 }
+
 .wx-marker-selected path {
   fill: var(--primary);
   stroke: var(--primary-foreground);
 }
+
 .wx-marker-selected circle {
   fill: var(--primary-foreground);
 }
+
 .wx-marker-pin path {
   fill: var(--card);
   stroke: var(--primary);
 }
+
 .wx-marker-pin circle {
   fill: var(--primary);
 }
+
 .wx-marker-user circle {
   fill: var(--primary);
   stroke: var(--primary-foreground);
   stroke-width: 3px;
 }
+
 .wx-marker-selected::before,
 .wx-marker-user::before {
   position: absolute;
@@ -89,20 +93,24 @@
   content: '';
   background: color-mix(in srgb, var(--primary) 28%, transparent);
 }
+
 .wx-marker-selected::before {
   width: 38px;
   height: 16px;
   bottom: -4px;
   left: -3px;
 }
+
 .wx-marker-user::before {
   inset: -5px;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .wx-marker-user::before {
     animation: wx-map-pulse 2.4s ease-out infinite;
   }
 }
+
 @keyframes wx-map-pulse {
   0% {
     transform: scale(0.75);

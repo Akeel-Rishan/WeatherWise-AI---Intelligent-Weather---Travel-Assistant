@@ -1,24 +1,36 @@
 'use client';
 
-import { useCallback, useRef } from 'react';
-import { useMap, useMapEvents } from 'react-leaflet';
-import type { LeafletMouseEvent } from 'leaflet';
+import { useMap } from '@vis.gl/react-google-maps';
+import { useEffect, useRef } from 'react';
 
+import { mapCenter } from '@/lib/map/camera';
 import { normalizePoint, type MapPoint } from '@/lib/map/geo';
 
 export function MapClickHandler({ onPin }: { onPin?: (point: MapPoint, zoom: number) => void }) {
-  const draggedAt = useRef(-Infinity);
   const map = useMap();
-  const dragend = useCallback(() => {
-    draggedAt.current = performance.now();
-  }, []);
-  const click = useCallback(
-    ({ latlng }: LeafletMouseEvent) => {
-      if (performance.now() - draggedAt.current < 250) return;
-      onPin?.(normalizePoint(latlng), map.getZoom());
-    },
-    [map, onPin],
-  );
-  useMapEvents({ dragend, click });
+  const draggedAt = useRef(-Infinity);
+
+  useEffect(() => {
+    if (!map || !onPin) return;
+    const drag = map.addListener('dragend', () => {
+      draggedAt.current = performance.now();
+    });
+    const click = map.addListener('click', (event: google.maps.MapMouseEvent) => {
+      const point = event.latLng?.toJSON();
+      const zoom = map.getZoom();
+      if (
+        !point ||
+        zoom === undefined ||
+        ('placeId' in event && event.placeId) ||
+        performance.now() - draggedAt.current < 250
+      )
+        return;
+      onPin(normalizePoint(mapCenter(normalizePoint(point))), zoom);
+    });
+    return () => {
+      drag.remove();
+      click.remove();
+    };
+  }, [map, onPin]);
   return null;
 }

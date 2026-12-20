@@ -1,113 +1,143 @@
 'use client';
 
-import type { Marker } from 'leaflet';
+import { InfoWindow, useMap, type AdvancedMarkerRef } from '@vis.gl/react-google-maps';
 import { X } from 'lucide-react';
-import { useEffect, type ReactNode, type RefObject } from 'react';
-import { Popup, useMap } from 'react-leaflet';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 
+function fitPopup(map: google.maps.Map, element: HTMLElement, reducedMotion: boolean) {
+  const bounds = map.getDiv().getBoundingClientRect();
+  const popup = (element.closest('.gm-style-iw-c') ?? element).getBoundingClientRect();
+  if (!popup.width || !popup.height) return;
+  // Keep the top-left control stack and bottom attribution visible.
+  const x =
+    Math.max(0, popup.right - bounds.right + 8) + Math.min(0, popup.left - bounds.left - 56);
+  const y =
+    Math.max(0, popup.bottom - bounds.bottom + 36) + Math.min(0, popup.top - bounds.top - 8);
+  if (Math.abs(x) < 2 && Math.abs(y) < 2) return;
+  if (!reducedMotion) {
+    map.panBy(x, y);
+    return;
+  }
+  const projection = map.getProjection();
+  const center = map.getCenter();
+  const zoom = map.getZoom();
+  if (!projection || !center || zoom === undefined) return;
+  const projected = projection.fromLatLngToPoint(center);
+  if (!projected) return;
+  const scale = 2 ** zoom;
+  const next = projection.fromPointToLatLng(
+    new google.maps.Point(projected.x + x / scale, projected.y + y / scale),
+  );
+  if (next) map.setCenter(next);
+}
+
 export function MapPointPopup({
-  marker,
-  revision,
-  waitForFlight = false,
+  anchor,
+  waitForCamera,
   onClose,
   children,
 }: {
-  marker: RefObject<Marker | null>;
-  revision: number;
-  waitForFlight?: boolean;
+  anchor: AdvancedMarkerRef | null;
+  waitForCamera?: boolean;
   onClose: () => void;
   children: ReactNode;
 }) {
   const map = useMap();
   const reducedMotion = usePrefersReducedMotion();
+  const content = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+
   useEffect(() => {
-    let observer: ResizeObserver | undefined;
-    let frame = 0;
-    function fit(element: HTMLElement) {
-      const bounds = map.getContainer().getBoundingClientRect();
-      const popup = element.getBoundingClientRect();
-      const horizontal =
-        Math.max(0, popup.right - bounds.right + 10) + Math.min(0, popup.left - bounds.left - 48);
-      const vertical =
-        Math.max(0, popup.bottom - bounds.bottom + 32) + Math.min(0, popup.top - bounds.top - 12);
-      if (Math.abs(horizontal) > 1 || Math.abs(vertical) > 1)
-        map.panBy([horizontal, vertical], { animate: false });
-    }
-    function open() {
-      map.off('moveend', open);
-      clearTimeout(timer);
-      marker.current?.openPopup();
-      // Leaflet auto-pans with animation. Keep its edge padding when motion is reduced.
-      const element = marker.current?.getPopup()?.getElement();
-      if (!reducedMotion || !element) return;
-      frame = requestAnimationFrame(() => fit(element));
-      if (typeof ResizeObserver !== 'undefined') {
-        observer = new ResizeObserver(() => {
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => fit(element));
-        });
-        observer.observe(element);
-      }
-    }
-    const flying = waitForFlight && !reducedMotion;
-    if (flying) map.once('moveend', open);
-    const timer = setTimeout(open, flying ? 900 : 0);
+    if (!anchor || !map) return;
+    const waiting = waitForCamera && !reducedMotion;
+    const idle = waiting ? map.addListener('idle', () => setOpen(true)) : undefined;
+    const timer = window.setTimeout(() => setOpen(true), waiting ? 650 : 0);
     return () => {
-      map.off('moveend', open);
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
+      idle?.remove();
+      window.clearTimeout(timer);
     };
-  }, [map, marker, reducedMotion, revision, waitForFlight]);
+  }, [anchor, map, reducedMotion, waitForCamera]);
 
   useEffect(() => {
     function escape(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || event.defaultPrevented || !marker.current?.isPopupOpen())
-        return;
-      const target = event.target;
-      const container = map.getContainer();
-      const surface = container.closest('[data-weather-map-surface]') ?? container;
-      if (target instanceof Element && target !== document.body && !surface.contains(target))
+      if (!map || !open || event.key !== 'Escape' || event.defaultPrevented) return;
+      const surface = map.getDiv().closest('[data-weather-map-surface]');
+      if (
+        event.target !== document.body &&
+        (!(event.target instanceof Element) || !surface?.contains(event.target))
+      )
         return;
       event.preventDefault();
+      if (content.current?.contains(document.activeElement)) focusMap(map);
       onClose();
-      if (!(target instanceof Element && target.closest('nav')))
-        container.focus({ preventScroll: true });
     }
-    document.addEventListener('keydown', escape);
-    return () => document.removeEventListener('keydown', escape);
-  }, [map, marker, onClose]);
+    document.addEventListener('keydown', escape, true);
+    return () => document.removeEventListener('keydown', escape, true);
+  }, [map, onClose, open]);
 
+  useEffect(() => {
+    if (!map || !open || typeof ResizeObserver === 'undefined') return;
+    let frame = 0;
+    let observed: HTMLElement | null = null;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (observed) fitPopup(map, observed, reducedMotion);
+      });
+    });
+    // A portal mounts asynchronously inside the InfoWindow and may resize when weather arrives.
+    function attach() {
+      if (!content.current || content.current === observed || !content.current.isConnected) return;
+      observer.disconnect();
+      observed = content.current;
+      observer.observe(observed);
+    }
+    const dom = new MutationObserver(attach);
+    dom.observe(map.getDiv(), { childList: true, subtree: true });
+    attach();
+    return () => {
+      observer.disconnect();
+      dom.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [map, open, reducedMotion]);
+
+  if (!anchor || !open) return null;
   return (
-    <Popup
+    <InfoWindow
+      anchor={anchor}
       className="wx-point-popup"
-      closeButton={false}
-      closeOnEscapeKey={false}
-      closeOnClick={false}
-      autoPan={!reducedMotion}
-      autoPanPaddingTopLeft={[50, 12]}
-      autoPanPaddingBottomRight={[10, 32]}
+      ariaLabel="Point weather"
       minWidth={220}
       maxWidth={280}
-      maxHeight={Math.max(160, map.getSize().y - 118)}
+      headerDisabled
+      disableAutoPan={reducedMotion}
+      shouldFocus={false}
+      onCloseClick={onClose}
     >
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label="Close popup"
-        onClick={() => {
-          onClose();
-          map.getContainer().focus({ preventScroll: true });
-        }}
-        className="absolute top-1 right-1 size-10 rounded-xl"
-      >
-        <X aria-hidden />
-      </Button>
-      {children}
-    </Popup>
+      <div ref={content} className="wx-point-popup-content">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Close popup"
+          onClick={() => {
+            if (map) focusMap(map);
+            onClose();
+          }}
+          className="absolute top-1 right-1 size-10 rounded-xl"
+        >
+          <X aria-hidden />
+        </Button>
+        {children}
+      </div>
+    </InfoWindow>
   );
+}
+
+function focusMap(map: google.maps.Map) {
+  map.getDiv().querySelector<HTMLElement>('[tabindex="0"]')?.focus({ preventScroll: true });
 }

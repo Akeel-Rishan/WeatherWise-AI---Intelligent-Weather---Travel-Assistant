@@ -24,6 +24,7 @@ function Control({
   disabled,
   busy,
   error,
+  hint,
 }: {
   label: string;
   icon: LucideIcon;
@@ -31,6 +32,7 @@ function Control({
   disabled?: boolean;
   busy?: boolean;
   error?: boolean;
+  hint?: string;
 }) {
   return (
     <Tooltip>
@@ -52,7 +54,7 @@ function Control({
         </Button>
       </TooltipTrigger>
       <TooltipContent side="right" className="z-[70]">
-        {label}
+        {hint ?? label}
       </TooltipContent>
     </Tooltip>
   );
@@ -110,6 +112,7 @@ export function MapControls({
       />
       <Control
         label="Drop pin at map center"
+        hint={commands ? undefined : 'Drop pin at map center is available once the map loads.'}
         icon={MapPinPlus}
         disabled={!commands}
         action={() => {

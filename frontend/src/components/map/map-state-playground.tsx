@@ -9,7 +9,7 @@ import { colomboWeather } from '@/test/fixtures/weather/fixtures';
 import { ApiError } from '@/types/api';
 
 import { MapSkeleton } from './map-skeleton';
-import { MapTileNotice } from './map-tile-notice';
+import { MapStatusNotice } from './map-status-notice';
 import { PointDetailsPanel } from './point-details-panel';
 import { PointWeatherSummary } from './point-weather-summary';
 
@@ -60,7 +60,7 @@ export function MapStatePlayground() {
       </h2>
       <div className="relative isolate">
         <MapSkeleton variant="preview" />
-        <MapTileNotice onRetry={() => toast.info('Retry requested')} />
+        <MapStatusNotice failure="network" overlay onRetry={() => toast.info('Retry requested')} />
       </div>
       <PointDetailsPanel />
       <div className="grid min-w-0 gap-3 sm:grid-cols-3">

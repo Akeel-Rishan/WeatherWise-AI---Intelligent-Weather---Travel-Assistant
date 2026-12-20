@@ -57,9 +57,13 @@ it('gates development routes in production and omits them from OpenAPI', async (
     const app = createApp();
     const list = await request(app).get('/api/ai/dev/tools').expect(200);
     expect(list.body.data.map((tool: { name: string }) => tool.name)).toEqual(
-      expect.arrayContaining(['calculateActivityScore', 'findBestTimeWindow']),
+      expect.arrayContaining([
+        'calculateActivityScore',
+        'findBestTimeWindow',
+        'compareDestinations',
+      ]),
     );
-    expect(list.body.data).toHaveLength(8);
+    expect(list.body.data).toHaveLength(9);
     const result = await request(app)
       .post('/api/ai/dev/tools/getCurrentWeather')
       .send({ args: { location: { query: 'here' } } })

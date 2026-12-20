@@ -65,3 +65,14 @@ export const weatherKeys = {
   hourly: (lat2: number | null, lon2: number | null, unit: TemperatureUnit, date: string | null) =>
     ['weather', 'hourly', lat2, lon2, unit, date] as const,
 } as const;
+
+export const compareKeys = {
+  result: (
+    destinations: string[],
+    activity: string,
+    range: string,
+    duration: number | 'default',
+    unit: string,
+  ) => ['compare', 'result', destinations, activity, range, duration, unit] as const,
+  idle: () => ['compare', 'idle'] as const,
+};

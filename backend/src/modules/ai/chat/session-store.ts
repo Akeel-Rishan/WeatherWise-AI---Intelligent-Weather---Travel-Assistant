@@ -5,6 +5,7 @@ export type Focus = {
   location: ResolvedLocationSummary | null;
   when: string | null;
   activity: string | null;
+  comparisonPlaces?: string[];
 };
 export type ChatTurn = { userText: string; assistantText: string; toolDigest: string; at: string };
 export type Session = {
@@ -14,6 +15,7 @@ export type Session = {
   turns: ChatTurn[];
   focus: Focus;
   pending: ResolvedLocationSummary[];
+  pendingComparisonPlace?: string;
 };
 export interface SessionStore {
   get(id: string): Session | undefined;

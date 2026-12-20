@@ -1,5 +1,7 @@
 import { ArrowUpRight, ShieldAlert } from 'lucide-react';
 import Link from 'next/link';
+import { comparisonHref } from '@/lib/compare/search-params';
+import { toComparisonPlace } from '@/lib/compare/presets';
 import type { Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -127,6 +129,19 @@ export function PlanSummaryCard({
             Set as my location
           </Button>
         )}
+        <Button variant="ghost" className="min-h-11 whitespace-normal" asChild>
+          <Link
+            href={comparisonHref({
+              destinations: [toComparisonPlace(location)],
+              activity: activity.id,
+              startDate: plan.date,
+              endDate: plan.date,
+              durationHours: activity.durationHours,
+            })}
+          >
+            Compare places for this activity
+          </Link>
+        </Button>
       </div>
     </section>
   );

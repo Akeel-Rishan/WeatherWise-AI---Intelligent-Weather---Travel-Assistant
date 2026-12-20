@@ -1,0 +1,744 @@
+{
+  "activity": {
+    "id": "sightseeing",
+    "label": "Sightseeing",
+    "iconKey": "Binoculars",
+    "durationHours": 3
+  },
+  "range": {
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-22",
+    "days": 3,
+    "resolvedFrom": "when",
+    "when": "next_3_days",
+    "label": "over the next 3 days"
+  },
+  "availableWindow": {
+    "from": "2026-12-20",
+    "to": "2026-12-26"
+  },
+  "unit": "celsius",
+  "units": {
+    "temperature": "°C",
+    "wind": "km/h",
+    "precipitation": "mm",
+    "pressure": "hPa",
+    "visibility": "km"
+  },
+  "destinations": [
+    {
+      "name": "Kandy",
+      "countryCode": "LK",
+      "latitude": 7.2906,
+      "longitude": 80.6337,
+      "index": 1,
+      "admin1": null,
+      "country": null,
+      "timezone": "Asia/Colombo",
+      "status": "ok",
+      "error": null,
+      "rank": 1,
+      "tripScore": 67,
+      "confidence": "high",
+      "coverage": {
+        "daysScored": 2,
+        "daysRequested": 3
+      },
+      "label": "moderate",
+      "labelText": "Moderate",
+      "bestDay": {
+        "date": "2026-12-22",
+        "weekday": "Tue",
+        "score": 83
+      },
+      "worstDay": {
+        "date": "2026-12-21",
+        "weekday": "Mon",
+        "score": 59
+      },
+      "metrics": {
+        "temperature": {
+          "avg": 24.1,
+          "min": 21.6,
+          "max": 27.2,
+          "feelsLikeAvg": 27.9
+        },
+        "rainChance": {
+          "peak": 90,
+          "peakAt": {
+            "date": "2026-12-20",
+            "time": "17:00"
+          },
+          "avg": 61
+        },
+        "rainMm": {
+          "total": 11.3
+        },
+        "humidity": {
+          "avg": 88
+        },
+        "wind": {
+          "avg": 7.1,
+          "max": 11.6
+        },
+        "gust": {
+          "max": 29.9
+        },
+        "uv": {
+          "max": 5
+        },
+        "visibility": {
+          "min": 3.1
+        }
+      },
+      "factorScores": {
+        "rain": 30.804347826086957,
+        "temperature": 99.34782608695652,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 47.08695652173913,
+        "visibility": 75.34782608695653
+      },
+      "hazards": {
+        "thunderstorm": [],
+        "heavyRain": [],
+        "strongGusts": [],
+        "highUv": [],
+        "heat": [],
+        "lowVisibility": []
+      },
+      "officialWarningsReminder": false,
+      "helping": [
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (25.5°C–30.8°C)",
+          "value": 30.8,
+          "at": "13:00"
+        }
+      ],
+      "limiting": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 90% around 5 PM",
+          "value": 90,
+          "at": "17:00"
+        },
+        {
+          "kind": "limiting",
+          "factor": "humidity",
+          "text": "Humid conditions (98%)",
+          "value": 98
+        }
+      ],
+      "stale": false,
+      "fetchedAt": "2026-12-20T11:50:41.338Z"
+    },
+    {
+      "name": "Ella",
+      "countryCode": "LK",
+      "latitude": 6.8667,
+      "longitude": 81.0466,
+      "index": 0,
+      "admin1": null,
+      "country": null,
+      "timezone": "Asia/Colombo",
+      "status": "ok",
+      "error": null,
+      "rank": 2,
+      "tripScore": 64,
+      "confidence": "high",
+      "coverage": {
+        "daysScored": 2,
+        "daysRequested": 3
+      },
+      "label": "moderate",
+      "labelText": "Moderate",
+      "bestDay": {
+        "date": "2026-12-22",
+        "weekday": "Tue",
+        "score": 77
+      },
+      "worstDay": {
+        "date": "2026-12-21",
+        "weekday": "Mon",
+        "score": 57
+      },
+      "metrics": {
+        "temperature": {
+          "avg": 21,
+          "min": 19.1,
+          "max": 24.2,
+          "feelsLikeAvg": 23.5
+        },
+        "rainChance": {
+          "peak": 100,
+          "peakAt": {
+            "date": "2026-12-22",
+            "time": "15:00"
+          },
+          "avg": 77
+        },
+        "rainMm": {
+          "total": 13.7
+        },
+        "humidity": {
+          "avg": 92
+        },
+        "wind": {
+          "avg": 7.9,
+          "max": 10.7
+        },
+        "gust": {
+          "max": 29.9
+        },
+        "uv": {
+          "max": 4
+        },
+        "visibility": {
+          "min": 2.5
+        }
+      },
+      "factorScores": {
+        "rain": 14.869565217391305,
+        "temperature": 100,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 38.108695652173914,
+        "visibility": 69.40434782608696
+      },
+      "hazards": {
+        "thunderstorm": [],
+        "heavyRain": ["2026-12-22"],
+        "strongGusts": [],
+        "highUv": [],
+        "heat": [],
+        "lowVisibility": []
+      },
+      "officialWarningsReminder": true,
+      "helping": [
+        {
+          "kind": "helping",
+          "factor": "temperature",
+          "text": "Comfortable temperatures (21.1°C–27.1°C)",
+          "value": 27.1,
+          "at": "14:00"
+        }
+      ],
+      "limiting": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 100% around 3 PM",
+          "value": 100,
+          "at": "15:00"
+        },
+        {
+          "kind": "limiting",
+          "factor": "humidity",
+          "text": "Humid conditions (98%)",
+          "value": 98
+        }
+      ],
+      "stale": false,
+      "fetchedAt": "2026-12-20T11:50:41.314Z"
+    },
+    {
+      "name": "Nuwara Eliya",
+      "countryCode": "LK",
+      "latitude": 6.9497,
+      "longitude": 80.7891,
+      "index": 2,
+      "admin1": null,
+      "country": null,
+      "timezone": "Asia/Colombo",
+      "status": "ok",
+      "error": null,
+      "rank": 3,
+      "tripScore": 55,
+      "confidence": "high",
+      "coverage": {
+        "daysScored": 2,
+        "daysRequested": 3
+      },
+      "label": "moderate",
+      "labelText": "Moderate",
+      "bestDay": {
+        "date": "2026-12-22",
+        "weekday": "Tue",
+        "score": 61
+      },
+      "worstDay": {
+        "date": "2026-12-21",
+        "weekday": "Mon",
+        "score": 52
+      },
+      "metrics": {
+        "temperature": {
+          "avg": 16.2,
+          "min": 13.9,
+          "max": 19,
+          "feelsLikeAvg": 16.9
+        },
+        "rainChance": {
+          "peak": 99,
+          "peakAt": {
+            "date": "2026-12-22",
+            "time": "15:00"
+          },
+          "avg": 80
+        },
+        "rainMm": {
+          "total": 12
+        },
+        "humidity": {
+          "avg": 94
+        },
+        "wind": {
+          "avg": 6.6,
+          "max": 10.1
+        },
+        "gust": {
+          "max": 27.7
+        },
+        "uv": {
+          "max": 3.8
+        },
+        "visibility": {
+          "min": 0.4
+        }
+      },
+      "factorScores": {
+        "rain": 10.141304347826088,
+        "temperature": 84.56521739130434,
+        "wind": 100,
+        "uv": 100,
+        "humidity": 34.2463768115942,
+        "visibility": 47.51739130434782
+      },
+      "hazards": {
+        "thunderstorm": [],
+        "heavyRain": [],
+        "strongGusts": [],
+        "highUv": [],
+        "heat": [],
+        "lowVisibility": ["2026-12-20", "2026-12-21", "2026-12-22"]
+      },
+      "officialWarningsReminder": false,
+      "helping": [],
+      "limiting": [
+        {
+          "kind": "limiting",
+          "factor": "rain",
+          "text": "Rain chance peaks at 99% around 3 PM",
+          "value": 99,
+          "at": "15:00"
+        },
+        {
+          "kind": "limiting",
+          "factor": "visibility",
+          "text": "Low visibility (0.4 km)",
+          "value": 0.4
+        },
+        {
+          "kind": "info",
+          "factor": "hazard",
+          "text": "Very low visibility"
+        }
+      ],
+      "stale": false,
+      "fetchedAt": "2026-12-20T11:50:41.331Z"
+    }
+  ],
+  "ranking": [1, 0, 2],
+  "leader": 1,
+  "winner": {
+    "index": 1,
+    "name": "Kandy",
+    "strength": "slight",
+    "margin": 3,
+    "headline": "Kandy has a slight edge for sightseeing over the next 3 days (67 vs 64/100). Check official local weather warnings before leaving.",
+    "reasons": ["Lower rain chance: peak 90% vs 100% in Ella."],
+    "confidence": "high"
+  },
+  "winnerVs": [
+    {
+      "index": 0,
+      "reasons": ["Lower rain chance: peak 90% vs 100% in Ella."]
+    },
+    {
+      "index": 2,
+      "reasons": [
+        "Lower rain chance: peak 90% vs 99% in Nuwara Eliya.",
+        "Better visibility: minimum 3.1 km vs 0.4 km in Nuwara Eliya."
+      ]
+    }
+  ],
+  "tradeoffs": [],
+  "rows": [
+    {
+      "id": "temperature",
+      "label": "Average temperature",
+      "unit": "°C",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 24.1,
+          "display": "24.1°C",
+          "detail": "21.6–27.2°C"
+        },
+        {
+          "destinationIndex": 0,
+          "value": 21,
+          "display": "21°C",
+          "detail": "19.1–24.2°C"
+        },
+        {
+          "destinationIndex": 2,
+          "value": 16.2,
+          "display": "16.2°C",
+          "detail": "13.9–19°C"
+        }
+      ],
+      "bestIndexes": [0]
+    },
+    {
+      "id": "rainChance",
+      "label": "Peak rain chance",
+      "unit": "%",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 90,
+          "display": "90%",
+          "detail": "Avg 61%"
+        },
+        {
+          "destinationIndex": 0,
+          "value": 100,
+          "display": "100%",
+          "detail": "Avg 77%"
+        },
+        {
+          "destinationIndex": 2,
+          "value": 99,
+          "display": "99%",
+          "detail": "Avg 80%"
+        }
+      ],
+      "bestIndexes": [1]
+    },
+    {
+      "id": "rainMm",
+      "label": "Total precipitation",
+      "unit": " mm",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 11.3,
+          "display": "11.3 mm",
+          "detail": null
+        },
+        {
+          "destinationIndex": 0,
+          "value": 13.7,
+          "display": "13.7 mm",
+          "detail": null
+        },
+        {
+          "destinationIndex": 2,
+          "value": 12,
+          "display": "12 mm",
+          "detail": null
+        }
+      ],
+      "bestIndexes": [1]
+    },
+    {
+      "id": "humidity",
+      "label": "Average humidity",
+      "unit": "%",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 88,
+          "display": "88%",
+          "detail": null
+        },
+        {
+          "destinationIndex": 0,
+          "value": 92,
+          "display": "92%",
+          "detail": null
+        },
+        {
+          "destinationIndex": 2,
+          "value": 94,
+          "display": "94%",
+          "detail": null
+        }
+      ],
+      "bestIndexes": [1]
+    },
+    {
+      "id": "wind",
+      "label": "Average wind",
+      "unit": " km/h",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 7.1,
+          "display": "7.1 km/h",
+          "detail": "Max gust 29.9 km/h"
+        },
+        {
+          "destinationIndex": 0,
+          "value": 7.9,
+          "display": "7.9 km/h",
+          "detail": "Max gust 29.9 km/h"
+        },
+        {
+          "destinationIndex": 2,
+          "value": 6.6,
+          "display": "6.6 km/h",
+          "detail": "Max gust 27.7 km/h"
+        }
+      ],
+      "bestIndexes": [2]
+    },
+    {
+      "id": "uv",
+      "label": "Maximum UV",
+      "unit": "",
+      "kind": "metric",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 5,
+          "display": "5",
+          "detail": null
+        },
+        {
+          "destinationIndex": 0,
+          "value": 4,
+          "display": "4",
+          "detail": null
+        },
+        {
+          "destinationIndex": 2,
+          "value": 3.8,
+          "display": "3.8",
+          "detail": null
+        }
+      ],
+      "bestIndexes": [2]
+    },
+    {
+      "id": "tripScore",
+      "label": "Suitability score",
+      "unit": "/100",
+      "kind": "score",
+      "values": [
+        {
+          "destinationIndex": 1,
+          "value": 67,
+          "display": "67/100",
+          "detail": "Moderate"
+        },
+        {
+          "destinationIndex": 0,
+          "value": 64,
+          "display": "64/100",
+          "detail": "Moderate"
+        },
+        {
+          "destinationIndex": 2,
+          "value": 55,
+          "display": "55/100",
+          "detail": "Moderate"
+        }
+      ],
+      "bestIndexes": [1]
+    }
+  ],
+  "dayMatrix": [
+    {
+      "date": "2026-12-20",
+      "weekday": "Sun",
+      "relativeLabel": "today",
+      "cells": [
+        {
+          "destinationIndex": 1,
+          "score": null,
+          "label": "insufficient_data",
+          "labelText": "Not enough data",
+          "bestWindow": null,
+          "noWindowReason": "No suitable hours left today",
+          "confidence": "low"
+        },
+        {
+          "destinationIndex": 0,
+          "score": null,
+          "label": "insufficient_data",
+          "labelText": "Not enough data",
+          "bestWindow": null,
+          "noWindowReason": "No suitable hours left today",
+          "confidence": "low"
+        },
+        {
+          "destinationIndex": 2,
+          "score": null,
+          "label": "insufficient_data",
+          "labelText": "Not enough data",
+          "bestWindow": null,
+          "noWindowReason": "No suitable hours left today",
+          "confidence": "low"
+        }
+      ],
+      "bestIndexes": []
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "Mon",
+      "relativeLabel": "tomorrow",
+      "cells": [
+        {
+          "destinationIndex": 1,
+          "score": 59,
+          "label": "moderate",
+          "labelText": "Moderate",
+          "bestWindow": {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        },
+        {
+          "destinationIndex": 0,
+          "score": 57,
+          "label": "moderate",
+          "labelText": "Moderate",
+          "bestWindow": {
+            "start": "11:00",
+            "end": "14:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        },
+        {
+          "destinationIndex": 2,
+          "score": 52,
+          "label": "moderate",
+          "labelText": "Moderate",
+          "bestWindow": {
+            "start": "12:00",
+            "end": "15:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        }
+      ],
+      "bestIndexes": [1]
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "Tue",
+      "relativeLabel": null,
+      "cells": [
+        {
+          "destinationIndex": 1,
+          "score": 83,
+          "label": "highly_suitable",
+          "labelText": "Highly suitable",
+          "bestWindow": {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        },
+        {
+          "destinationIndex": 0,
+          "score": 77,
+          "label": "highly_suitable",
+          "labelText": "Highly suitable",
+          "bestWindow": {
+            "start": "07:00",
+            "end": "10:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        },
+        {
+          "destinationIndex": 2,
+          "score": 61,
+          "label": "moderate",
+          "labelText": "Moderate",
+          "bestWindow": {
+            "start": "11:00",
+            "end": "14:00"
+          },
+          "noWindowReason": null,
+          "confidence": "high"
+        }
+      ],
+      "bestIndexes": [1]
+    }
+  ],
+  "notes": ["Today\u0027s remaining hours only."],
+  "horizonNote": null,
+  "rules": {
+    "rulesVersion": "1.0.0",
+    "formula": "70% average of daily best-window scores + 30% weakest day",
+    "weights": [
+      {
+        "factor": "rain",
+        "label": "Rain chance and amount",
+        "weight": 0.34
+      },
+      {
+        "factor": "temperature",
+        "label": "Feels-like temperature",
+        "weight": 0.24
+      },
+      {
+        "factor": "wind",
+        "label": "Wind",
+        "weight": 0.06
+      },
+      {
+        "factor": "uv",
+        "label": "UV index",
+        "weight": 0.1
+      },
+      {
+        "factor": "humidity",
+        "label": "Humidity",
+        "weight": 0.1
+      },
+      {
+        "factor": "visibility",
+        "label": "Visibility",
+        "weight": 0.16
+      }
+    ],
+    "activityHours": {
+      "from": 7,
+      "to": 18
+    }
+  },
+  "meta": {
+    "source": "Open-Meteo",
+    "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
+    "generatedAt": "2026-12-20T11:51:10.699Z",
+    "anyStale": false
+  },
+  "disclaimer": "Suitability scores are planning estimates based on forecast data. They are not a safety guarantee."
+}

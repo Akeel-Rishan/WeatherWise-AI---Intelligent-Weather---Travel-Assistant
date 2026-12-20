@@ -8,10 +8,24 @@ export function buildSuggestions(
   focus: Focus,
   previous: Focus,
 ) {
-  if (response.mode !== 'ai' || response.clarification) return [];
+  if (response.mode === 'blocked' || response.clarification) return [];
   const suggestions = new Set<string>();
   const place = focus.location?.name.text;
   for (const { type, data } of response.cards) {
+    if (type === 'comparison') {
+      const leader = object(data.winner);
+      const name = string(object(leader.name).text);
+      const activity = string(object(data.activity).label)?.toLowerCase();
+      if (name && activity) {
+        if (leader.strength === 'tie')
+          suggestions.add('Which day is best for ' + activity + ' in ' + name + '?');
+        else {
+          suggestions.add('Show the hourly plan for ' + activity + ' in ' + name);
+          suggestions.add('What should I pack for ' + name + '?');
+        }
+      }
+    }
+    if (response.mode !== 'ai') continue;
     if ((type === 'current' || type === 'forecast') && place) {
       suggestions.add('What should I pack for ' + place + '?');
       suggestions.add(

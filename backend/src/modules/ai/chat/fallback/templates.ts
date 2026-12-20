@@ -190,6 +190,36 @@ function lookupSections(entry: ToolExecution) {
         feelsLikeHigh: number(metrics.feelsLikeMax),
       }).slice(0, 1);
     }
+  } else if (name === 'compareDestinations') {
+    const winner = object(data.winner);
+    const ranked = rows(data.destinations);
+    const runner = ranked.find((d) => d.rank === 2);
+    const title = (d: Record<string, unknown>) => string(object(d.name).text) ?? 'Destination';
+    lines = [
+      string(winner.headline) ?? 'Not enough destinations to compare.',
+      ...(Array.isArray(winner.reasons)
+        ? winner.reasons
+            .flatMap((reason) => (typeof reason === 'string' ? [reason] : []))
+            .slice(0, 2)
+        : []),
+      ...(runner && winner.strength !== 'tie'
+        ? ['Runner-up: ' + title(runner) + ' (' + format(runner.tripScore, '/100') + ').']
+        : []),
+      ...ranked.map(
+        (d) =>
+          '- ' +
+          title(d) +
+          (d.status === 'unavailable'
+            ? ' · Weather data unavailable.'
+            : ' · ' +
+              format(d.tripScore, '/100') +
+              ' · ' +
+              format(d.avgTemp, t) +
+              ' · Peak rain ' +
+              format(d.rainPeak, '%')),
+      ),
+      activityDisclaimer,
+    ];
   } else if (name === 'getHistoricalWeather') {
     const stats = object(data.stats),
       temperature = object(stats.temperature);

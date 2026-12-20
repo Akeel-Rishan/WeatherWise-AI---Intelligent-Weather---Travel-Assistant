@@ -15,6 +15,7 @@ const names = {
   saved: 'getSavedWeather',
   activity: 'calculateActivityScore',
   activity_range: 'findBestTimeWindow',
+  compare: 'compareDestinations',
 };
 export async function runFallback({
   message,
@@ -56,13 +57,20 @@ export async function runFallback({
       clarification: null,
     };
   const name = names[route.intent];
+  if (route.intent === 'compare' && route.places.length < 2)
+    return { text: 'Which places should I compare?', clarification: null };
   let matching = entries.filter(
     (entry) =>
       entry.name === name && (entry.result.ok || entry.result.error.code !== 'TOOL_TIMEOUT'),
   );
   if (!matching.length && degradedReason === 'grounding_failed')
     matching = entries.filter((entry) => entry.result.ok && renderLookup(entry));
-  if (!matching.length && route.intent !== 'saved' && location.kind === 'none')
+  if (
+    !matching.length &&
+    route.intent !== 'saved' &&
+    route.intent !== 'compare' &&
+    location.kind === 'none'
+  )
     return { text: 'Which place should I check?', clarification: null };
   if (!matching.length && !signal.aborted && degradedReason !== 'grounding_failed') {
     const place =
@@ -76,14 +84,24 @@ export async function runFallback({
     const args =
       route.intent === 'saved'
         ? { ...(location.kind === 'query' ? { query: location.query } : {}) }
-        : {
-            location: place,
-            ...(route.intent === 'current' ? {} : { when: route.when }),
-            ...(route.intent === 'activity' || route.intent === 'activity_range'
-              ? { activity: route.activity }
-              : {}),
-            ...('hourRange' in route ? route.hourRange : {}),
-          };
+        : route.intent === 'compare'
+          ? {
+              places: route.places.map((name) =>
+                choice?.name.text.toLowerCase() === name.toLowerCase()
+                  ? choice.displayName.text
+                  : name,
+              ),
+              activity: route.activity,
+              when: route.when,
+            }
+          : {
+              location: place,
+              ...(route.intent === 'current' ? {} : { when: route.when }),
+              ...(route.intent === 'activity' || route.intent === 'activity_range'
+                ? { activity: route.activity }
+                : {}),
+              ...('hourRange' in route ? route.hourRange : {}),
+            };
     const primary = await execute(name, args);
     matching = [primary];
     if (primary.result.ok && route.intent === 'current' && !signal.aborted)

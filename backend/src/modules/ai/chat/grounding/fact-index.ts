@@ -19,6 +19,7 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'maxTemp',
     'temperatureMax',
     'temperatureMin',
+    'avgTemp',
   ]),
   percent: new Set([
     'humidity',
@@ -31,8 +32,19 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'rainChanceNow',
     'maxChance',
     'humidityMax',
+    'humidityAvg',
+    'rainPeak',
   ]),
-  speed: new Set(['speed', 'gusts', 'windSpeed', 'windGusts', 'windMax', 'gustMax', 'maxSpeed']),
+  speed: new Set([
+    'speed',
+    'gusts',
+    'windSpeed',
+    'windGusts',
+    'windMax',
+    'gustMax',
+    'maxSpeed',
+    'windAvg',
+  ]),
   precipitation: new Set([
     'precipitationNow',
     'rainTotalMm',
@@ -52,7 +64,7 @@ const fields: Record<FactClass, ReadonlySet<string>> = {
     'provisionalDays',
     'total',
   ]),
-  score: new Set(['score', 'bestScore']),
+  score: new Set(['score', 'bestScore', 'tripScore', 'margin']),
 };
 const fieldClass = new Map(
   Object.entries(fields).flatMap(([kind, keys]) =>
@@ -81,7 +93,7 @@ export function buildFactIndex(
       const parent = path.at(-2) ?? '';
       if (value !== undefined) {
         const kind =
-          fieldClass.get(key) ??
+          (parent === 'scores' && path.includes('dayScores') ? 'score' : fieldClass.get(key)) ??
           (key === 'chance' && parent === 'peakRain' ? 'percent' : undefined) ??
           (key === 'value'
             ? (fieldClass.get(parent) ?? (path.includes('temperature') ? 'temperature' : undefined))

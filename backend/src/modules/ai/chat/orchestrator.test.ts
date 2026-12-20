@@ -53,6 +53,7 @@ const names = [
   'resolveLocation',
   'calculateActivityScore',
   'findBestTimeWindow',
+  'compareDestinations',
 ];
 const call = (
   name = 'getCurrentWeather',
@@ -205,6 +206,111 @@ it('preserves an explicitly requested local time of day when the model omits it'
   );
 });
 
+const compareReading: ToolResult = {
+  ok: true,
+  data: {
+    activity: { id: 'hiking', label: 'Hiking', durationHours: 4 },
+    winner: {
+      name: tagged('Ella'),
+      strength: 'clear',
+      headline: 'Ella is the best choice for hiking (86/100).',
+    },
+    destinations: [
+      {
+        index: 0,
+        name: tagged('Ella'),
+        place: { displayName: tagged('Ella') },
+        rank: 1,
+        tripScore: 86,
+        avgTemp: 22,
+        rainPeak: 34,
+      },
+      {
+        index: 1,
+        name: tagged('Kandy'),
+        place: { displayName: tagged('Kandy') },
+        rank: 2,
+        tripScore: 70,
+        avgTemp: 29,
+        rainPeak: 73,
+      },
+    ],
+  },
+  meta: { sources: ['Open-Meteo'], location: { ...location, name: tagged('Ella') } },
+};
+it('corrects ranking claims and retains the comparison card and focus', async () => {
+  const provider = createMockProvider([
+    {
+      response: toolAnswer(
+        call('compareDestinations', {
+          places: ['Ella', 'Kandy'],
+          activity: 'hiking',
+          when: 'tomorrow',
+        }),
+      ),
+    },
+    { response: answer('Kandy is the best choice for hiking at 70/100.') },
+    { response: answer('Ella is the best choice for hiking at 86/100.') },
+  ]);
+  const execute = vi.fn(async () => compareReading);
+  const reply = await setup(provider, execute).run('Compare Ella and Kandy for hiking tomorrow.');
+  expect(reply).toMatchObject({
+    mode: 'ai',
+    cards: [{ type: 'comparison' }],
+    reply: { text: expect.stringContaining('86/100') },
+    interpretation: { location: { name: { text: 'Ella' } }, when: 'tomorrow' },
+    grounding: { status: 'verified' },
+  });
+  expect(execute).toHaveBeenCalledOnce();
+  expect(provider.requests[2].messages.at(-1)).toMatchObject({
+    text: expect.stringContaining('Kandy is the best choice'),
+  });
+});
+it('keeps prior places when the user adds a destination and the model submits only the new place', async () => {
+  const provider = createMockProvider([
+    {
+      response: toolAnswer(
+        call('compareDestinations', {
+          places: ['Ella', 'Kandy'],
+          activity: 'hiking',
+          when: 'tomorrow',
+        }),
+      ),
+    },
+    { response: answer('Ella leads at 86/100.') },
+    { response: toolAnswer(call('compareDestinations', { places: ['Nuwara Eliya'] })) },
+    { response: answer('Ella leads at 86/100.') },
+  ]);
+  const execute = vi.fn(async () => compareReading);
+  const { run } = setup(provider, execute);
+  const first = await run('Compare Ella and Kandy for hiking tomorrow.');
+  await run('What about Nuwara Eliya too?', { sessionId: first.sessionId });
+  expect(execute).toHaveBeenLastCalledWith(
+    'compareDestinations',
+    { places: ['Ella', 'Kandy', 'Nuwara Eliya'], activity: 'hiking', when: 'tomorrow' },
+    expect.anything(),
+  );
+  expect(provider.requests[2].tools?.map((tool) => tool.name)).toEqual(['compareDestinations']);
+  expect(provider.requests[3].toolMode).toBe('none');
+});
+
+it('uses identical scores in a deterministic comparison fallback and asks for missing places', async () => {
+  const provider = createMockProvider(() => {
+    throw new AppError('AI_UNAVAILABLE', 'Offline');
+  });
+  const execute = vi.fn(async () => compareReading);
+  const fixture = setup(provider, execute);
+  const reply = await fixture.run('Compare Ella and Kandy for hiking tomorrow.');
+  expect(reply).toMatchObject({ mode: 'fallback', cards: [{ type: 'comparison' }] });
+  expect(reply.reply.text).toContain('86/100');
+  expect(reply.reply.text).toContain('70/100');
+  expect(reply.reply.text).toContain('planning estimates');
+  const clarify = await fixture.run('Compare Ella for hiking.');
+  expect(clarify.reply.text).toBe('Which places should I compare?');
+  expect(clarify.toolsUsed).toEqual([]);
+  expect(execute).toHaveBeenCalledOnce();
+});
+
 it('deduplicates parallel calls despite argument key order and forces tool-less generation at the cap', async () => {
   const a = call('getCurrentWeather', { location: { query: 'here' } }, 'a');
   const b = call('getCurrentWeather', { location: { query: 'here' } }, 'b');
@@ -261,6 +367,55 @@ it('requires a offered choice and keeps the chosen coordinates through the next 
   });
   expect(next.interpretation.location).toEqual(location);
   expect(execute.mock.calls[1][0]).toBe('getCurrentWeather');
+});
+
+it('keeps the comparison dates and other destinations after choosing an ambiguous place', async () => {
+  const provider = createMockProvider([
+    {
+      response: toolAnswer(
+        call('compareDestinations', { places: ['Springfield', 'Kandy'], when: 'tomorrow' }),
+      ),
+    },
+    {
+      response: toolAnswer(
+        call('compareDestinations', { places: ['Springfield'], when: 'next_weekend' }),
+      ),
+    },
+    { response: answer('Ella leads at 86/100.') },
+  ]);
+  const chosen = {
+    ...location,
+    name: tagged('Springfield'),
+    displayName: tagged('Springfield, Missouri, United States'),
+  };
+  const execute = vi
+    .fn(async () => compareReading)
+    .mockResolvedValueOnce(
+      fail('NEEDS_CLARIFICATION', 'Multiple places match.', {
+        ambiguousFor: 'Springfield',
+        candidates: [chosen],
+      }),
+    );
+  const { run } = setup(provider, execute);
+  const first = await run('Compare Springfield and Kandy tomorrow.');
+  expect(first.clarification?.ambiguousFor).toBe('Springfield');
+  await run('Use that place for my previous weather question.', {
+    sessionId: first.sessionId,
+    locationChoice: {
+      name: 'Springfield',
+      latitude: chosen.latitude,
+      longitude: chosen.longitude,
+    },
+  });
+  expect(execute).toHaveBeenLastCalledWith(
+    'compareDestinations',
+    {
+      places: ['Springfield, Missouri, United States', 'Kandy'],
+      when: 'tomorrow',
+      activity: 'sightseeing',
+    },
+    expect.anything(),
+  );
 });
 
 it('forces a tool on the first unsupported no-tool answer and accepts a corrected grounded answer', async () => {

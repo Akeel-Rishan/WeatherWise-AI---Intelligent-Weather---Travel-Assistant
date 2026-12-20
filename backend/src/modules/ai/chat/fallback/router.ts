@@ -2,9 +2,17 @@ import type { ChatPlace } from '../chat.schemas.js';
 import { recognizeActivity } from '../../../activities/activity-profiles.js';
 import { findActivity } from '../focus.js';
 import type { Focus } from '../session-store.js';
+import { comparisonIntent } from './compare-intent.js';
 
 export type Intent =
-  'historical' | 'hourly' | 'forecast' | 'current' | 'saved' | 'activity' | 'activity_range';
+  | 'historical'
+  | 'hourly'
+  | 'forecast'
+  | 'current'
+  | 'saved'
+  | 'activity'
+  | 'activity_range'
+  | 'compare';
 type PlaceRef =
   | { kind: 'query'; query: string }
   | { kind: 'here' }
@@ -55,6 +63,8 @@ export function routeMessage(
   { focus, selectedLocation }: { focus: Focus; selectedLocation?: ChatPlace },
 ) {
   const location = resolvePlace(text, focus, selectedLocation);
+  const comparison = comparisonIntent(text, focus);
+  if (comparison) return { ...comparison, location, intent: 'compare' as const };
   const namedActivity = findActivity(text);
   const activity = namedActivity ?? recognizeActivity(focus.activity ?? '');
   const explicit = text.match(/\b\d{4}-\d{2}-\d{2}(?:\.\.\d{4}-\d{2}-\d{2})?\b/)?.[0];

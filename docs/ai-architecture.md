@@ -1,5 +1,7 @@
 # WeatherWise AI provider and tools
 
+The `compareDestinations` tool resolves two to five places using a bounded lookup queue and sends them to the common comparison service. This service scores identical local calendar dates for each destination. A clear or slight leader becomes the conversation location. A tie keeps the previous location. The activity, date and comparison places support follow-ups. See [Destination comparison](destination-comparison.md).
+
 The read-only `calculateActivityScore` and `findBestTimeWindow` tools use the Activity Planner's metric scoring service and shared forecast cache. Their results drive the activity card and the deterministic fallback as well as Gemini responses. See [Activity scoring](activity-scoring.md).
 
 The Dashboard uses a separate, tool-free generation path. It narrates a compact weather facts block, checks figures and explicit times, and independently caches grounded or template summaries. [Daily summary architecture](./ai-summary.md)

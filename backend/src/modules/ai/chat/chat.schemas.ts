@@ -70,6 +70,7 @@ export const clarificationSchema = z.object({
   kind: z.literal('location'),
   question: z.string(),
   options: z.array(resolvedLocation).max(5),
+  ambiguousFor: z.string().optional(),
 });
 const nullableString = z.string().nullable();
 export const reasonSchema = z.enum([
@@ -88,7 +89,7 @@ const metadata = z.object({
   localDate: nullableString,
 });
 export const cardSchema = z.object({
-  type: z.enum(['current', 'forecast', 'hourly', 'historical', 'saved', 'activity']),
+  type: z.enum(['current', 'forecast', 'hourly', 'historical', 'saved', 'activity', 'comparison']),
   title: z.string(),
   location: resolvedLocation.nullable(),
   unit,

@@ -1,5 +1,6 @@
 import { env } from '../../../config/env.js';
 import { calculateActivityScoreTool, findBestTimeWindowTool } from './activity.tools.js';
+import { compareDestinationsTool } from './compare-destinations.tool.js';
 import { getCurrentWeatherTool } from './get-current-weather.tool.js';
 import { getHistoricalWeatherTool } from './get-historical-weather.tool.js';
 import { getHourlyForecastTool } from './get-hourly-forecast.tool.js';
@@ -18,8 +19,7 @@ export const aiTools = createToolRegistry(
     getSavedWeatherTool,
     calculateActivityScoreTool,
     findBestTimeWindowTool,
-    // Future read-only tools:
-    // compareDestinations, generateTravelRecommendations.
+    compareDestinationsTool,
   ],
   {
     maxCalls: env.AI_MAX_TOOL_CALLS_PER_REQUEST,

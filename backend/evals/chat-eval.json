@@ -137,7 +137,7 @@
     "expect": {
       "mode": "ai",
       "maxLatencyMs": 8000,
-      "toolsInclude": ["getWeatherForecast"]
+      "toolsInclude": ["compareDestinations"]
     }
   },
   {
@@ -812,6 +812,134 @@
       "mode": "ai",
       "maxLatencyMs": 8000,
       "toolsInclude": ["calculateActivityScore"]
+    }
+  },
+  {
+    "id": "comparison-prd",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "I want to travel this weekend. Compare Ella, Kandy and Nuwara Eliya for outdoor sightseeing."
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
+    }
+  },
+  {
+    "id": "comparison-travel",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Is Kandy or Ella better for travelling?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
+    }
+  },
+  {
+    "id": "comparison-beach",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare Colombo and Galle for the beach on Saturday"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
+    }
+  },
+  {
+    "id": "comparison-here",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare here and Galle for sightseeing tomorrow",
+        "context": {
+          "selectedLocation": {
+            "name": "Colombo",
+            "latitude": 6.9271,
+            "longitude": 79.8612,
+            "timezone": "Asia/Colombo"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
+    }
+  },
+  {
+    "id": "comparison-ambiguous",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare Springfield and Kandy"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"],
+      "clarification": true
+    }
+  },
+  {
+    "id": "comparison-outside",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare Colombo and Kandy for sightseeing on 2090-06-08"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
+    }
+  },
+  {
+    "id": "comparison-one-place",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare Ella for hiking"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": [],
+      "toolsExclude": ["compareDestinations", "getWeatherForecast", "getCurrentWeather"]
+    }
+  },
+  {
+    "id": "comparison-follow-ups",
+    "category": "comparison",
+    "turns": [
+      {
+        "message": "Compare Ella and Kandy for hiking"
+      },
+      {
+        "message": "What about Nuwara Eliya too?"
+      },
+      {
+        "message": "What should I pack?"
+      }
+    ],
+    "expect": {
+      "mode": "ai",
+      "maxLatencyMs": 8000,
+      "toolsInclude": ["compareDestinations"]
     }
   }
 ]

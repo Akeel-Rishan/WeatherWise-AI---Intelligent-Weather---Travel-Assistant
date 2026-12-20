@@ -140,6 +140,7 @@ export function createChatService({
         });
         session.focus = focus;
         session.pending = response.clarification?.options ?? [];
+        session.pendingComparisonPlace = response.clarification?.ambiguousFor;
         messagesTotal++;
         if (response.mode === 'fallback') fallbackTotal++;
         if (response.degradedReason === 'grounding_failed') groundingFailTotal++;

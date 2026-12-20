@@ -19,7 +19,7 @@ const sample = (handler: () => Promise<never>) =>
     handler,
   });
 
-it('lists eight plain read-only schemas that preserve required fields and descriptions', () => {
+it('lists nine plain read-only schemas that preserve required fields and descriptions', () => {
   const declarations = aiTools.list();
   expect(declarations.map((tool) => tool.name)).toEqual([
     'resolveLocation',
@@ -30,6 +30,7 @@ it('lists eight plain read-only schemas that preserve required fields and descri
     'getSavedWeather',
     'calculateActivityScore',
     'findBestTimeWindow',
+    'compareDestinations',
   ]);
   for (const tool of declarations) {
     expect(tool.name).not.toMatch(/^(create|update|delete|save|remove|write)/i);

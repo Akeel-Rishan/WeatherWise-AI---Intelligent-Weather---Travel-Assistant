@@ -1,6 +1,10 @@
 # Numeric weather grounding
 
+Comparison scores and margins enter the score fact index. Average temperature, peak rain chance, average humidity, and average wind use their respective measurement classes. A ranking consistency check splits replies into sentences and inspects recommendation cues such as “best,” “winner,” “I recommend,” and “go with.” It flags recommendations naming only nonleaders, and accepts either leading name on a tie. An explicit unrelated “best for” qualifier is ignored. The check can miss implicit rankings and statements that name several destinations alongside the leader. A flagged sentence is included in the existing corrective retry.
+
 The verifier has a separate `score` claim class for `N/100`, `score of N`, `scored N`, `N% suitable`, `N% suitability`, and `suitability [score] [of] N`. These spans are excluded from percent matching. Bare percentages are verified as weather percentages. Score claims require a score fact from a tool result with a tolerance of one point. See [Activity scoring](activity-scoring.md).
+
+A sentence naming a destination also triggers a correction if its explicit strength contradicts the comparison result. Phrases include “too close to call,” “slight edge,” and “clear winner.”
 
 The verifier indexes measured numbers from successful tools in the current turn. It recognizes temperatures (Celsius, Fahrenheit or bare degrees), rain probabilities and percentages, wind and gust speeds, precipitation, pressure, and UV. Negative values, explicit ranges, and rounding phrases are supported. Times, dates, list numbers, and phrases such as “three days” are outside this check. A bare degree mark uses the caller's temperature unit.
 

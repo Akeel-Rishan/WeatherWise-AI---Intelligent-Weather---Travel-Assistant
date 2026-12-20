@@ -1,5 +1,7 @@
 # Frontend states
 
+The Compare playground includes empty, loading, clear, slight, tie, partial, saved, and error examples. The live comparison moves focus to the results heading after a new request succeeds and announces the leader or tie. Changing the date, order, activity, duration or unit starts a new query. See [Destination comparison](destination-comparison.md).
+
 The planner playground includes empty, loading, forecast error, ready, saved, no-window and missing-data samples, plus the activity chat card. The planner holds the prior result during day and duration changes. A location, activity or unit change loads the new query without displaying a mismatched result. A completed interactive change focuses the summary heading without scrolling and announces the best time, score and recommendation. See [the plan API](api-activities.md).
 
 ## Dashboard weather summary

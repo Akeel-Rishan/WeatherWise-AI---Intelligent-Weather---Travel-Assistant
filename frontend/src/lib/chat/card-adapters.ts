@@ -8,8 +8,38 @@ import {
 import { formatLocalTime, formatShortDate } from '@/lib/local-time';
 import type { WeatherCondition } from '@/types/weather';
 import type { Card, CardOf } from '@/types/chat';
+import { comparisonHref } from '@/lib/compare/search-params';
 
 export const unitSymbol = (unit: Card['unit']) => (unit === 'fahrenheit' ? '°F' : '°C');
+export function toComparisonView(card: CardOf<'comparison'>) {
+  const { data } = card;
+  const destinations = [...data.destinations]
+    .sort((a, b) => a.index - b.index)
+    .map(({ place }) => ({
+      name: place.name.text,
+      admin1: place.admin1?.text,
+      country: place.country?.text,
+      countryCode: place.countryCode ?? undefined,
+      latitude: place.latitude,
+      longitude: place.longitude,
+    }));
+  return {
+    winner: data.winner,
+    officialWarningsReminder: data.officialWarningsReminder,
+    rows: data.destinations.map((row) => ({
+      ...row,
+      temperature: temperature(card, row.avgTemp),
+      rain: formatPercent(row.rainPeak),
+    })),
+    href: comparisonHref({
+      destinations,
+      activity: data.activity.id,
+      durationHours: data.activity.durationHours,
+      startDate: data.range.startDate,
+      endDate: data.range.endDate,
+    }),
+  };
+}
 const empty = missingWeatherValue;
 function temperature(card: Card, value: number | null | undefined) {
   const number = formatWeatherNumber(value, 'auto');

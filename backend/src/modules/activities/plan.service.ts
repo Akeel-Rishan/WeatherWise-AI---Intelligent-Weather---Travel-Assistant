@@ -1,6 +1,6 @@
 import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
-import { addDays, daysBetweenInclusive, getWeekdayShort } from '../weather/lib/time.js';
+import { addDays, daysBetweenInclusive } from '../weather/lib/time.js';
 import { roundCoordinate } from '../weather/lib/coordinates.js';
 import { convertTemperature, roundOne, unitsFor } from '../weather/lib/units.js';
 import { getWeekHourly } from '../weather/weather.service.js';
@@ -8,27 +8,14 @@ import type { TemperatureUnit } from '../weather/weather.types.js';
 import {
   ACTIVITY_RULES_VERSION,
   activityProfiles,
-  scoringRules,
   suitabilityBands,
   type ActivityId,
 } from './activity-profiles.js';
-import {
-  activityDisclaimer,
-  horizonNote,
-  windowFormula,
-  type ActivityWindow,
-} from './activity.types.js';
-import { hazardsFor, hasOfficialWarnings } from './scoring/hazards.js';
-import { noWindowReason, planHeadline } from './scoring/headline.js';
+import { activityDisclaimer, horizonNote, windowFormula } from './activity.types.js';
 import { labelFor } from './scoring/labels.js';
 import { aggregateMetrics, buildReasons, factorLabels } from './scoring/reasons.js';
-import { scoreHour } from './scoring/score-hour.js';
-import {
-  activityBlocks,
-  findWindows,
-  pickTopWindows,
-  weakestConfidence,
-} from './scoring/windows.js';
+import { scoreActivityDay } from './scoring/score-day.js';
+import { activityBlocks } from './scoring/windows.js';
 
 export type ActivityInput = {
   lat: number;
@@ -44,9 +31,6 @@ type PlanInput = ActivityInput & {
   requestedHours?: { from: number; to: number };
 };
 
-function relative(dayOffset: number) {
-  return dayOffset === 0 ? ('today' as const) : dayOffset === 1 ? ('tomorrow' as const) : null;
-}
 function localClock(now: Date, offset: number) {
   const local = new Date(now.getTime() + offset * 1000).toISOString();
   return { localDate: local.slice(0, 10), localTime: local.slice(11, 16) };
@@ -91,54 +75,16 @@ export function createActivityPlanService({
           'Date must be between ' + local.localDate + ' and ' + end + ' for this location',
         );
     }
-    function calculate(date: string, requestedHours?: PlanInput['requestedHours']) {
-      const dayOffset = daysBetweenInclusive(local.localDate, date) - 1;
-      const day = bundle.daily.find((row) => row.date === date);
-      const past = dayOffset === 0 ? local.localTime.slice(0, 2) + ':00' : undefined;
-      const hours = (bundle.hourlyByDate[date] ?? []).map((row) => {
-        const scored = scoreHour(row, profile, day, past);
-        const hour = Number(scored.time.slice(0, 2));
-        return requestedHours && (hour < requestedHours.from || hour >= requestedHours.to)
-          ? { ...scored, eligible: false, score: null, ineligibleReason: 'Outside requested time' }
-          : scored;
-      });
-      const candidates = pickTopWindows(findWindows(hours, durationHours));
-      const best = candidates[0];
-      const hazards = hazardsFor(hours, profile);
-      const reason = best ? null : noWindowReason(hours, profile, dayOffset === 0, durationHours);
-      const lower = dayOffset >= scoringRules.horizonConfidenceDays;
-      function window(w: ActivityWindow) {
-        return {
-          start: w.start,
-          end: w.end,
-          score: w.score,
-          ...labelFor(w.score),
-          confidence: weakestConfidence(w.hours, lower),
-          reasons: buildReasons(w.hours, profile, input.unit),
-          metrics: aggregateMetrics(w.hours, input.unit),
-        };
-      }
-      const bestWindow = best ? window(best) : null;
-      return {
+    const calculate = (date: string, requestedHours?: PlanInput['requestedHours']) =>
+      scoreActivityDay({
+        bundle,
+        local,
+        profile,
+        durationHours,
+        unit: input.unit,
         date,
-        weekday: getWeekdayShort(date),
-        relativeLabel: relative(dayOffset),
-        dayOffset,
-        hours,
-        windows: candidates.map(window),
-        summary: {
-          score: best?.score ?? null,
-          ...labelFor(best?.score ?? null),
-          headline: planHeadline(best, reason, hours, profile, input.unit),
-          bestWindow,
-          noWindowReason: reason,
-          confidence: bestWindow?.confidence ?? ('low' as const),
-          horizonNote: dayOffset >= scoringRules.horizonNoteDays ? horizonNote : null,
-          hazards,
-          officialWarningsReminder: hasOfficialWarnings(hazards),
-        },
-      };
-    }
+        requestedHours,
+      });
     const announce = () =>
       logger.info(
         {

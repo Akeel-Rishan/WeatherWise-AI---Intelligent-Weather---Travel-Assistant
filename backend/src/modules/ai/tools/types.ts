@@ -27,6 +27,7 @@ export type ToolContext = {
   budget: { remaining: number };
   locale: 'en';
   savedRecordIds?: ReadonlySet<string>;
+  locationChoice?: ResolvedLocationSummary;
 };
 export type ToolError = {
   code:
@@ -43,6 +44,7 @@ export type ToolError = {
   message: string;
   retryable: boolean;
   candidates?: ResolvedLocationSummary[];
+  ambiguousFor?: string;
   hint?: string;
   validRange?: { from: string; to: string };
 };

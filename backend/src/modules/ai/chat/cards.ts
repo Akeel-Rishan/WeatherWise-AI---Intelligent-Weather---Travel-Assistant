@@ -15,6 +15,7 @@ const types: Record<string, Card['type']> = {
   getSavedWeather: 'saved',
   calculateActivityScore: 'activity',
   findBestTimeWindow: 'activity',
+  compareDestinations: 'comparison',
 };
 const labels: Record<string, string> = {
   resolveLocation: 'Location lookup',
@@ -25,6 +26,7 @@ const labels: Record<string, string> = {
   getSavedWeather: 'Saved weather',
   calculateActivityScore: 'Activity suitability',
   findBestTimeWindow: 'Best activity windows',
+  compareDestinations: 'Destination comparison',
 };
 
 export function placeKey(location?: { latitude: number; longitude: number } | null) {
@@ -55,7 +57,17 @@ export function getClarification(entries: ToolExecution[]): Clarification | null
           : undefined;
     const options = resolvedLocation.array().max(5).safeParse(raw).data;
     if (options?.length)
-      return { kind: 'location', question: 'Which place did you mean?', options };
+      return {
+        kind: 'location',
+        question:
+          !result.ok && result.error.ambiguousFor
+            ? 'Which ' + result.error.ambiguousFor + ' did you mean?'
+            : 'Which place did you mean?',
+        options,
+        ...(!result.ok && result.error.ambiguousFor
+          ? { ambiguousFor: result.error.ambiguousFor }
+          : {}),
+      };
   }
   return null;
 }

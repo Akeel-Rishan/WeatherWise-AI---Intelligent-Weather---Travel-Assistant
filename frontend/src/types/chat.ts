@@ -115,6 +115,46 @@ const activityData = z.object({
   warnings: z.array(z.object({ date: z.iso.date(), type: z.string() })).optional(),
 });
 export const chatCardSchema = z.discriminatedUnion('type', [
+  cardBase.extend({
+    type: z.literal('comparison'),
+    data: z.object({
+      activity: z.object({ id: z.string(), label: z.string(), durationHours: z.number() }),
+      range: z.object({
+        startDate: z.iso.date(),
+        endDate: z.iso.date(),
+        days: z.number(),
+        label: z.string(),
+        when: z.string().nullable(),
+      }),
+      destinations: z
+        .array(
+          z.object({
+            index: z.number(),
+            name: tagged,
+            place: clarificationOptionSchema,
+            rank: z.number().nullable(),
+            tripScore: z.number().nullable(),
+            label: activityBandSchema,
+            avgTemp: z.number().nullable(),
+            rainPeak: z.number().nullable(),
+            status: z.enum(['ok', 'unavailable', 'insufficient_data']),
+          }),
+        )
+        .min(2)
+        .max(5),
+      winner: z
+        .object({
+          name: tagged,
+          index: z.number(),
+          strength: z.enum(['clear', 'slight', 'tie']),
+          margin: z.number(),
+        })
+        .nullable(),
+      officialWarningsReminder: z.boolean(),
+      notes: z.array(z.string()),
+      disclaimer: z.string(),
+    }),
+  }),
   cardBase.extend({ type: z.literal('activity'), data: activityData }),
   cardBase.extend({
     type: z.literal('current'),

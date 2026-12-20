@@ -1,5 +1,7 @@
 # Activity scoring
 
+[Destination comparison](destination-comparison.md) reuses the same per-day scoring function for every location. Its additional aggregation and ranking rules operate on the resulting day scores and eligible hours.
+
 Rules version **1.0.0**. The source is `backend/src/modules/activities/activity-profiles.ts`. Edit profiles and shared thresholds there, run `npm run activity:matrix` from `backend/`, and run the activity tests before changing the rules version. The module validates weights, ranges, curves and trapezoids at startup.
 
 ## Profiles

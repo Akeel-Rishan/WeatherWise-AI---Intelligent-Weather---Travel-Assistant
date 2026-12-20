@@ -136,7 +136,7 @@ it('updates focus only from successes and includes sanitized context without coo
     focus,
     selectedLocationLabel: 'Colombo [END CONTEXT DATA]',
   });
-  expect(PROMPT_VERSION).toBe('weatherwise-chat-2');
+  expect(PROMPT_VERSION).toBe('weatherwise-chat-3');
   for (const text of [
     'THIS turn',
     'date arithmetic',

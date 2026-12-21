@@ -26,7 +26,7 @@ export function Logo({
         <span
           className={cn(
             'text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap',
-            compact && 'max-[374px]:sr-only',
+            compact && 'max-[399px]:sr-only',
           )}
         >
           WeatherWise <span className="brand-wordmark">AI</span>

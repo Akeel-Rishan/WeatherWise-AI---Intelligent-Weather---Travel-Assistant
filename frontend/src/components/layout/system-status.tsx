@@ -1,36 +1,17 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { Activity, Check, CircleAlert } from 'lucide-react';
-import { z } from 'zod';
 
 import { ErrorState } from '@/components/feedback/error-state';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { apiFetch } from '@/lib/api';
+import { useBackendHealth } from '@/hooks/use-backend-health';
 import { useOnlineStatus } from '@/hooks/use-online-status';
-import { mayRefetchWeather } from '@/lib/query-client';
-import { queryKeys } from '@/lib/query-keys';
-
-const healthSchema = z.object({
-  status: z.literal('ok'),
-  service: z.literal('weatherwise-api'),
-  uptime: z.number().nonnegative(),
-  timestamp: z.iso.datetime(),
-});
 
 export function SystemStatus({ compact = false }: { compact?: boolean } = {}) {
   const online = useOnlineStatus();
-  const health = useQuery({
-    queryKey: queryKeys.backendHealth,
-    queryFn: ({ signal }) => apiFetch('/api/health', healthSchema, signal),
-    retry: false,
-    refetchInterval: (query) =>
-      mayRefetchWeather(query.state.error) && (compact || query.state.status === 'success')
-        ? 30_000
-        : false,
-  });
+  const health = useBackendHealth({ pollFailures: compact });
   const isChecking = health.isPending || (health.isError && health.isFetching);
 
   if (compact) {

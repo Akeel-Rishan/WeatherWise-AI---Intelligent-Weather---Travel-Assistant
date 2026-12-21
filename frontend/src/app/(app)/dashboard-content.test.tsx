@@ -214,6 +214,10 @@ it('waits for persistence, displays a weather skeleton, and never flashes the em
   expect(within(hero).getByText('28°C')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Weather details' })).toBeVisible();
   expect(screen.getByText('API connected')).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Data sources and credits' })).toHaveAttribute(
+    'href',
+    '/about#data-sources',
+  );
   expect(document.title).toBe('Colombo, 28°C · WeatherWise AI');
   expect(
     await screen.findByText('Weather updated for Colombo: 28°C, overcast.'),

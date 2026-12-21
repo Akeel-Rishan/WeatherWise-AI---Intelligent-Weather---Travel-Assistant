@@ -1,6 +1,7 @@
 'use client';
 
 import { LayoutDashboard, MapPin } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -341,6 +342,12 @@ export function DashboardContent() {
                 </a>
               </p>
               {selected.source === 'nominatim' && <LocationAttribution />}
+              <Link
+                href="/about#data-sources"
+                className="inline-flex min-h-10 items-center rounded-sm font-medium text-brand-text underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Data sources and credits
+              </Link>
             </footer>
           </>
         ) : online ? (

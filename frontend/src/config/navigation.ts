@@ -8,3 +8,10 @@ export const navigation = [
   { href: '/history', label: 'Weather History', icon: History },
   { href: '/about', label: 'About', icon: Info },
 ] as const;
+
+export const ROUTES = [
+  ...navigation.map(({ href }) => href),
+  '/travel-planner/compare',
+  '/travel-planner/trip',
+  '/history/saved',
+] as const;

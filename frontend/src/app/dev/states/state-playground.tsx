@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AboutPlayground } from '@/components/about/about-playground';
 import { toast } from 'sonner';
 
 import { AssistantStatePlayground } from '@/components/assistant/assistant-state-playground';
@@ -213,6 +214,7 @@ export function StatePlayground() {
         <PlannerPlayground />
         <ComparePlayground />
         <TripPlayground />
+        <AboutPlayground />
       </div>
     </AppShell>
   );

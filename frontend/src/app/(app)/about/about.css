@@ -1,0 +1,46 @@
+.about-hero {
+  background-image: radial-gradient(ellipse at 100% 0%, var(--accent), transparent 64%);
+}
+
+@media print {
+  body:has(#about-print-root)
+    *:not(#about-print-root, #about-print-root *, :has(#about-print-root)) {
+    display: none !important;
+  }
+
+  body:has(#about-print-root) :has(#about-print-root):not(html, body) {
+    display: block !important;
+    position: static !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #about-print-root,
+  #about-print-root * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  #about-print-root .about-toc {
+    display: none !important;
+  }
+
+  #about-print-root .about-external-link::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  #about-print-root .about-external-link svg {
+    display: none !important;
+  }
+
+  #about-print-root h2,
+  #about-print-root h3 {
+    break-after: avoid;
+  }
+}

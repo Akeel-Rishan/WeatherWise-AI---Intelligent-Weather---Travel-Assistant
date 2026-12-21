@@ -16,7 +16,7 @@ import { useLocationStore, useSelectedLocation } from '@/stores/location-store';
 
 import { MapControls } from './map-controls';
 import { MapSkeleton } from './map-skeleton';
-import type { MapCommands, MapTarget } from './map-types';
+import type { MapCommands, MapTarget, PanDirection } from './map-types';
 import { PointDetailsPanel } from './point-details-panel';
 import { PointWeatherSummary } from './point-weather-summary';
 import { WeatherMap } from './weather-map';
@@ -28,6 +28,7 @@ export function WeatherMapPageContent() {
   const { state: locateState, locate } = useMapLocate();
   const announce = useAnnounce();
   const [commands, setCommands] = useState<MapCommands | null>(null);
+  const [panLimits, setPanLimits] = useState<PanDirection[]>([]);
   const [zoom, setZoom] = useState(7);
   const [target, setTarget] = useState<MapTarget | null>(null);
   const [locatePopup, setLocatePopup] = useState(false);
@@ -204,6 +205,7 @@ export function WeatherMapPageContent() {
             }
             onCommands={setCommands}
             onZoom={setZoom}
+            onPanLimits={setPanLimits}
             onPin={drop}
             onPopupClose={closePopup}
           />
@@ -212,6 +214,7 @@ export function WeatherMapPageContent() {
         )}
         <MapControls
           commands={commands}
+          panLimits={panLimits}
           zoom={zoom}
           locateStatus={locateState.status}
           hasSelection={Boolean(selected)}

@@ -7,12 +7,12 @@ import { DailyCardsSkeleton } from './daily-forecast-cards';
 import { ForecastPanel, timelineHeaderClass } from './forecast-layout';
 import { TimelineTrackSkeleton } from './hourly-timeline';
 
-export function ForecastSkeleton() {
+export function ForecastSkeleton({ title = 'Forecast' }: { title?: string } = {}) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} aria-busy="true" className="grid min-w-0 gap-3 sm:gap-4">
       <h2 id={headingId} className="text-lg font-semibold">
-        Forecast
+        {title}
       </h2>
       <span className="sr-only">Loading forecast</span>
       <div aria-hidden="true" className="grid min-w-0 gap-3 sm:gap-4">

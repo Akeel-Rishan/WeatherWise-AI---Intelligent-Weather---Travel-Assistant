@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
+import { scrollBehavior } from '@/lib/motion';
 
 export function useStickToBottom() {
   const container = useRef<HTMLDivElement>(null);
@@ -24,7 +25,7 @@ export function useStickToBottom() {
     held.current = false;
     near.current = true;
     setShowJump(false);
-    element.scrollTo({ top: element.scrollHeight, behavior: reduced ? 'instant' : 'smooth' });
+    element.scrollTo({ top: element.scrollHeight, behavior: scrollBehavior(!reduced) });
   }, [reduced]);
   const scrollToElementTop = useCallback(
     (target: HTMLElement, force = false) => {
@@ -40,7 +41,7 @@ export function useStickToBottom() {
         target.getBoundingClientRect().top -
         element.getBoundingClientRect().top -
         8;
-      element.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+      element.scrollTo({ top, behavior: scrollBehavior(!reduced) });
     },
     [reduced],
   );

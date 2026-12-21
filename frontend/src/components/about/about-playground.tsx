@@ -16,17 +16,14 @@ const cases = [
 ] as const;
 
 export function AboutPlayground() {
-  const [complete, setComplete] = useState(false);
+  const [complete, setComplete] = useState(true);
   const [fixture, setFixture] = useState<(typeof cases)[number]>(cases[0]);
   const partner = complete
-    ? {
+    ? PM_ACCELERATOR
+    : {
         ...PM_ACCELERATOR,
-        name: 'Partner preview',
-        description:
-          'Sample description for the states playground.\n\nThis fixture shows how a second paragraph is displayed.',
-        attributionText: 'Partner profile',
-      }
-    : PM_ACCELERATOR;
+        description: '[[FILL: PM Accelerator description fixture]]',
+      };
   return (
     <section aria-labelledby="about-playground" className="grid gap-3">
       <h2 id="about-playground" className="text-lg font-semibold">
@@ -39,7 +36,7 @@ export function AboutPlayground() {
           aria-pressed={complete}
           onClick={() => setComplete(!complete)}
         >
-          Complete content fixture
+          Complete content
         </Button>
         {cases.map((item) => (
           <Button

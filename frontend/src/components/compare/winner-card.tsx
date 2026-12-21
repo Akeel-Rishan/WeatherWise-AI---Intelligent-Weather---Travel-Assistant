@@ -29,6 +29,7 @@ export function WinnerCard({
   const Icon = winner ? icons[winner.strength] : Award;
   return (
     <section
+      role="group"
       aria-label="Comparison outcome"
       className="grid min-w-0 gap-4 rounded-2xl border bg-card p-4 sm:p-5"
     >

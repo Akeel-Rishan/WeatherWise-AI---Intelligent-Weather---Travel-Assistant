@@ -26,7 +26,6 @@ export function ClarificationChips({
               key={index}
               type="button"
               variant="outline"
-              aria-label={option.displayName.text}
               aria-pressed={selected === option.displayName.text}
               disabled={disabled}
               className="h-auto min-h-11 max-w-full justify-start rounded-xl px-3 py-2 text-left whitespace-normal"
@@ -34,7 +33,7 @@ export function ClarificationChips({
             >
               {flag && <span aria-hidden="true">{flag}</span>}
               <span className="min-w-0 [overflow-wrap:anywhere]">
-                {option.name.text}
+                {option.name.text}{' '}
                 <span className="block text-xs font-normal text-content-muted">
                   {[option.admin1?.text, option.country?.text].filter(Boolean).join(', ')}
                 </span>

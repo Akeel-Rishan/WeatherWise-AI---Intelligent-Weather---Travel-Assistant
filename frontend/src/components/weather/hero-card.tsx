@@ -16,12 +16,14 @@ import {
 } from '@/lib/format-weather';
 import { cn } from '@/lib/utils';
 import { getConditionTheme } from '@/lib/weather-icons';
+import { getWeatherEffect } from '@/lib/weather-fx';
 import type { Location } from '@/types/location';
 import type { WeatherOverview } from '@/types/weather';
 
 import { LastUpdated, RefreshWeatherButton } from './last-updated';
 import { LocalClock } from './local-clock';
 import { WeatherIcon } from './weather-icon';
+import { WeatherEffects } from './weather-effects';
 import { heroChipClass, WeatherHeroLayout } from './weather-layout';
 
 function HeroChip({
@@ -139,10 +141,7 @@ export function HeroCard({
       reading={
         <>
           <LocalClock location={forecastLocation} />
-          <p
-            className="weather-reading mt-2 flex min-h-[4.5rem] items-start leading-[0.93] font-semibold tracking-[-0.075em] tabular-nums"
-            key={unitSymbol}
-          >
+          <p className="weather-reading mt-2 flex min-h-[4.5rem] items-start leading-[0.93] font-semibold tracking-[-0.075em] tabular-nums">
             <span className="sr-only">
               {formatTemp(current.temperature, { unitSymbol, withUnit: true })}
             </span>
@@ -176,7 +175,7 @@ export function HeroCard({
             <WeatherIcon
               condition={current.condition}
               size="xl"
-              className="weather-float text-[var(--weather-tint)]"
+              className="text-[var(--weather-tint)]"
             />
           </div>
           <div className="min-w-0">
@@ -212,7 +211,14 @@ export function HeroCard({
           </HeroChip>
         </>
       }
-      footer={<LastUpdated meta={meta} hideSavedBadge={hideSavedBadge} />}
+      footer={
+        <>
+          <LastUpdated meta={meta} hideSavedBadge={hideSavedBadge} />
+          <WeatherEffects
+            effect={getWeatherEffect({ ...current.condition, isDay: current.isDay })}
+          />
+        </>
+      }
     />
   );
 }

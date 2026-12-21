@@ -1,0 +1,123 @@
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--input);
+    --muted-foreground: var(--foreground);
+  }
+  .dark {
+    --border: var(--input);
+    --muted-foreground: var(--foreground);
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :where(button, input, select, textarea, [data-slot='card'], [data-slot='badge'], .weather-hero) {
+    border: 1px solid CanvasText;
+  }
+
+  :where(button, [role='button']) {
+    border-color: ButtonText;
+  }
+}
+
+[data-app-header] :where(input, button),
+[data-assistant-composer] :where(textarea, button) {
+  scroll-margin: 0;
+}
+
+@media (max-width: 639px), (pointer: coarse) {
+  :where(
+    button:not(.sr-only),
+    [data-slot='button'],
+    [data-slot='toggle-group-item'],
+    [data-app-header] a,
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='menuitemcheckbox'],
+    nav a
+  ) {
+    min-height: 2.75rem;
+  }
+
+  :where(
+    [data-size^='icon'],
+    [data-app-header] a,
+    [data-app-header] [aria-label='Temperature unit'] button
+  ) {
+    min-width: 2.75rem;
+  }
+}
+
+@media (max-height: 480px) {
+  [data-app-header] {
+    position: relative;
+  }
+  [data-app-header] > div {
+    min-height: 0;
+    padding-block: 0.25rem;
+    row-gap: 0.25rem;
+  }
+  [data-assistant-composer] {
+    padding-top: 0.25rem;
+  }
+  [data-assistant-composer] form {
+    padding-block: 0.25rem;
+  }
+}
+
+@media (max-height: 340px) {
+  [data-assistant-shell] {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  [data-assistant-shell] main {
+    height: auto;
+  }
+  [data-assistant-shell] .assistant-transcript {
+    position: relative;
+    inset: auto;
+    min-height: 7rem;
+    max-height: min(18rem, 65dvh);
+  }
+}
+
+[data-app-header] [data-slot='dropdown-menu-content'] {
+  max-width: calc(100vw - 1.5rem);
+}
+.assistant-transcript {
+  scrollbar-gutter: stable;
+}
+.assistant-transcript:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-size][data-variant] {
+    transition-timing-function: var(--ease-standard);
+    transition-duration: var(--motion-fast);
+  }
+
+  [data-size][data-variant]:active:not(:disabled, [aria-disabled='true']) {
+    transform: scale(0.98);
+  }
+}
+
+@media print {
+  [data-app-header],
+  [data-app-navigation],
+  [data-weather-fx],
+  [data-assistant-composer],
+  [data-shell-footer] {
+    display: none !important;
+  }
+  [data-app-shell] {
+    padding: 0 !important;
+    color: black;
+    background: white;
+  }
+}

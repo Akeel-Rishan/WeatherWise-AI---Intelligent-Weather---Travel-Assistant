@@ -6,17 +6,22 @@ import { usePathname } from 'next/navigation';
 import { OfflineBanner } from '@/components/feedback/offline-banner';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
+import { RouteFocus } from '@/components/layout/route-focus';
+import { useShellInsets } from '@/hooks/use-shell-insets';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/stores/ui-store';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const isAssistant = usePathname() === '/assistant';
+  useShellInsets(isAssistant);
 
   return (
     <div
+      data-app-shell
+      data-assistant-shell={isAssistant || undefined}
       className={cn(
-        'flex flex-col motion-safe:transition-[padding-left] motion-safe:duration-200',
+        'flex flex-col motion-safe:transition-[padding-left] motion-safe:duration-(--motion-base)',
         isAssistant ? 'h-[var(--assistant-viewport,100dvh)] overflow-hidden' : 'min-h-dvh',
         collapsed ? 'lg:pl-[72px]' : 'lg:pl-[264px]',
       )}
@@ -35,13 +40,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           id="main-content"
           tabIndex={-1}
           className={cn(
-            'mx-auto max-w-7xl scroll-mt-32 p-4 focus-visible:-outline-offset-2 sm:scroll-mt-20 md:p-6 xl:p-8',
+            'mx-auto max-w-7xl p-4 focus-visible:-outline-offset-2 md:p-6 xl:p-8',
             isAssistant && 'h-full min-h-0 py-2 md:py-3 xl:py-4',
           )}
         >
           {children}
+          <RouteFocus />
         </main>
       </div>
+      {!isAssistant && (
+        <footer
+          data-shell-footer
+          className="mx-auto w-full max-w-7xl px-4 py-2 text-xs text-content-muted md:px-6 xl:px-8"
+        >
+          WeatherWise AI
+        </footer>
+      )}
     </div>
   );
 }

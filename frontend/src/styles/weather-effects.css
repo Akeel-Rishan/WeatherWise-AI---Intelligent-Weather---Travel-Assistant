@@ -1,0 +1,174 @@
+[data-weather-fx] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  contain: paint;
+  pointer-events: none;
+  opacity: 0.18;
+  color: var(--weather-tint, var(--weather-cloud));
+}
+
+.weather-fx-still {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 82% 26%, currentColor, transparent 60%);
+  opacity: 0.4;
+}
+
+.weather-fx-particle,
+.weather-fx-storm-glow {
+  position: absolute;
+  animation-duration: var(--motion-ambient);
+  animation-delay: var(--particle-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-standard);
+  animation-play-state: paused;
+}
+
+[data-weather-fx][data-playing='playing'] :is(.weather-fx-particle, .weather-fx-storm-glow) {
+  animation-play-state: running;
+}
+
+[data-weather-fx][data-playing='static'] :is(.weather-fx-particle, .weather-fx-storm-glow) {
+  display: none;
+}
+
+.weather-fx-particle {
+  left: var(--particle-x);
+  top: var(--particle-y);
+  background-color: currentColor;
+}
+
+[data-weather-fx='clear-day'] .weather-fx-particle {
+  inset: -30% -10% auto auto;
+  width: min(50%, 24rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, currentColor, transparent 65%);
+  animation-name: fx-sun;
+}
+
+[data-weather-fx='clear-night'] .weather-fx-particle {
+  width: calc(2.5px * var(--particle-size));
+  aspect-ratio: 1;
+  border-radius: 100%;
+  animation-name: fx-star;
+}
+
+[data-weather-fx='clear-night'] .weather-fx-still {
+  background: radial-gradient(circle at 88% 24%, currentColor, transparent 23%);
+}
+
+[data-weather-fx='cloudy'] .weather-fx-particle,
+[data-weather-fx='fog'] .weather-fx-particle {
+  width: 48%;
+  height: 24%;
+  border-radius: 100%;
+  filter: blur(1.4rem);
+  animation-name: fx-cloud;
+}
+
+[data-weather-fx='fog'] .weather-fx-particle {
+  width: 82%;
+  height: 12%;
+}
+
+[data-weather-fx='rain'] .weather-fx-particle,
+[data-weather-fx='storm'] .weather-fx-particle {
+  top: 0;
+  width: 1px;
+  height: calc(16px * var(--particle-size));
+  animation-name: fx-rain;
+  animation-timing-function: linear;
+}
+
+[data-weather-fx='snow'] .weather-fx-particle {
+  top: 0;
+  width: calc(5px * var(--particle-size));
+  aspect-ratio: 1;
+  border-radius: 100%;
+  animation-name: fx-snow;
+  animation-timing-function: linear;
+}
+
+.weather-fx-storm-glow {
+  --motion-ambient: 8s;
+  inset: 0;
+  background: radial-gradient(ellipse at 85% 25%, currentColor, transparent 72%);
+  animation-name: fx-storm;
+}
+
+@keyframes fx-sun {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.75;
+  }
+}
+@keyframes fx-star {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes fx-cloud {
+  0%,
+  100% {
+    transform: translateX(-35%);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateX(35%);
+    opacity: 0.45;
+  }
+}
+@keyframes fx-rain {
+  from {
+    transform: translate(0, -1.5rem) skew(-16deg);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translate(-4rem, 34rem) skew(-16deg);
+    opacity: 0;
+  }
+}
+@keyframes fx-snow {
+  from {
+    transform: translate(0, -1rem);
+    opacity: 0;
+  }
+  45% {
+    transform: translate(1.5rem, 14rem) rotate(8deg);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-1rem, 34rem) rotate(-8deg);
+    opacity: 0;
+  }
+}
+@keyframes fx-storm {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  [data-weather-fx] :is(.weather-fx-particle, .weather-fx-storm-glow) {
+    display: none;
+  }
+}

@@ -45,7 +45,7 @@ export function ThemeToggle() {
           <Moon aria-hidden="true" className="hidden dark:block" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-36">
+      <DropdownMenuContent portalled={false} align="end" className="min-w-36">
         <ThemeOptions />
       </DropdownMenuContent>
     </DropdownMenu>

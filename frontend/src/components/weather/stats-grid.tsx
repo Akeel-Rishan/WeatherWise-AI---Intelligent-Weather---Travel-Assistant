@@ -27,8 +27,8 @@ export function MetricBar({ percent }: { percent: number | null }) {
     <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-secondary">
       {percent !== null && (
         <div
-          className="h-full rounded-full bg-weather-rain/65 motion-safe:transition-[width] motion-safe:duration-150"
-          style={{ width: `${percent}%` }}
+          className="h-full origin-left rounded-full bg-weather-rain/65 motion-safe:transition-transform motion-safe:duration-(--motion-fast)"
+          style={{ transform: `scaleX(${percent / 100})` }}
         />
       )}
     </div>

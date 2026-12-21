@@ -16,7 +16,7 @@ export function PageHeader({
   titleClassName?: string;
 }) {
   return (
-    <div className="mb-6 flex items-start gap-3.5 sm:mb-8 sm:gap-4">
+    <div className="motion-reveal mb-6 flex items-start gap-3.5 sm:mb-8 sm:gap-4">
       {mark ??
         (Icon && (
           <span className="grid size-11 shrink-0 place-items-center rounded-xl border bg-card text-brand-text shadow-xs sm:size-12">

@@ -23,12 +23,14 @@ export function ChatCard({
     : null;
   return (
     <section
-      aria-label={[card.title, name, summary].filter(Boolean).join(' · ')}
+      aria-label={[card.title, name, summary, card.meta.stale ? 'Saved data' : null]
+        .filter(Boolean)
+        .join(' · ')}
       className="min-w-0 overflow-hidden rounded-2xl border bg-background/75"
     >
       <div className="flex flex-wrap items-start justify-between gap-2 border-b bg-muted/35 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold">{card.title}</h3>
+          <h2 className="text-sm font-semibold">{card.title}</h2>
           {name && (
             <p className="truncate text-xs text-content-muted" title={name}>
               {flag && <span aria-hidden>{flag} </span>}

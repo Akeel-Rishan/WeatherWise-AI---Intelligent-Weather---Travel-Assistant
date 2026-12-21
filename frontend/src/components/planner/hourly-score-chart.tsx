@@ -1,4 +1,6 @@
 'use client';
+
+import { motion, shouldAnimate } from '@/lib/motion';
 import { useId, useSyncExternalStore } from 'react';
 import {
   Bar,
@@ -30,7 +32,7 @@ export function HourlyScoreChart({ plan }: { plan: ActivityPlan }) {
     () => true,
     () => false,
   );
-  const reduce = usePrefersReducedMotion();
+  const animate = shouldAnimate(usePrefersReducedMotion());
   const pattern = useId();
   const rows = plan.hours.map((hour) => ({
     ...hour,
@@ -58,7 +60,12 @@ export function HourlyScoreChart({ plan }: { plan: ActivityPlan }) {
     >
       <h2 className="text-lg font-semibold">Hourly suitability</h2>
       <p className="text-xs text-content-muted">Striped bars indicate ineligible hours.</p>
-      <div role="img" aria-label={description} className={plannerChartHeight + ' min-w-0'}>
+      <div
+        role="img"
+        aria-label={description}
+        data-chart-motion={animate}
+        className={plannerChartHeight + ' min-w-0'}
+      >
         {mounted ? (
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart data={rows} margin={{ left: -18, right: 5, top: 8, bottom: 4 }}>
@@ -124,8 +131,8 @@ export function HourlyScoreChart({ plan }: { plan: ActivityPlan }) {
               <Bar
                 dataKey="chartScore"
                 radius={[3, 3, 0, 0]}
-                isAnimationActive={!reduce}
-                animationDuration={250}
+                isAnimationActive={animate}
+                animationDuration={motion.slow}
               >
                 {rows.map((row) => (
                   <Cell

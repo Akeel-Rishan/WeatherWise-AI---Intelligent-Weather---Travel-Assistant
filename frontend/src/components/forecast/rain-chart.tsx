@@ -1,5 +1,7 @@
 'use client';
 
+import { motion } from '@/lib/motion';
+
 import {
   Bar,
   type BarShapeProps,
@@ -132,7 +134,7 @@ export function RainChart({
           shape={ProbabilityBar}
           maxBarSize={50}
           isAnimationActive={animate}
-          animationDuration={400}
+          animationDuration={motion.slow}
         />
       )}
       {showAmount && (
@@ -146,7 +148,7 @@ export function RainChart({
           dot={hourly ? false : { r: 2.5 }}
           connectNulls={false}
           isAnimationActive={animate}
-          animationDuration={400}
+          animationDuration={motion.slow}
         />
       )}
     </ComposedChart>

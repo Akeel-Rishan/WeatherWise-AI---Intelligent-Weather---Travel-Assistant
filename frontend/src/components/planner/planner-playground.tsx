@@ -48,7 +48,10 @@ const chat = chatCardSchema.parse({
     date: plan.date,
     score: plan.summary.score,
     label: plan.summary.label,
-    bestWindow: plan.summary.bestWindow,
+    bestWindow: plan.summary.bestWindow && {
+      ...plan.summary.bestWindow,
+      reasons: plan.summary.bestWindow.reasons.map((reason) => reason.text),
+    },
     hazards: plan.summary.hazards,
     disclaimer: plan.disclaimer,
     blocks: plan.blocks.map((block) => ({

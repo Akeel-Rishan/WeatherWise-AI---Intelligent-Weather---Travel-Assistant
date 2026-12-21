@@ -55,8 +55,9 @@ export function MessageList({
         ref={container}
         onScroll={onScroll}
         tabIndex={0}
+        role="region"
         aria-label="Conversation transcript"
-        className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg focus-visible:ring-2 focus-visible:ring-ring"
+        className="assistant-transcript absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain rounded-lg"
       >
         <div ref={content} className="min-w-0 px-0.5 pt-1 pb-3">
           {!messages.length && <EmptyState location={location} online={online} onSend={onSend} />}
@@ -78,7 +79,7 @@ export function MessageList({
                   ref={last ? latestNode : undefined}
                   data-message-id={message.id}
                   key={message.id}
-                  className="min-w-0 motion-safe:animate-[assistant-entry_180ms_ease-out]"
+                  className="min-w-0 motion-reveal"
                 >
                   {message.role === 'assistant' ? (
                     <AssistantMessage

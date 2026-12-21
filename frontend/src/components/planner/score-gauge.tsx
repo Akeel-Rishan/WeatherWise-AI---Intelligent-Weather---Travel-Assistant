@@ -30,7 +30,6 @@ export function ScoreGauge({ score, label }: { score: number | null; label: Acti
           pathLength="100"
           strokeLinecap="round"
           strokeDasharray={(score ?? 0) + ' 100'}
-          className="motion-safe:transition-[stroke-dasharray] motion-safe:duration-300"
         />
       </svg>
       <span className="text-2xl font-semibold tabular-nums" aria-hidden="true">

@@ -22,6 +22,7 @@ import { ExplorerResults } from '@/components/history/explorer-results';
 import { ExplorerSkeleton } from '@/components/history/explorer-skeleton';
 import { SavedHistoryPlayground } from '@/components/history/saved/saved-history-playground';
 import { AppShell } from '@/components/layout/app-shell';
+import { ResponsiveStressPlayground } from '@/components/layout/responsive-stress-playground';
 import {
   LocationChipSkeleton,
   LocationRowsSkeleton,
@@ -32,6 +33,7 @@ import { Button } from '@/components/ui/button';
 import { HeroCard } from '@/components/weather/hero-card';
 import { SavedDataBadge } from '@/components/weather/last-updated';
 import { StatsGrid } from '@/components/weather/stats-grid';
+import { WeatherFxPlayground } from '@/components/weather/weather-fx-playground';
 import { HeroSkeleton, StatsSkeleton } from '@/components/weather/weather-skeleton';
 import { popularLocations } from '@/config/popular-locations';
 import { errorView, type AppErrorView } from '@/lib/errors';
@@ -73,7 +75,7 @@ export function StatePlayground() {
   const [variant, setVariant] = useState<ErrorStateVariant>('card');
   return (
     <AppShell>
-      <div className="grid min-w-0 gap-6">
+      <div className="grid min-w-0 grid-cols-1 gap-6">
         <header className="grid gap-3">
           <h1 className="text-2xl font-semibold">Frontend states</h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-content-muted">
@@ -100,6 +102,8 @@ export function StatePlayground() {
             </Button>
           </div>
         </header>
+        <WeatherFxPlayground />
+        <ResponsiveStressPlayground />
         <section className="grid min-w-0 gap-4" aria-labelledby="playground-loading">
           <h2 id="playground-loading" className="text-lg font-semibold">
             Skeletons
@@ -108,7 +112,7 @@ export function StatePlayground() {
             <HeroSkeleton />
           </div>
           <StatsSkeleton />
-          <ForecastSkeleton />
+          <ForecastSkeleton title="Forecast loading" />
           <ChartPanelSkeleton />
           <LocationRowsSkeleton />
           <div className="flex flex-wrap items-center gap-2">

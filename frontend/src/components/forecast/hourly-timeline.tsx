@@ -1,5 +1,7 @@
 'use client';
 
+import { scrollBehavior } from '@/lib/motion';
+
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 
@@ -107,9 +109,8 @@ export function HourlyTimeline({
   function scroll(direction: -1 | 1) {
     const node = track.current;
     if (!node) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
     // A cell is 80 px wide with an 8 px gap.
-    node.scrollBy({ left: direction * 440, behavior: reduce ? 'instant' : 'smooth' });
+    node.scrollBy({ left: direction * 440, behavior: scrollBehavior(true) });
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {

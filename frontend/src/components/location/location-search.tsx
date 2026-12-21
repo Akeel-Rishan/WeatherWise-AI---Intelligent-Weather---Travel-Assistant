@@ -16,6 +16,8 @@ import { useLocationSearch } from '@/hooks/use-location-search';
 import { useOnlineStatus } from '@/hooks/use-online-status';
 import { normalizeError } from '@/lib/errors';
 import { topbarLocationSearchId } from '@/lib/focus-location-search';
+import { getGlobalShortcut } from '@/lib/shortcuts';
+import { useSettingsStore } from '@/stores/settings-store';
 import {
   locationToastName,
   looksLikeCoordinates,
@@ -145,17 +147,7 @@ function LocationSearchPanel({
   useEffect(() => {
     if (variant !== 'topbar') return;
     function shortcut(event: globalThis.KeyboardEvent) {
-      if (event.defaultPrevented || event.isComposing || event.altKey) return;
-      const typing =
-        event.target instanceof Element &&
-        Boolean(
-          event.target.closest(
-            'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
-          ),
-        );
-      const slash = event.key === '/' && !typing && !event.ctrlKey && !event.metaKey;
-      const command = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
-      if (slash || command) {
+      if (getGlobalShortcut(event, useSettingsStore.getState().singleKeyShortcuts)) {
         event.preventDefault();
         input.current?.focus();
         setOpen(true);
@@ -336,7 +328,7 @@ function LocationSearchPanel({
         data-open={open}
         aria-hidden={!open}
         inert={!open}
-        className="invisible absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60dvh,28rem)] -translate-y-1 overflow-y-auto overscroll-contain rounded-xl border bg-popover p-1 text-popover-foreground opacity-0 shadow-lg dark:shadow-none motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-150 data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+        className="invisible absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60dvh,28rem)] -translate-y-1 overflow-y-auto overscroll-contain rounded-xl border bg-popover p-1 text-popover-foreground opacity-0 shadow-lg dark:shadow-none motion-safe:transition-[opacity,translate,visibility] motion-safe:duration-(--motion-fast) data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
       >
         {open && coordinates && (
           <p id={helperId} className="px-2.5 py-2 text-xs text-content-muted">

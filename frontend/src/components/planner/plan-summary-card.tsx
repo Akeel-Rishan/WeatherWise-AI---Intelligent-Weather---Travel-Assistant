@@ -48,6 +48,7 @@ export function PlanSummaryCard({
     '?';
   return (
     <section
+      role="group"
       aria-label="Plan summary"
       className="grid min-w-0 gap-4 rounded-2xl border bg-card p-4 shadow-xs sm:p-5"
     >

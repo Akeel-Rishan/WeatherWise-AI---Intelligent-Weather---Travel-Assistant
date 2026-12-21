@@ -76,13 +76,13 @@ export function AiSummaryCard({ data, updating = false }: { data: AiSummary; upd
       </header>
       <div
         className={cn(
-          'mt-3 motion-safe:transition-opacity motion-safe:duration-150',
+          'mt-3 motion-safe:transition-opacity motion-safe:duration-(--motion-fast)',
           updating && 'opacity-65',
         )}
       >
         <p
           key={data.generatedAt}
-          className="max-w-prose text-sm leading-relaxed wrap-anywhere motion-safe:animate-[summary-fade_160ms_ease-out] sm:text-base"
+          className="max-w-prose text-sm leading-relaxed wrap-anywhere motion-reveal sm:text-base"
         >
           {data.summary.text}
         </p>

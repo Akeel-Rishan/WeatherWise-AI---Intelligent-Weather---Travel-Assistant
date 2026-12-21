@@ -4,6 +4,7 @@ export function TripSkeleton({ visible = true }: { visible?: boolean }) {
     <div
       className={'grid gap-4 ' + (visible ? '' : 'invisible')}
       aria-busy="true"
+      role="group"
       aria-label="Loading trip plan"
     >
       <div className="min-h-36 space-y-3 rounded-2xl border bg-card p-4">

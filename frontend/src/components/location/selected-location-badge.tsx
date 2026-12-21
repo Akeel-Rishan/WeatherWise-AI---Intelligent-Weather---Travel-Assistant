@@ -18,13 +18,13 @@ export function SelectedLocationBadge({ location }: { location: Location }) {
       className={locationChipClass}
       onClick={focusLocationSearch}
       title={location.displayName}
-      aria-label={`Search locations. Selected: ${location.displayName}`}
+      aria-description="Opens location search"
     >
       <span aria-hidden="true" className="grid w-5 shrink-0 place-items-center text-base">
         {flag ?? <MapPin />}
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold">{location.name}</span>
+        <span className="block truncate text-sm font-semibold">{location.name}</span>{' '}
         {secondary && (
           <span className="block truncate text-xs text-content-muted">{secondary}</span>
         )}

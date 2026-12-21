@@ -6,6 +6,7 @@ export const locationResultRowClass =
 export function LocationRowsSkeleton() {
   return (
     <div
+      role="group"
       aria-busy="true"
       aria-label="Loading locations"
       data-testid="location-search-skeleton"
@@ -28,6 +29,7 @@ export function LocationChipSkeleton() {
   return (
     <div
       className={`inline-flex items-center gap-2 bg-secondary ${locationChipClass}`}
+      role="group"
       aria-busy="true"
       aria-label="Loading selected location"
     >

@@ -1,5 +1,5 @@
 import { chatResponseSchema, type CardOf, type ChatResponse } from '@/types/chat';
-import raw from './real-responses.json';
+import raw from './real-responses.json' with { type: 'json' };
 
 export const real = Object.fromEntries(
   Object.entries(raw).map(([name, value]) => [name, chatResponseSchema.parse(value)]),

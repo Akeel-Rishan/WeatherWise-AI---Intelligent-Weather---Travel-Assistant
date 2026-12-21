@@ -18,12 +18,16 @@ export function AiSummaryPlayground() {
   return (
     <section aria-labelledby="ai-summary-playground" className="grid gap-3">
       <h2 id="ai-summary-playground" className="text-lg font-semibold">
-        Weather summary
+        Weather summary states
       </h2>
       <AiSummarySkeleton />
       <AiSummaryCard data={summaryFixture} />
       <AiSummaryCard
-        data={{ ...summaryFixture, basis: { ...summaryFixture.basis, stale: true } }}
+        data={{
+          ...summaryFixture,
+          title: 'Saved weather summary',
+          basis: { ...summaryFixture.basis, stale: true },
+        }}
         updating
       />
       {reasons.map((reason) => (
@@ -32,6 +36,7 @@ export function AiSummaryPlayground() {
           <AiSummaryCard
             data={{
               ...summaryFixture,
+              title: 'Automatic summary · ' + reason.replaceAll('_', ' '),
               mode: 'template',
               degradedReason: reason,
               grounding: { status: 'not_applicable', claimsChecked: 0, ungroundedCount: 0 },

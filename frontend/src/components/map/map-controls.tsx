@@ -1,6 +1,10 @@
 'use client';
 
 import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
   CircleAlert,
   Crosshair,
   LocateFixed,
@@ -15,7 +19,14 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
 
-import type { MapCommands } from './map-types';
+import type { MapCommands, PanDirection } from './map-types';
+
+const directions = [
+  ['north', ArrowUp],
+  ['south', ArrowDown],
+  ['west', ArrowLeft],
+  ['east', ArrowRight],
+] as const;
 
 function Control({
   label,
@@ -68,6 +79,7 @@ export function MapControls({
   onLocate,
   onSelected,
   onDrop,
+  panLimits = [],
 }: {
   commands: MapCommands | null;
   zoom: number;
@@ -76,13 +88,14 @@ export function MapControls({
   onLocate: () => void;
   onSelected: () => void;
   onDrop: (point: ReturnType<MapCommands['center']>, zoom: number) => void;
+  panLimits?: PanDirection[];
 }) {
   const locating = locateStatus === 'requesting';
   const failed = locateStatus === 'error';
   return (
     <nav
       aria-label="Map controls"
-      className="pointer-events-none absolute top-2 left-2 z-10 flex flex-col gap-1.5 [&_button]:pointer-events-auto"
+      className="pointer-events-none absolute inset-x-2 top-2 z-10 flex flex-col items-start gap-1.5 [&_button]:pointer-events-auto"
     >
       <Control
         label="Zoom in"
@@ -90,6 +103,21 @@ export function MapControls({
         action={() => commands?.zoomIn()}
         disabled={!commands || zoom >= MAX_ZOOM}
       />
+      <div
+        role="group"
+        aria-label="Pan map"
+        className="absolute top-0 right-0 grid grid-cols-2 gap-1"
+      >
+        {directions.map(([direction, icon]) => (
+          <Control
+            key={direction}
+            label={'Pan ' + direction}
+            icon={icon}
+            disabled={!commands || panLimits.includes(direction)}
+            action={() => commands?.pan(direction)}
+          />
+        ))}
+      </div>
       <Control
         label="Zoom out"
         icon={Minus}

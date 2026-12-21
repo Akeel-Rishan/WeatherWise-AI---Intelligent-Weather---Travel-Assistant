@@ -21,11 +21,11 @@ export function ContextBar({
         variant="outline"
         size="sm"
         onClick={focusLocationSearch}
-        className="min-h-10 min-w-0 justify-start rounded-full"
+        className="h-auto min-h-11 min-w-0 shrink justify-start rounded-full whitespace-normal"
         title={location?.displayName}
       >
         {flag ? <span aria-hidden="true">{flag}</span> : <MapPin aria-hidden="true" />}
-        <span className="truncate">
+        <span className="min-w-0 text-left wrap-anywhere">
           {location
             ? `Using: ${[location.name, location.country].filter(Boolean).join(', ')}`
             : 'No location selected. Name a place or pick one'}

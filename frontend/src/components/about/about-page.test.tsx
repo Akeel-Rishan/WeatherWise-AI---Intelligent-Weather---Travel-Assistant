@@ -57,6 +57,7 @@ it('renders the About document, ordered headings, named sections, and safe links
     'href',
     PM_ACCELERATOR.linkedinUrl,
   );
+  expect(screen.getByText(PM_ACCELERATOR.description)).toBeVisible();
   expect(screen.getAllByText('Weather data by Open-Meteo.com')).toHaveLength(2);
   expect(screen.getAllByText('© OpenStreetMap contributors')).toHaveLength(2);
   expect(screen.getByRole('link', { name: /CC BY 4.0/ })).toHaveAttribute(

@@ -25,7 +25,7 @@ export function RecordTimestamp({
           type="button"
           className={cn(
             'relative z-10 min-h-10 rounded-sm text-left underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring',
-            highlight && 'motion-safe:animate-[pulse_650ms_ease-out_1]',
+            highlight && 'motion-safe:animate-[pulse_var(--motion-slow)_var(--ease-out)_1]',
           )}
         >
           <time dateTime={instant} suppressHydrationWarning>

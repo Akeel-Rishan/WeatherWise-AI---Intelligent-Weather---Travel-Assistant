@@ -50,6 +50,7 @@ function GoogleWeatherMap({
   onPopupClose,
   onCommands,
   onZoom,
+  onPanLimits,
   apiKey,
   mapId,
 }: WeatherMapProps & { apiKey: string; mapId: string }) {
@@ -141,6 +142,7 @@ function GoogleWeatherMap({
               target={previewTarget ?? target}
               onCommands={ready ? onCommands : undefined}
               onZoom={onZoom}
+              onPanLimits={onPanLimits}
             />
             {selected && selectedPoint && (
               <SelectedMarker point={selectedPoint} name={selected.name} keyboard={!preview} />

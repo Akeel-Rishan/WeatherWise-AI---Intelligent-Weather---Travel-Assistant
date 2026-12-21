@@ -24,6 +24,4 @@ export function mapCamera(point?: MapPoint | null, target: keyof typeof zoomByTa
   return point ? { center: mapCenter(point), zoom: zoomByTarget[target] } : DEFAULT_MAP_VIEW;
 }
 
-export function shouldAnimate(prefersReducedMotion: boolean) {
-  return !prefersReducedMotion;
-}
+export { shouldAnimate } from '@/lib/motion';

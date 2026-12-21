@@ -18,7 +18,7 @@ export function WeatherStatSurface({ className, ...props }: ComponentProps<'arti
   return (
     <article
       className={cn(
-        'relative flex min-w-0 flex-col rounded-2xl border bg-card px-3 pb-3 shadow-xs sm:px-4 sm:pb-4',
+        'motion-reveal relative flex min-w-0 flex-col rounded-2xl border bg-card px-3 pb-3 shadow-xs sm:px-4 sm:pb-4',
         statCardSize,
         className,
       )}
@@ -45,7 +45,7 @@ export function WeatherHeroLayout({
   return (
     <article
       className={cn(
-        'weather-hero relative isolate min-w-0 overflow-hidden rounded-2xl border bg-card px-4 pb-3 shadow-xs sm:px-6 sm:pb-4 lg:px-7',
+        'weather-hero motion-reveal relative isolate min-w-0 overflow-hidden rounded-2xl border bg-card px-4 pb-3 shadow-xs sm:px-6 sm:pb-4 lg:px-7',
         className,
       )}
       {...props}

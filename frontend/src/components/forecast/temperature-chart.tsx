@@ -1,5 +1,7 @@
 'use client';
 
+import { motion } from '@/lib/motion';
+
 import { useId } from 'react';
 import {
   Area,
@@ -144,7 +146,7 @@ export function TemperatureChart({
           fill={`url(#${gradientId})`}
           connectNulls={false}
           isAnimationActive={animate}
-          animationDuration={400}
+          animationDuration={motion.slow}
         />
       ) : (
         <Line
@@ -155,7 +157,7 @@ export function TemperatureChart({
           dot={{ r: 3 }}
           connectNulls={false}
           isAnimationActive={animate}
-          animationDuration={400}
+          animationDuration={motion.slow}
         />
       )}
       <Line
@@ -167,7 +169,7 @@ export function TemperatureChart({
         dot={hourly ? false : { r: 3 }}
         connectNulls={false}
         isAnimationActive={animate}
-        animationDuration={400}
+        animationDuration={motion.slow}
       />
     </ComposedChart>
   );

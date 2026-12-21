@@ -19,7 +19,7 @@ export function ChartSkeleton() {
 
 export function ChartPanelSkeleton() {
   return (
-    <ForecastPanel aria-busy="true" aria-label="Loading chart">
+    <ForecastPanel role="group" aria-busy="true" aria-label="Loading chart">
       <div className={chartControlsClass}>
         <Skeleton className="h-11 w-[9.75rem]" />
         <Skeleton className="h-11 w-[7.5rem]" />

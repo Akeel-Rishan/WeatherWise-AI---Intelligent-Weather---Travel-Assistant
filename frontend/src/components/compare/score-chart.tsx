@@ -1,4 +1,6 @@
 'use client';
+
+import { motion, shouldAnimate } from '@/lib/motion';
 import { useSyncExternalStore } from 'react';
 import {
   Bar,
@@ -25,7 +27,7 @@ export function ScoreChart({ data }: { data: Comparison }) {
     () => true,
     () => false,
   );
-  const reduced = usePrefersReducedMotion();
+  const animate = shouldAnimate(usePrefersReducedMotion());
   const single = data.range.days === 1;
   const trips = data.destinations.map((d) => ({
     name: d.name,
@@ -78,7 +80,12 @@ export function ScoreChart({ data }: { data: Comparison }) {
           </li>
         ))}
       </ul>
-      <div role="img" aria-label={text} className={compareChartHeight + ' min-w-0'}>
+      <div
+        role="img"
+        aria-label={text}
+        data-chart-motion={animate}
+        className={compareChartHeight + ' min-w-0'}
+      >
         {mounted ? (
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart
@@ -123,8 +130,8 @@ export function ScoreChart({ data }: { data: Comparison }) {
                 <Bar
                   dataKey="score"
                   radius={[0, 4, 4, 0]}
-                  isAnimationActive={!reduced}
-                  animationDuration={250}
+                  isAnimationActive={animate}
+                  animationDuration={motion.slow}
                 >
                   {trips.map((d) => (
                     <Cell key={d.index} fill={color(d.index)} />
@@ -138,8 +145,8 @@ export function ScoreChart({ data }: { data: Comparison }) {
                     name={d.name}
                     fill={color(d.index)}
                     radius={[3, 3, 0, 0]}
-                    isAnimationActive={!reduced}
-                    animationDuration={250}
+                    isAnimationActive={animate}
+                    animationDuration={motion.slow}
                   />
                 ))
               )}

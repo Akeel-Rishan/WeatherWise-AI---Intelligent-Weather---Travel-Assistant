@@ -49,7 +49,7 @@ export function Composer({
     }
   }
   return (
-    <footer className="shrink-0 pt-2 pb-[env(safe-area-inset-bottom)]">
+    <footer data-assistant-composer className="shrink-0 pt-2 pb-[env(safe-area-inset-bottom)]">
       <form
         className="rounded-2xl border bg-card p-2 shadow-sm focus-within:border-primary"
         onSubmit={(event) => {
@@ -57,11 +57,18 @@ export function Composer({
           submit();
         }}
       >
+        <label
+          htmlFor="assistant-message-input"
+          className="px-2 text-xs font-medium text-content-muted"
+        >
+          Message the assistant
+        </label>
         <div className="flex items-end gap-2">
           <textarea
+            id="assistant-message-input"
             ref={input}
             rows={1}
-            aria-label="Message the assistant"
+            enterKeyHint="send"
             aria-invalid={over || undefined}
             aria-describedby={over ? 'assistant-length-error' : 'assistant-composer-hint'}
             value={draft}
@@ -74,7 +81,7 @@ export function Composer({
               composing.current = false;
             }}
             placeholder="Ask about weather, packing, or plans…"
-            className="min-h-11 min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-base leading-6 outline-none placeholder:text-content-muted"
+            className="min-h-11 min-w-0 flex-1 resize-none rounded-md bg-transparent px-2 py-2.5 text-base leading-6 placeholder:text-content-muted"
           />
           {busy ? (
             <Button

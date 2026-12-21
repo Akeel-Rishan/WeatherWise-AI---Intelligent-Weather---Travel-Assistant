@@ -29,8 +29,8 @@ export function OfflineBanner({ online: preview }: { online?: boolean } = {}) {
 
   if (online) return null;
   return (
-    <div className="app-canvas px-4 pt-3 md:px-6 xl:px-8">
+    <section aria-label="Connection status" className="app-canvas px-4 pt-3 md:px-6 xl:px-8">
       <ErrorState error={offline} variant="banner" className="mx-auto max-w-7xl" />
-    </div>
+    </section>
   );
 }

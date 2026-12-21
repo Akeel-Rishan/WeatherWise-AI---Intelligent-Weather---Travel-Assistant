@@ -5,17 +5,31 @@ import { useEffect, useRef } from 'react';
 
 import { useMapResize } from '@/hooks/use-map-resize';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
-import { mapCenter, shouldAnimate } from '@/lib/map/camera';
-import { DEFAULT_MAP_VIEW, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
+import { mapCenter } from '@/lib/map/camera';
+import { shouldAnimate } from '@/lib/motion';
+import { DEFAULT_MAP_VIEW, MAP_RESTRICTION, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
 import { normalizePoint, toPinParam } from '@/lib/map/geo';
 
-import type { MapTarget, WeatherMapProps } from './map-types';
+import type { MapTarget, PanDirection, WeatherMapProps } from './map-types';
+
+const panVectors = {
+  north: [0, -1],
+  south: [0, 1],
+  west: [-1, 0],
+  east: [1, 0],
+} as const;
+
+export function panOffset(direction: PanDirection, width: number, height: number) {
+  const [x, y] = panVectors[direction];
+  return [x * Math.round(width * 0.35), y * Math.round(height * 0.35)] as const;
+}
 
 export function MapViewController({
   target,
   onCommands,
   onZoom,
-}: Pick<WeatherMapProps, 'onCommands' | 'onZoom'> & { target?: MapTarget | null }) {
+  onPanLimits,
+}: Pick<WeatherMapProps, 'onCommands' | 'onZoom' | 'onPanLimits'> & { target?: MapTarget | null }) {
   const map = useMap();
   const reducedMotion = usePrefersReducedMotion();
   const movedTo = useRef('');
@@ -26,20 +40,41 @@ export function MapViewController({
     const container = map.getDiv();
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', 'Interactive weather map');
+    container.setAttribute(
+      'aria-description',
+      'Use arrow keys or the pan buttons to move the map.',
+    );
     const readZoom = () => map.getZoom() ?? DEFAULT_MAP_VIEW.zoom;
     const updateZoom = () => onZoom?.(readZoom());
     const listener = map.addListener('zoom_changed', updateZoom);
+    const readLimits = () => {
+      const bounds = map.getBounds?.()?.toJSON();
+      if (!bounds) return [];
+      const edges = MAP_RESTRICTION.latLngBounds;
+      const limits: PanDirection[] = [];
+      if (bounds.north >= edges.north - 0.001) limits.push('north');
+      if (bounds.south <= edges.south + 0.001) limits.push('south');
+      if (bounds.west <= edges.west + 0.001) limits.push('west');
+      if (bounds.east >= edges.east - 0.001) limits.push('east');
+      return limits;
+    };
+    const idle = map.addListener('idle', () => onPanLimits?.(readLimits()));
     onCommands?.({
       zoomIn: () => map.setZoom(Math.min(MAX_ZOOM, Math.floor(readZoom()) + 1)),
       zoomOut: () => map.setZoom(Math.max(MIN_ZOOM, Math.ceil(readZoom()) - 1)),
       center: () => normalizePoint(map.getCenter()?.toJSON() ?? DEFAULT_MAP_VIEW.center),
+      pan: (direction) => {
+        if (!readLimits().includes(direction))
+          map.panBy(...panOffset(direction, container.clientWidth, container.clientHeight));
+      },
     });
     updateZoom();
     return () => {
       listener.remove();
+      idle.remove();
       onCommands?.(null);
     };
-  }, [map, onCommands, onZoom]);
+  }, [map, onCommands, onPanLimits, onZoom]);
 
   useEffect(() => {
     if (!map || !target) return;

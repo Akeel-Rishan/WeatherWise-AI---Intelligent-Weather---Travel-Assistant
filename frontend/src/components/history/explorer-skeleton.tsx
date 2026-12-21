@@ -28,6 +28,7 @@ export function ExplorerSkeleton({
 }) {
   return (
     <section
+      role="group"
       aria-busy="true"
       aria-label="Loading weather history"
       className={resultsStack}

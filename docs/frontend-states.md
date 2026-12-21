@@ -30,3 +30,6 @@ The live region announces “1 record found”, “N records found”, “No rec
 ## Trip plan
 
 `/dev/states` includes the trip empty, loading, offline, forecast failure, stale, travel, indoor, carry-light and overview variants. The overview query starts after the forecast plan succeeds for the same inputs and reserves space independently. The trip stores its inputs in the URL. Only packing ticks and custom checklist labels are stored locally, under `ww-packing-v1`. Its plan key includes the resolved dates, destination coordinates, trip type, activities, preferences, travel days and rules version. It omits the display unit so changing units preserves packing progress.
+## Motion and weather effects
+
+The development playground has a Weather effects section with seven conditions. Expand a condition to see each intensity in playing, paused and static modes. The samples use the shared effect renderer and respect the browser's reduced-motion preference. The stress samples show a long place name, a negative temperature, a long action label, 500-character notes and a 50-message transcript. See [Motion and weather effects](motion.md).

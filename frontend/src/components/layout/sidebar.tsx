@@ -19,8 +19,10 @@ export function Sidebar() {
 
   return (
     <aside
+      data-app-navigation
+      aria-label="Workspace sidebar"
       className={cn(
-        'fixed inset-y-0 left-0 z-30 hidden flex-col overflow-hidden border-r bg-card motion-safe:transition-[width] motion-safe:duration-200 lg:flex',
+        'fixed inset-y-0 left-0 z-30 hidden flex-col overflow-hidden border-r bg-card motion-safe:transition-[width] motion-safe:duration-(--motion-base) lg:flex',
         collapsed ? 'w-[72px]' : 'w-[264px]',
       )}
     >

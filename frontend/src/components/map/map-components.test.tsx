@@ -164,13 +164,14 @@ it('renders the compact error with the usual retry control', async () => {
 
 it('shows accessible controls, clamps zoom actions at the limits and can drop a centered pin', async () => {
   const user = userEvent.setup();
-  const commands = { zoomIn: vi.fn(), zoomOut: vi.fn(), center: () => point };
+  const commands = { zoomIn: vi.fn(), zoomOut: vi.fn(), center: () => point, pan: vi.fn() };
   const onDrop = vi.fn();
   const view = render(
     providers(
       <MapControls
         commands={commands}
         zoom={2}
+        panLimits={['north']}
         locateStatus="requesting"
         hasSelection={false}
         onLocate={vi.fn()}
@@ -190,6 +191,16 @@ it('shows accessible controls, clamps zoom actions at the limits and can drop a 
   );
   await user.click(screen.getByRole('button', { name: 'Drop pin at map center' }));
   expect(onDrop).toHaveBeenCalledWith(point, 2);
+  expect(screen.getByRole('button', { name: 'Pan north' })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
+  await user.click(screen.getByRole('button', { name: 'Pan north' }));
+  expect(commands.pan).not.toHaveBeenCalled();
+  for (const direction of ['south', 'west', 'east']) {
+    await user.click(screen.getByRole('button', { name: 'Pan ' + direction }));
+    expect(commands.pan).toHaveBeenLastCalledWith(direction);
+  }
   view.rerender(
     providers(
       <MapControls

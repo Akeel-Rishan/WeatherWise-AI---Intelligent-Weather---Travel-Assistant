@@ -4,10 +4,12 @@ import type { MapPoint } from '@/lib/map/geo';
 import type { Location } from '@/types/location';
 
 export type MapTarget = { point: MapPoint; zoom: number; revision: number };
+export type PanDirection = 'north' | 'south' | 'west' | 'east';
 export type MapCommands = {
   zoomIn: () => void;
   zoomOut: () => void;
   center: () => MapPoint;
+  pan: (direction: PanDirection) => void;
 };
 export type WeatherMapProps = {
   variant: 'full' | 'preview';
@@ -20,4 +22,5 @@ export type WeatherMapProps = {
   onPopupClose?: (owner: 'pin' | 'user') => void;
   onCommands?: (commands: MapCommands | null) => void;
   onZoom?: (zoom: number) => void;
+  onPanLimits?: (limits: PanDirection[]) => void;
 };

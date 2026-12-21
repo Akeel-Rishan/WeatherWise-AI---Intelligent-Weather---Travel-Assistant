@@ -1,11 +1,10 @@
 @import 'tailwindcss';
+@import '../styles/weather-effects.css';
+@import '../styles/accessibility.css';
 
 @keyframes skeleton-shimmer {
-  from {
-    background-position: 150% 0;
-  }
-  to {
-    background-position: -50% 0;
+  50% {
+    opacity: 0.75;
   }
 }
 
@@ -15,14 +14,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-slot='skeleton'] {
-    background-image: linear-gradient(
-      100deg,
-      transparent 30%,
-      color-mix(in srgb, var(--foreground) 7%, transparent) 50%,
-      transparent 70%
-    );
-    background-size: 250% 100%;
-    animation: skeleton-shimmer 1.7s ease-in-out infinite;
+    animation: skeleton-shimmer var(--motion-ambient) var(--ease-standard) 2;
   }
 }
 
@@ -106,6 +98,13 @@
 
 :root {
   --radius: 0.75rem;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-ambient: 1.7s;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --background: #f8fafc;
   --foreground: #0f172a;
   --card: #ffffff;
@@ -124,13 +123,13 @@
   --destructive-foreground: #ffffff;
   --border: #dce5f0;
   --input: #7c8ea8;
-  --ring: #2563eb;
+  --ring: #1d58d8;
   --overlay: #0f172a80;
   --brand-cyan: #06b6d4;
   --brand-emerald: #10b981;
   --brand-text: #1d4ed8;
   --brand-wordmark-end: #0e7490;
-  --content-muted: #52647c;
+  --content-muted: #40516a;
   --logo-end: #0e7490;
   --success-surface: #ecfdf5;
   --success-text: #116048;
@@ -161,7 +160,7 @@
   --overlay: #02061199;
   --brand-text: #a4c5ff;
   --brand-wordmark-end: #67e8f9;
-  --content-muted: #b3c2d9;
+  --content-muted: #d1daea;
   --success-surface: #12372f;
   --success-text: #93e4c5;
   --danger-surface: #432131;
@@ -191,9 +190,34 @@
   }
 }
 
-:where(a, button, input, [tabindex]):focus-visible {
+html {
+  color-scheme: light;
+  scroll-padding-block: calc(var(--shell-top, 0px) + 0.5rem) calc(var(--shell-bottom, 0px) + 0.5rem);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-block: 0.25rem;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+button,
+[role='button'] {
+  touch-action: manipulation;
 }
 
 [role^='menuitem']:focus-visible {
@@ -280,34 +304,29 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .weather-float {
-    animation: weather-float 5.5s ease-in-out infinite;
-  }
-
-  .weather-reading {
-    animation: weather-reveal 160ms ease-out;
-  }
-
   .weather-hero .weather-reading > span[aria-hidden='true'],
-  .weather-float,
   .weather-stat-value {
-    transition: opacity 160ms ease-out;
+    transition: opacity var(--motion-base) var(--ease-out);
   }
 
   .weather-hero[data-updating='true']::before {
-    animation: weather-progress 1.2s ease-in-out infinite alternate;
+    animation: weather-progress var(--motion-ambient) var(--ease-standard) 2 alternate;
+  }
+
+  .motion-reveal {
+    animation: motion-reveal var(--motion-slow) var(--ease-out) both;
+    animation-delay: calc(clamp(0, var(--i, 0), 8) * 40ms);
   }
 }
 
-@keyframes weather-float {
-  50% {
-    translate: 0 -4px;
-  }
-}
-
-@keyframes weather-reveal {
+@keyframes motion-reveal {
   from {
-    opacity: 0.65;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -335,11 +354,11 @@
   [data-slot='tooltip-content'],
   [data-slot='dropdown-menu-content'],
   [data-slot='dropdown-menu-sub-content'] {
-    transition: opacity 160ms ease-out;
+    transition: opacity var(--motion-base) var(--ease-out);
   }
 
   [data-slot='sheet-content'] {
-    transition: translate 180ms ease-out;
+    transition: translate var(--motion-base) var(--ease-out);
   }
 
   @starting-style {
@@ -367,29 +386,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }
-@keyframes assistant-entry {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes summary-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 :root {
   --compare-1: oklch(0.49 0.16 248);
   --compare-2: oklch(0.47 0.16 309);

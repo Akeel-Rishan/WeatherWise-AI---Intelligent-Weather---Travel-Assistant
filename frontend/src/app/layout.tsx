@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 
@@ -15,6 +15,14 @@ const inter = localFont({
 export const metadata: Metadata = {
   title: { default: 'WeatherWise AI', template: '%s · WeatherWise AI' },
   description: 'Know the Weather. Plan Smarter. Travel Better.',
+};
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

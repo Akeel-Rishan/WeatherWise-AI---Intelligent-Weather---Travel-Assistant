@@ -105,7 +105,8 @@ export const DEVELOPER = {
 
 export const PM_ACCELERATOR = {
   name: 'PM Accelerator',
-  description: '[[FILL: PM Accelerator description]]',
+  description:
+    'Product Manager Accelerator helps aspiring and experienced product managers develop their skills and advance their careers. Its programmes include job-search coaching, mock interviews, résumé reviews, hands-on AI product development, and leadership training.',
   linkedinUrl: 'https://www.linkedin.com/school/pmaccelerator/home/',
   attributionText: 'Source: PM Accelerator on LinkedIn',
 } as const;
@@ -314,6 +315,20 @@ export const TECH_STACK = [
         pkg: 'supertest',
         scope: 'backend',
       },
+      {
+        name: 'Playwright',
+        purpose: 'Browser interaction and responsive layout audits',
+        url: 'https://playwright.dev',
+        pkg: '@playwright/test',
+        scope: 'frontend',
+      },
+      {
+        name: 'axe-core',
+        purpose: 'Automated accessibility checks',
+        url: 'https://www.deque.com/axe/',
+        pkg: '@axe-core/playwright',
+        scope: 'frontend',
+      },
     ],
   },
 ] as const satisfies readonly TechGroup[];
@@ -386,16 +401,21 @@ export const PRIVACY = [
   {
     id: 'browser',
     title: 'Data in this browser',
-    text: 'This browser stores your selected location, recent locations, temperature unit, theme, sidebar layout, and packing checklist progress. It also remembers the saved-record list filters in this tab.',
+    text: 'This browser stores your selected location, recent locations, temperature unit, theme, sidebar layout, weather effects and shortcut preferences, and packing checklist progress. It also remembers the saved-record list filters in this tab.',
   },
   {
     id: 'reset',
     title: 'Clear local data',
-    text: 'Settings → Reset local data restores the temperature unit and sidebar layout defaults. To clear the other browser data, use your browser’s site-data controls. Use Saved records to delete shared history entries.',
+    text: 'Settings → Reset local data restores defaults for the temperature unit, sidebar layout, weather effects and shortcuts. To clear the other browser data, use your browser’s site-data controls. Use Saved records to delete shared history entries.',
   },
 ] as const;
 
 export const LIMITATIONS = [
+  {
+    id: 'accessibility',
+    title: 'Accessibility',
+    text: 'Designed to follow WCAG 2.2 AA guidelines and tested with automated and manual checks; it has not been formally audited. Some third-party map controls have limited accessibility, so the page also provides keyboard-friendly alternatives.',
+  },
   {
     id: 'forecasts',
     title: 'Forecast uncertainty',

@@ -178,6 +178,7 @@ export function PointWeatherSummary({
       ) : (
         <div
           aria-busy="true"
+          role="group"
           aria-label="Loading point weather"
           className={cn('grid gap-2', !skeleton && 'invisible')}
         >

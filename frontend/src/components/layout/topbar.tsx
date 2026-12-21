@@ -8,7 +8,10 @@ import { LocationSearch } from '@/components/location/location-search';
 
 export function Topbar() {
   return (
-    <header className="sticky top-0 z-20 border-b bg-card/95 backdrop-blur-md">
+    <header
+      data-app-header
+      className="sticky top-0 z-20 border-b bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur-md"
+    >
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 px-4 py-3 sm:min-h-[68px] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)_minmax(13rem,1fr)] xl:px-8">
         <div className="flex min-w-0 items-center gap-1 sm:gap-2 lg:hidden">
           <MobileNav />

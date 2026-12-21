@@ -52,7 +52,7 @@ const samples = [
 
 export function AssistantStatePlayground() {
   return (
-    <section className="grid min-w-0 gap-4" aria-labelledby="assistant-states">
+    <section className="grid min-w-0 grid-cols-1 gap-4" aria-labelledby="assistant-states">
       <h2 id="assistant-states" className="text-lg font-semibold">
         AI assistant states
       </h2>

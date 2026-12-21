@@ -1,0 +1,22 @@
+export default {
+  testRunner: 'vitest',
+  vitest: { configFile: 'vitest.mutation.config.ts' },
+  mutate: [
+    'src/modules/weather/lib/{time,units,derive,weather-codes,date-range,historical-stats}.ts',
+    'src/modules/activities/scoring/{score-hour,windows,labels}.ts',
+    'src/modules/destinations/scoring/{trip-score,rank,rows}.ts',
+    'src/modules/travel/{engine/slot-mode,packing/evaluate,packing/quantities,config/packing-rules}.ts',
+    'src/modules/ai/chat/grounding/{extract-claims,verify,ranking-check,pack-check}.ts',
+    'src/modules/ai/chat/fallback/router.ts',
+    'src/lib/cache.ts',
+  ],
+  incremental: true,
+  incrementalFile: '../reports/mutation/incremental.json',
+  concurrency: 2,
+  timeoutMS: 60000,
+  coverageAnalysis: 'perTest',
+  thresholds: { high: 85, low: 70, break: 65 },
+  reporters: ['clear-text', 'progress', 'html', 'json'],
+  htmlReporter: { fileName: '../reports/mutation/mutation.html' },
+  jsonReporter: { fileName: '../reports/mutation/mutation.json' },
+};

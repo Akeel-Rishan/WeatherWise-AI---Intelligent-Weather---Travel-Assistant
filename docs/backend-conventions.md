@@ -173,6 +173,12 @@ API and tools report the same units, times, and condition labels.
 persistence should store its `daily` array in `weatherData` and its `stats` in `stats`.
 Reuse the historical statistics and summary helpers when recomputing an edited record.
 
+## Testing conventions
+
+Keep a unit test beside its implementation or under `backend/test/unit/`. Name HTTP integration tests `*.int.test.ts` and contract tests `*.contract.test.ts`. Write a named regression test for every bug fix. Use `test/helpers/app.ts` to start a real Express app with a loopback provider and keep DB writes under the `DATABASE_URL_TEST` guard. Tests run with the Gemini key unset and a dispatcher that blocks external fetches.
+
+Use the injected clock or `test/helpers/clock.ts` with explicit dates. Use fixed fixtures for expected values and fast-check for properties across many inputs. Keep goldens compact enough for code review, refresh them with the explicit update flag, and check the diff. Review the generated OpenAPI snapshot alongside a route change. [Test strategy](testing/strategy.md)
+
 ## New module checklist
 
 - [ ] Define Zod request and response schemas and derive types from them.

@@ -1,0 +1,14 @@
+{
+  "chat": {
+    "version": "weatherwise-chat-4",
+    "sha256": "e6d3e3a664fd42c8b7dd136f03cba45cbce1095ca11e9d7ab35c1e85089d7864"
+  },
+  "summary": {
+    "version": 2,
+    "sha256": "9dce791c39e1b9554a35243d618e0c4b834c5632ea2f250b73ace15731518a52"
+  },
+  "tripOverview": {
+    "version": "2",
+    "sha256": "4cf378a3ce4250a65a565d036cbeb5a17663d8333e6915143fb848cbbe955444"
+  }
+}

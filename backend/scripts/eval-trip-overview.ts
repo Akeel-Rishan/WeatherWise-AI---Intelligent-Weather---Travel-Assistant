@@ -36,7 +36,17 @@ const service = createTripOverviewService({
   plan,
   ...(values.mock ? { provider: () => mock } : {}),
 });
-const results = [];
+const results: {
+  mode: string;
+  reason: string | null;
+  verified: boolean;
+  latency: number;
+  leak: boolean;
+  unitMismatch: boolean;
+  unlisted: number;
+  weekday: number;
+  words: number;
+}[] = [];
 for (const [name, latitude, longitude, tripType] of places)
   for (const unit of ['celsius', 'fahrenheit']) {
     const input = tripBody.parse({

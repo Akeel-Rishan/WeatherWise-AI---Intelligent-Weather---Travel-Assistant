@@ -284,7 +284,7 @@ it('enforces the SQL date constraint and projects the OpenAPI contract', async (
     ),
   ).rejects.toMatchObject({ code: '23514', constraint: 'saved_weather_records_date_order' });
   const spec = buildOpenApiDocument();
-  expect(Object.keys(spec.paths[history])).toEqual(expect.arrayContaining(['get', 'post']));
+  expect(Object.keys(spec.paths?.[history] ?? {})).toEqual(expect.arrayContaining(['get', 'post']));
 });
 
 it('enforces the cap when two different creates pass the preflight count together', async () => {

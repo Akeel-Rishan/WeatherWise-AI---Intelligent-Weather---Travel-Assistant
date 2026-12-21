@@ -96,9 +96,10 @@ it('preserves upstream timeout classification', async () => {
           ),
       ),
   );
-  const result = expect(fetchArchive(6.93, 79.86, range)).rejects.toMatchObject({
-    code: 'UPSTREAM_TIMEOUT',
-  });
-  await vi.advanceTimersByTimeAsync(env.UPSTREAM_TIMEOUT_MS);
-  await result;
+  await Promise.all([
+    expect(fetchArchive(6.93, 79.86, range)).rejects.toMatchObject({
+      code: 'UPSTREAM_TIMEOUT',
+    }),
+    vi.advanceTimersByTimeAsync(env.UPSTREAM_TIMEOUT_MS),
+  ]);
 });

@@ -66,13 +66,13 @@ describe('WeatherWise API', () => {
     vi.useFakeTimers();
     try {
       queryRaw.mockReturnValue(new Promise(() => {}));
-      const rejected = expect(getReadiness()).rejects.toMatchObject({
-        code: 'SERVICE_UNAVAILABLE',
-        details: { database: 'down' },
-      });
-
-      await vi.advanceTimersByTimeAsync(READINESS_TIMEOUT_MS);
-      await rejected;
+      await Promise.all([
+        expect(getReadiness()).rejects.toMatchObject({
+          code: 'SERVICE_UNAVAILABLE',
+          details: { database: 'down' },
+        }),
+        vi.advanceTimersByTimeAsync(READINESS_TIMEOUT_MS),
+      ]);
     } finally {
       vi.useRealTimers();
     }

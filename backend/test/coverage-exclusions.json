@@ -1,0 +1,6 @@
+{
+  "src/**/*.d.ts": "Ambient declarations contain no executable statements.",
+  "src/generated/**": "Generated Prisma client is outside application code.",
+  "src/index.ts": "Process bootstrap delegates to the Express app.",
+  "src/docs/openapi.ts": "OpenAPI schema registration is checked through the contract project."
+}

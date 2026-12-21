@@ -74,9 +74,10 @@ it('preserves the shared HTTP client timeout envelope', async () => {
     ),
   );
 
-  const rejected = expect(fetchForecast(6.93, 79.86)).rejects.toMatchObject({
-    code: 'UPSTREAM_TIMEOUT',
-  });
-  await vi.advanceTimersByTimeAsync(env.UPSTREAM_TIMEOUT_MS);
-  await rejected;
+  await Promise.all([
+    expect(fetchForecast(6.93, 79.86)).rejects.toMatchObject({
+      code: 'UPSTREAM_TIMEOUT',
+    }),
+    vi.advanceTimersByTimeAsync(env.UPSTREAM_TIMEOUT_MS),
+  ]);
 });

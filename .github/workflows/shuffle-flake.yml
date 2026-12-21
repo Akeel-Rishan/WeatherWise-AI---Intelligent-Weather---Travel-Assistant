@@ -1,0 +1,72 @@
+name: Backend stability
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      mutation:
+        type: boolean
+        default: false
+        description: Run the opt-in mutation smoke
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shuffle-flake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+      NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run db:generate --prefix backend
+      - run: |
+          mkdir -p reports/testing
+          set -o pipefail
+          npm run test:flaky --prefix backend | tee reports/testing/shuffle.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shuffle-results
+          path: |
+            reports/testing/shuffle.log
+            reports/testing/shuffle/
+  mutation:
+    if: github.event_name == 'workflow_dispatch' && inputs.mutation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run db:generate --prefix backend
+      - run: npm run test:mutation --prefix backend -- --mutate 'src/modules/destinations/scoring/trip-score.ts,src/modules/weather/lib/date-range.ts,src/modules/weather/lib/units.ts'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-results
+          path: reports/mutation

@@ -1,0 +1,178 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run lint --prefix backend
+      - run: npm run db:generate --prefix backend
+      - run: npm run typecheck --prefix backend
+      - run: npm run build --prefix backend
+
+  backend-unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        zone: [UTC, Asia/Colombo, America/Los_Angeles, Pacific/Auckland]
+    env:
+      TZ: ${{ matrix.zone }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - if: matrix.zone != 'UTC'
+        run: npm run test:unit --prefix backend
+      - if: matrix.zone == 'UTC'
+        run: npm run test:unit --prefix backend -- --coverage --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=../reports/testing/final/unit.xml
+      - if: always() && matrix.zone == 'UTC'
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-unit-results
+          path: reports/testing/final
+
+  backend-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+      NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run test:integration --prefix backend
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          snapshot=backend/test/contract/openapi.snapshot.json
+          if git cat-file -e "$BASE_SHA:$snapshot"; then
+            git show "$BASE_SHA:$snapshot" > "$RUNNER_TEMP/openapi.base.json"
+            echo "OPENAPI_BASE_SNAPSHOT=$RUNNER_TEMP/openapi.base.json" >> "$GITHUB_ENV"
+          fi
+      - run: npm run test:contract --prefix backend
+      - run: npm run test:drift --prefix backend
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-contract
+          path: |
+            backend/test/contract/openapi.snapshot.json
+            reports/testing/contract/
+
+  backend-coverage-gate:
+    runs-on: ubuntu-latest
+    needs: [backend-unit, backend-integration]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+      NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run test:coverage --prefix backend
+      - if: always()
+        working-directory: backend
+        run: |
+          if test -f ../reports/testing/final/coverage-summary.json; then
+            COVERAGE_SCOPE='The final run merged unit, Postgres integration and contract coverage.' node scripts/coverage-report.mjs final
+            cat ../docs/testing/final-coverage.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-merged-coverage
+          path: reports/testing/final
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix frontend
+      - run: npm run lint --prefix frontend
+      - run: node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.json
+      - run: npm run test --prefix frontend
+      - run: npm run build --prefix frontend
+
+  security-info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - continue-on-error: true
+        run: |
+          for package in backend frontend; do
+            echo "## npm audit · $package" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+            npm audit --prefix "$package" --audit-level=high >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          done
+      - if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/dependency-review-action@v4

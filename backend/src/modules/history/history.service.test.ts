@@ -59,6 +59,8 @@ const stored = {
   endDate: toDateColumn(input.endDate),
   unit: 'CELSIUS',
   ...weatherWrite(historicalExample),
+  stats: historicalExample.stats,
+  weatherData: historicalExample.daily,
   createdAt: new Date('2026-12-19T06:00:00Z'),
   updatedAt: new Date('2026-12-19T06:10:00Z'),
 } satisfies StoredRecord;
@@ -70,7 +72,10 @@ beforeEach(() => {
   api.findRecordId.mockResolvedValue(undefined);
   api.findRecord.mockResolvedValue(stored);
   api.insertRecord.mockResolvedValue(stored);
-  api.writeRecord.mockImplementation(async (row, patch) => ({ ...row, ...patch }));
+  api.writeRecord.mockImplementation(
+    async (row, patch) =>
+      ({ ...row, ...patch }) as Awaited<ReturnType<typeof repository.writeRecord>>,
+  );
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -176,7 +181,10 @@ it.each([
 
 it.each([
   [{ endDate: '2026-12-06' }, { startDate: '2026-12-01', endDate: '2026-12-06', unit: 'celsius' }],
-  [{ unit: 'fahrenheit' }, { startDate: '2026-12-01', endDate: '2026-12-03', unit: 'fahrenheit' }],
+  [
+    { unit: 'fahrenheit' as const },
+    { startDate: '2026-12-01', endDate: '2026-12-03', unit: 'fahrenheit' },
+  ],
   [{ location: { ...location, latitude: 7.123456 } }, { lat: 7.1235, unit: 'celsius' }],
 ])('fetches merged weather when the patch is %j', async (patch, expected) => {
   await updateRecord(id, patch);

@@ -6,6 +6,7 @@ import { mapForecast } from '../src/modules/weather/weather.mapper.js';
 import { openMeteoForecastSchema } from '../src/modules/weather/providers/open-meteo-forecast.provider.js';
 import type { ActivityForecast } from '../src/modules/activities/scoring/score-day.js';
 import type { HourlyForecastItem } from '../src/modules/weather/weather.types.js';
+import { WEATHER_ATTRIBUTION } from '../src/modules/weather/weather.schemas.js';
 
 export const tripInstant = new Date('2026-12-19T03:00:00Z');
 export const forecastFixture = openMeteoForecastSchema.parse(
@@ -78,7 +79,7 @@ export function syntheticForecast(scenario: Scenario, timezone = 'Asia/Colombo')
     hourlyByDate,
     meta: {
       source: 'Open-Meteo',
-      attribution: 'Weather data by Open-Meteo',
+      attribution: WEATHER_ATTRIBUTION,
       fetchedAt: tripInstant.toISOString(),
       cached: false,
       stale: false,

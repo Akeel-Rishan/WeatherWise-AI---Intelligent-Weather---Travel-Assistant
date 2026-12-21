@@ -1,0 +1,4 @@
+{
+  "get /api/docs": "Interactive Swagger HTML entry point",
+  "get /api/docs.json": "Generated OpenAPI discovery document"
+}

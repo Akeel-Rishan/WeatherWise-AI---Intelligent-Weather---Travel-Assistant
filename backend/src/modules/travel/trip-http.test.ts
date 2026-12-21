@@ -111,7 +111,7 @@ it('applies the travel rate limit and provides an explicitly enabled dev inspect
 it('uses one seven-day tool result within budget, and returns the valid range on overflow', async () => {
   const context = {
     unit: 'fahrenheit' as const,
-    locale: 'en',
+    locale: 'en' as const,
     now: () => tripInstant,
     budget: { remaining: 4 },
     defaultLocation: body.destination,

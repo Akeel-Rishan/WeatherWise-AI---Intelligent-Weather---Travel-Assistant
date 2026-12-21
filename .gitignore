@@ -11,3 +11,4 @@ next-env.d.ts
 /backend/src/generated/
 /backend/evals/summary-report-*.json
 /reports/
+/backend/.stryker-tmp/

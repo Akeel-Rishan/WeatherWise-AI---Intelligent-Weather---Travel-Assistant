@@ -1,52 +1,59 @@
 import 'dotenv/config';
 
 import { spawnSync } from 'node:child_process';
+import { testDatabaseUrl } from '../test/helpers/db.js';
 
-function databaseName(connection: string) {
-  try {
-    const url = new URL(connection);
-    if (!['postgres:', 'postgresql:'].includes(url.protocol) || !url.hostname) return '';
-    // pg treats a "database" query parameter as an override of the path.
-    const name = url.searchParams.get('database') ?? decodeURIComponent(url.pathname.slice(1));
-    return name;
-  } catch {
-    return '';
-  }
-}
+const testUrl = testDatabaseUrl(process.env);
+const [mode = 'integration', ...args] = process.argv.slice(2);
+const projects: Record<string, readonly string[]> = {
+  integration: ['integration'],
+  contract: ['contract'],
+  all: ['unit', 'integration', 'contract'],
+  coverage: ['unit', 'integration', 'contract'],
+  shuffle: ['unit', 'integration'],
+  drift: [],
+};
+const selected = projects[mode];
+if (!selected) throw new Error('Unknown backend test mode: ' + mode);
 
-const testUrl = process.env.DATABASE_URL_TEST;
-const testName = testUrl && databaseName(testUrl);
-const regularUrls = [process.env.DATABASE_URL, process.env.DIRECT_URL];
-
-if (process.env.NODE_ENV === 'production')
-  throw new Error('Integration tests cannot run in production.');
-if (!testUrl || !testName)
-  throw new Error('Set DATABASE_URL_TEST to a separate PostgreSQL database.');
-if (
-  regularUrls.some(
-    (regularUrl) => regularUrl === testUrl || (regularUrl && databaseName(regularUrl) === testName),
-  )
-) {
-  throw new Error(
-    'Integration tests require a database separate from DATABASE_URL and DIRECT_URL.',
-  );
-}
-
-const testEnv = {
+const testEnv: NodeJS.ProcessEnv = {
   ...process.env,
   NODE_ENV: 'test',
   DATABASE_URL: testUrl,
   DIRECT_URL: testUrl,
   WEATHERWISE_INTEGRATION_RUN: '1',
   NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)',
+  LLM_PROVIDER: 'mock',
+  COVERAGE_SCOPE: 'The final run merged unit, Postgres integration and contract coverage.',
 };
+delete testEnv.GEMINI_API_KEY;
+const prisma = './node_modules/prisma/build/index.js';
+const command =
+  mode === 'drift'
+    ? [
+        prisma,
+        'migrate',
+        'diff',
+        '--from-config-datasource',
+        '--to-schema',
+        'prisma/schema.prisma',
+        '--exit-code',
+      ]
+    : [
+        './node_modules/vitest/vitest.mjs',
+        'run',
+        ...selected.flatMap((project) => ['--project', project]),
+        ...(mode === 'coverage' ? ['--coverage'] : []),
+        ...args,
+      ];
 
-for (const args of [
-  ['./node_modules/prisma/build/index.js', 'migrate', 'deploy'],
-  ['./node_modules/prisma/build/index.js', 'generate'],
-  ['./node_modules/vitest/vitest.mjs', 'run', '--config', 'vitest.integration.config.ts'],
+for (const parameters of [
+  [prisma, 'migrate', 'deploy'],
+  ...(['drift', 'shuffle'].includes(mode) ? [] : [[prisma, 'generate']]),
+  command,
+  ...(mode === 'coverage' ? [['scripts/coverage-report.mjs', 'final']] : []),
 ]) {
-  const child = spawnSync(process.execPath, args, {
+  const child = spawnSync(process.execPath, parameters, {
     env: testEnv,
     stdio: 'inherit',
     windowsHide: true,

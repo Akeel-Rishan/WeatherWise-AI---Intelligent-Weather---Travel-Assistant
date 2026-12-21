@@ -24,7 +24,7 @@ vi.mock('../weather/providers/open-meteo-archive.provider.js', async (original) 
 }));
 
 const id = 'f512bb89-1433-48fe-a87e-26142fdaf39e';
-const record: StoredRecord = {
+const record = {
   id,
   locationName: 'Colombo',
   admin1: 'Western Province',
@@ -44,7 +44,7 @@ const record: StoredRecord = {
   fetchedAt: new Date('2026-12-19T05:00:00Z'),
   createdAt: new Date('2026-12-19T05:00:00Z'),
   updatedAt: new Date('2026-12-19T05:00:00Z'),
-};
+} satisfies StoredRecord;
 const historyPath = '/api/history/export';
 const savedPath = `/api/history/${id}/export`;
 const explorerPath = '/api/weather/historical/export';

@@ -22,12 +22,13 @@ it('aborts timed-out requests and maps the failure without leaking the URL', asy
   );
   vi.stubGlobal('fetch', fetchMock);
 
-  const rejected = expect(fetchJson(url, { schema, timeoutMs: 20 })).rejects.toMatchObject({
-    code: 'UPSTREAM_TIMEOUT',
-    message: 'The upstream service timed out.',
-  });
-  await vi.advanceTimersByTimeAsync(20);
-  await rejected;
+  await Promise.all([
+    expect(fetchJson(url, { schema, timeoutMs: 20 })).rejects.toMatchObject({
+      code: 'UPSTREAM_TIMEOUT',
+      message: 'The upstream service timed out.',
+    }),
+    vi.advanceTimersByTimeAsync(20),
+  ]);
   expect(fetchMock).toHaveBeenCalledOnce();
 });
 
@@ -46,11 +47,12 @@ it.each([500, 429])(
     };
     vi.stubGlobal('fetch', fetchMock);
 
-    const success = expect(
-      fetchJson(url, { schema, schedule, userAgent: 'WeatherWiseAI/1.0' }),
-    ).resolves.toEqual({ ok: true });
-    await vi.runAllTimersAsync();
-    await success;
+    await Promise.all([
+      expect(fetchJson(url, { schema, schedule, userAgent: 'WeatherWiseAI/1.0' })).resolves.toEqual(
+        { ok: true },
+      ),
+      vi.runAllTimersAsync(),
+    ]);
     expect(scheduled).toHaveBeenCalledTimes(2);
     expect(new Headers(fetchMock.mock.calls[1][1]?.headers).get('User-Agent')).toBe(
       'WeatherWiseAI/1.0',

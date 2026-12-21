@@ -24,10 +24,13 @@ const fixture = (name: string): unknown =>
 const app = createApp();
 const path = '/api/weather/historical';
 const valid = { lat: '6.9271', lon: '79.8612', startDate: '2026-12-01', endDate: '2026-12-10' };
+let nextTestTime = Date.parse('2026-12-19T05:00:00Z');
 
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'] });
-  vi.setSystemTime(new Date('2026-12-19T05:00:00Z'));
+  // The historical router shares its limiter across app instances in this process.
+  vi.setSystemTime(nextTestTime);
+  nextTestTime += 120_002;
   await historicalCache.clear();
   vi.mocked(fetchArchive)
     .mockReset()

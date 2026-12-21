@@ -439,7 +439,7 @@ it('keeps the comparison dates and other destinations after choosing an ambiguou
     displayName: tagged('Springfield, Missouri, United States'),
   };
   const execute = vi
-    .fn(async () => compareReading)
+    .fn(async (): Promise<ToolResult> => compareReading)
     .mockResolvedValueOnce(
       fail('NEEDS_CLARIFICATION', 'Multiple places match.', {
         ambiguousFor: 'Springfield',

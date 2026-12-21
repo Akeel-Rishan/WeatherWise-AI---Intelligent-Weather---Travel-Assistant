@@ -137,26 +137,27 @@ it('caps rain effects monotonically for all types and preference variants', () =
         expect(levels.every((level, i) => !i || level <= levels[i - 1])).toBe(true);
       }
 });
-it('uses metric values for packing, pressure, modes and quantities and respects the matrix properties', async () => {
-  for (const scenario of tripScenarios) {
-    const planner = service(scenario);
-    const c = await planner.getTripPlan(base);
-    const f = await planner.getTripPlan({ ...base, unit: 'fahrenheit' });
-    const slots = (plan: typeof c) =>
-      plan.days.map((day) => Object.values(day.slots).map((slot) => [slot.mode, slot.score]));
-    expect(slots(c)).toEqual(slots(f));
-    expect(c.packing.groups.flatMap((g) => g.items.map((i) => i.id))).toEqual(
-      f.packing.groups.flatMap((g) => g.items.map((i) => i.id)),
-    );
-    expect(await planner.getTripPlan(base)).toEqual(c);
-    expect(tripResponse.safeParse(c).success).toBe(true);
-    if (scenario === 'stormy_windy')
-      expect(
-        slots(c)
-          .flat()
-          .every(([mode]) => mode === 'indoor'),
-      ).toBe(true);
-  }
+it.each(tripScenarios)('keeps %s slot scores and packing stable across units', async (scenario) => {
+  const planner = service(scenario);
+  const c = await planner.getTripPlan(base);
+  const f = await planner.getTripPlan({ ...base, unit: 'fahrenheit' });
+  const slots = (plan: typeof c) =>
+    plan.days.map((day) => Object.values(day.slots).map((slot) => [slot.mode, slot.score]));
+  expect(slots(c)).toEqual(slots(f));
+  expect(c.packing.groups.flatMap((g) => g.items.map((i) => i.id))).toEqual(
+    f.packing.groups.flatMap((g) => g.items.map((i) => i.id)),
+  );
+  expect(await planner.getTripPlan(base)).toEqual(c);
+  expect(tripResponse.safeParse(c).success).toBe(true);
+  if (scenario === 'stormy_windy')
+    expect(
+      slots(c)
+        .flat()
+        .every(([mode]) => mode === 'indoor'),
+    ).toBe(true);
+});
+
+it('selects packing essentials for cool, beach, mild, business and light trips', async () => {
   const cool = await service('cool_rainy_hills').getTripPlan(base);
   expect(essentials(cool)).toEqual(
     expect.arrayContaining(['Warm jacket', 'Compact umbrella', 'Rain jacket or poncho']),

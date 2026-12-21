@@ -32,6 +32,29 @@ Run `npm run db:down` to stop the local container while retaining its volume.
 Run `npm run lint`, `npm test`, `npm run build`, or `npm run format` from the root to run
 the corresponding task in both projects.
 
+## Testing
+
+From the repository root, use the Node version in `.nvmrc`.
+
+```powershell
+npm ci --prefix backend
+npm ci --prefix frontend
+npm run verify
+
+npm run db:test:up
+$env:DATABASE_URL_TEST = 'postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test'
+npm run test:integration --prefix backend
+npm run test:contract --prefix backend
+npm run test:coverage --prefix backend
+npm run db:test:down
+```
+
+In Bash, use `export DATABASE_URL_TEST='postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test'`. Integration tests apply migrations and clear saved records in this disposable database. Reserve port 5433 for Compose or provide a separate PostgreSQL test database whose name contains `test`. Run the database-backed commands one at a time. The test suite uses local weather fixtures and runs without a Gemini key.
+
+Set `UPDATE_GOLDEN=1` and rerun `npm run test:unit --prefix backend -- deterministic-goldens` after reviewing an intentional output change. Prompt edits require a version bump. Set `UPDATE_OPENAPI_SNAPSHOT=1` and run `npm run test:contract --prefix backend` for OpenAPI changes. Inspect the resulting diff and record breaking changes in [the API changelog](docs/api-changelog.md). Update the committed provider captures with trimmed responses and record their dates in [the fixture guide](backend/test/fixtures/README.md).
+
+For the timezone, shuffle, mutation and performance commands, see [the test strategy](docs/testing/strategy.md) and [CI guide](docs/ci.md).
+
 ## Folders
 
 - `frontend/` holds the Next.js App Router status page and client setup.

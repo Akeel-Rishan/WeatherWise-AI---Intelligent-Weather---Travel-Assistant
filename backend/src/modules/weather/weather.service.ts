@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { z } from 'zod';
 
 import { env } from '../../config/env.js';
@@ -61,7 +62,7 @@ async function withForecast<T>(
         const startedAt = performance.now();
         try {
           const raw = await fetchForecast(lat, lon);
-          const fetchedAt = new Date().toISOString();
+          const fetchedAt = currentTime().toISOString();
           const { forecast, misaligned } = mapForecast(raw);
           if (misaligned.length) {
             logger.warn({ series: misaligned }, 'Forecast columns have different lengths');
@@ -116,7 +117,7 @@ export function getLocalClock(
 export async function getLocalClock(
   lat: number,
   lon: number,
-  now: () => Date = () => new Date(),
+  now: () => Date = currentTime,
   options?: { cachedOnly: true },
 ) {
   if (options?.cachedOnly) {

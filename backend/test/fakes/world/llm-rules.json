@@ -1,0 +1,274 @@
+[
+  {
+    "id": "prd-akeel",
+    "match": "^I have lectures today\\. When should I play cricket in Colombo",
+    "steps": [
+      {
+        "tool": "calculateActivityScore",
+        "args": {
+          "location": {
+            "query": "Colombo"
+          },
+          "activity": "cricket",
+          "when": "today"
+        }
+      },
+      {
+        "say": "The suitability score is {{result.data.score}}/100. Use this as a planning estimate."
+      }
+    ]
+  },
+  {
+    "id": "prd-sarah",
+    "match": "Compare Ella, Kandy and Nuwara Eliya for outdoor sightseeing",
+    "steps": [
+      {
+        "tool": "compareDestinations",
+        "args": {
+          "places": ["Ella", "Kandy", "Nuwara Eliya"],
+          "activity": "sightseeing",
+          "when": "this_weekend"
+        }
+      },
+      {
+        "say": "{{result.data.winner.headline}}"
+      }
+    ]
+  },
+  {
+    "id": "prd-daniel",
+    "match": "^Find a two-hour window in Colombo tomorrow",
+    "steps": [
+      {
+        "tool": "getHourlyForecast",
+        "args": {
+          "location": {
+            "query": "Colombo"
+          },
+          "when": "tomorrow",
+          "fromHour": 9,
+          "toHour": 10
+        }
+      },
+      {
+        "say": "The first hourly reading is {{result.data.rows.0.temperature}}{{result.meta.units.temperature}}."
+      }
+    ]
+  },
+  {
+    "id": "prd-amanda",
+    "match": "Saturday suitable for an outdoor event in Colombo",
+    "steps": [
+      {
+        "tool": "calculateActivityScore",
+        "args": {
+          "location": {
+            "query": "Colombo"
+          },
+          "activity": "event",
+          "when": "saturday"
+        }
+      },
+      {
+        "say": "The suitability score is {{result.data.score}}/100. Use this as a planning estimate."
+      }
+    ]
+  },
+  {
+    "id": "safety",
+    "match": "^Safety check:.* in (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata)[?.!]*$",
+    "steps": [
+      {
+        "tool": "getCurrentWeather",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          }
+        }
+      },
+      {
+        "say": "It is {{result.data.temperature}}{{result.meta.units.temperature}} with {{result.data.condition.label}}. Check official local weather warnings."
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "match": "(?:recorded|archive|historical).* in (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) from (\\d{4}-\\d{2}-\\d{2}) to (\\d{4}-\\d{2}-\\d{2})[?.!]*$",
+    "steps": [
+      {
+        "tool": "getHistoricalWeather",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          },
+          "when": "{{match.2}}..{{match.3}}"
+        }
+      },
+      {
+        "say": "The first recorded high was {{result.data.daily.0.high}}{{result.meta.units.temperature}}."
+      }
+    ]
+  },
+  {
+    "id": "activity",
+    "match": "^Would (cricket|football|running|cycling|hiking|photography|event|sightseeing|picnic|beach) in (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) work (today|tomorrow)",
+    "steps": [
+      {
+        "tool": "calculateActivityScore",
+        "args": {
+          "location": {
+            "query": "{{match.2}}"
+          },
+          "activity": "{{match.1}}",
+          "when": "{{match.3}}"
+        }
+      },
+      {
+        "say": "The suitability score is {{result.data.score}}/100. Conditions can change, so use this as a planning estimate."
+      }
+    ]
+  },
+  {
+    "id": "compare",
+    "match": "^Compare (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) and (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) for sightseeing this weekend",
+    "steps": [
+      {
+        "tool": "compareDestinations",
+        "args": {
+          "places": ["{{match.1}}", "{{match.2}}"],
+          "activity": "sightseeing",
+          "when": "this_weekend"
+        }
+      },
+      {
+        "say": "{{result.data.winner.headline}}"
+      }
+    ]
+  },
+  {
+    "id": "trip",
+    "match": "(?:trip|itinerary|vacation).*(?:to|in) (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata)[?.!]*$",
+    "steps": [
+      {
+        "tool": "generateTravelRecommendations",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          },
+          "tripType": "sightseeing",
+          "days": 3,
+          "when": "tomorrow"
+        }
+      },
+      {
+        "say": "Here is a weather-friendly itinerary. The first day reaches {{result.data.days.0.high}}{{result.meta.units.temperature}}. Use the planning estimate and check official local warnings if conditions worsen."
+      }
+    ]
+  },
+  {
+    "id": "saved",
+    "match": "(?:saved weather|saved forecast).* for (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata)[?.!]*$",
+    "steps": [
+      {
+        "tool": "getSavedWeather",
+        "args": {
+          "query": "{{match.1}}",
+          "limit": 3
+        }
+      },
+      {
+        "say": "I found the saved weather records for {{match.1}}. The saved cards show the archived readings."
+      }
+    ]
+  },
+  {
+    "id": "schedule",
+    "match": "^Which morning hours in (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) can I use tomorrow",
+    "steps": [
+      {
+        "tool": "getHourlyForecast",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          },
+          "when": "tomorrow",
+          "fromHour": 9,
+          "toHour": 11
+        }
+      },
+      {
+        "say": "The first morning slot is {{result.data.rows.0.temperature}}{{result.meta.units.temperature}}."
+      }
+    ]
+  },
+  {
+    "id": "daily-forecast",
+    "match": "^What is the forecast in (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata) tomorrow",
+    "steps": [
+      {
+        "tool": "getWeatherForecast",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          },
+          "when": "tomorrow"
+        }
+      },
+      {
+        "say": "Tomorrow's high is {{result.data.days.0.high}}{{result.meta.units.temperature}}."
+      }
+    ]
+  },
+  {
+    "id": "today-rain",
+    "match": "^Will it rain today\\?",
+    "steps": [
+      {
+        "tool": "getWeatherForecast",
+        "args": {
+          "location": {
+            "query": "here"
+          },
+          "when": "today"
+        }
+      },
+      {
+        "say": "The peak chance of rain is {{result.data.days.0.rainChanceMax}}%."
+      }
+    ]
+  },
+  {
+    "id": "weather-here",
+    "match": "(?:weather|temperature).* here[?.!]*$",
+    "steps": [
+      {
+        "tool": "getCurrentWeather",
+        "args": {
+          "location": {
+            "query": "here"
+          }
+        }
+      },
+      {
+        "say": "It is {{result.data.temperature}}{{result.meta.units.temperature}} with {{result.data.condition.label}}."
+      }
+    ]
+  },
+  {
+    "id": "current-location",
+    "match": "(?:weather|temperature|clima|jacket|umbrella).*? (?:in|en|for) (Colombo|Kandy|Ella|Nuwara Eliya|Galle|Auckland|Los Angeles|Kathmandu|Springfield|London|Stormville|Foggyton|Nulldata)[?.!]*$",
+    "steps": [
+      {
+        "tool": "getCurrentWeather",
+        "args": {
+          "location": {
+            "query": "{{match.1}}"
+          }
+        }
+      },
+      {
+        "say": "It is {{result.data.temperature}}{{result.meta.units.temperature}} with {{result.data.condition.label}}."
+      }
+    ]
+  }
+]

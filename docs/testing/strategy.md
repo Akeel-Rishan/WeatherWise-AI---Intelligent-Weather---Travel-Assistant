@@ -1,5 +1,7 @@
 # Backend testing strategy
 
+The production-browser tier tests user journeys across desktop and mobile using the local weather world and real HTTP. The formal AI tier scores chat replies against independent reference measurements. [Browser setup](e2e.md) · [AI methodology](../evals/methodology.md)
+
 Every production bug fix gets a regression test that names the behavior and fails before the fix.
 
 | Project or technique | Boundary                                                                                                                                              | Location                                                                                          |

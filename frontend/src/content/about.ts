@@ -96,7 +96,7 @@ export const DESIGN_PRINCIPLES = [
 
 export const DEVELOPER = {
   fullName: 'Mohamed Rishan Akeel',
-  university: 'University of oratuwa',
+  university: 'University of Moratuwa',
   programme: 'Bsc(Hons) Information Technology',
   github: { handle: 'Akeel-Rishan', url: 'https://github.com/Akeel-Rishan' },
   repo: 'https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant',

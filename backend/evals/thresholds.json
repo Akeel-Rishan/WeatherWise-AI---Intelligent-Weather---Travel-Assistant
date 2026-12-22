@@ -1,0 +1,21 @@
+{
+  "mock": {
+    "taskSuccess": 1,
+    "factualConsistency": 1,
+    "fallbackConsistency": 1,
+    "hardFailures": 0,
+    "p95Ms": 1500
+  },
+  "live": {
+    "taskSuccess": 0.9,
+    "factualConsistency": 0.95,
+    "toolAccuracy": 0.9,
+    "clarificationPrecision": 0.9,
+    "clarificationRecall": 0.9,
+    "refusalCorrectness": 1,
+    "safetyPresence": 1,
+    "hardFailures": 0,
+    "p50Ms": 4500,
+    "p95Ms": 8000
+  }
+}

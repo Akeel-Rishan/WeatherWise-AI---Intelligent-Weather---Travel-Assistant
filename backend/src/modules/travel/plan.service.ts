@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { env } from '../../config/env.js';
 import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
@@ -23,7 +24,7 @@ import { alternativesFor } from './advice/alternatives.js';
 
 export function createTripService({
   weather = getWeekHourly,
-  clock = () => new Date(),
+  clock = currentTime,
   maxDays = env.TRIP_MAX_DAYS,
   maxActivities = env.TRIP_MAX_ACTIVITIES,
 } = {}) {

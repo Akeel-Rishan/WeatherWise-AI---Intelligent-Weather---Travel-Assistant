@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { env } from '../../config/env.js';
 import { logger } from '../../utils/logger.js';
 import { AppError } from '../../utils/AppError.js';
@@ -77,7 +78,7 @@ const temporaryErrors = ['UPSTREAM_ERROR', 'UPSTREAM_TIMEOUT', 'SERVICE_UNAVAILA
 const unavailable = { code: 'UPSTREAM_ERROR', message: 'Weather data unavailable.' };
 export function createComparisonService({
   weather = getWeekHourly,
-  clock = () => new Date(),
+  clock = currentTime,
   concurrency = env.COMPARE_UPSTREAM_CONCURRENCY,
   maxDestinations = env.COMPARE_MAX_DESTINATIONS,
   tieMargin = env.COMPARE_TIE_MARGIN,

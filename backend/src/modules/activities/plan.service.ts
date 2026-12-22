@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { AppError } from '../../utils/AppError.js';
 import { logger } from '../../utils/logger.js';
 import { addDays, daysBetweenInclusive } from '../weather/lib/time.js';
@@ -36,10 +37,7 @@ function localClock(now: Date, offset: number) {
   return { localDate: local.slice(0, 10), localTime: local.slice(11, 16) };
 }
 
-export function createActivityPlanService({
-  weather = getWeekHourly,
-  clock = () => new Date(),
-} = {}) {
+export function createActivityPlanService({ weather = getWeekHourly, clock = currentTime } = {}) {
   async function load(input: ActivityInput, operation: string) {
     const started = performance.now();
     const bundle = await weather(input);

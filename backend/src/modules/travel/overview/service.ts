@@ -1,3 +1,4 @@
+import { currentTime } from '../../../lib/clock.js';
 import { createHash } from 'node:crypto';
 import { env } from '../../../config/env.js';
 import { LruTtlCache } from '../../../lib/cache.js';
@@ -17,7 +18,7 @@ export function createTripOverviewService({
   plan = getTripPlan,
   provider = getLlmProvider,
   config = env,
-  clock = () => new Date(),
+  clock = currentTime,
 } = {}) {
   const cache = new LruTtlCache<TripOverview>(1024);
   const budget = createSummaryBudget(config.AI_TRIP_OVERVIEW_MAX_GENERATIONS_PER_HOUR, Date.now);

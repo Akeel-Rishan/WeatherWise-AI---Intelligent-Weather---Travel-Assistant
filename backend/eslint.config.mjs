@@ -6,7 +6,7 @@ import vitest from '@vitest/eslint-plugin';
 export default defineConfig([
   globalIgnores(['dist/**', 'coverage/**', 'src/generated/**', '.stryker-tmp/**']),
   {
-    files: ['src/**/*.ts', 'scripts/**/*.ts', 'test/**/*.ts', '*.config.ts'],
+    files: ['src/**/*.ts', 'scripts/**/*.ts', 'test/**/*.ts', 'evals/**/*.ts', '*.config.ts'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
   },
   {

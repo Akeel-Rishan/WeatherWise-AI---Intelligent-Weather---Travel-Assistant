@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { env } from '../../config/env.js';
 import { type Cache, type CacheStatus, LruTtlCache } from '../../lib/cache.js';
 import { formatValidationIssues } from '../../middleware/validate.js';
@@ -47,7 +48,7 @@ export async function getHistorical(
   const {
     forceRefresh = false,
     staleIfError = true,
-    now = () => new Date(),
+    now = currentTime,
   } = typeof options === 'function' ? { now: options } : options;
   const requestedAt = now();
   const utcToday = requestedAt.toISOString().slice(0, 10);

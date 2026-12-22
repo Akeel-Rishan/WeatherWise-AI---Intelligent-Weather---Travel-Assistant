@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import type { Location } from '../../locations/locations.types.js';
 import type { ToolContext } from '../tools/types.js';
-import { chooseLocation, resolveLocationRef } from './location-ref.js';
+import { chooseLocation, resolveLocationRef, summarizeLocation } from './location-ref.js';
 import { sanitizeUntrustedText } from './sanitize.js';
 
 const ctx: ToolContext = {
@@ -33,6 +33,26 @@ const place = (
 });
 const ontario = place('London', 'Ontario', 'Canada', 'CA', 1_000);
 const london = place('London', 'England', 'United Kingdom', 'GB', 5_000);
+
+it('preserves the confirmed region on weather results for the chosen coordinates', async () => {
+  const search = vi.fn<typeof import('../../locations/locations.service.js').searchLocations>();
+  const locationChoice = summarizeLocation(ontario);
+  await expect(
+    resolveLocationRef(
+      { latitude: 1, longitude: 2, name: 'London' },
+      { ...ctx, locationChoice },
+      search,
+    ),
+  ).resolves.toMatchObject({ location: locationChoice });
+  await expect(
+    resolveLocationRef(
+      { latitude: 3, longitude: 2, name: 'Elsewhere' },
+      { ...ctx, locationChoice },
+      search,
+    ),
+  ).resolves.toMatchObject({ location: { latitude: 3, admin1: null } });
+  expect(search).not.toHaveBeenCalled();
+});
 
 it('applies region, context, preferred and population tie-breakers in order', () => {
   expect(chooseLocation([london], '')).toMatchObject({ resolvedBy: 'single-match' });

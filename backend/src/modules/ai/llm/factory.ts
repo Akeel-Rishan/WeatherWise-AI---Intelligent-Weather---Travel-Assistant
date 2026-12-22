@@ -2,6 +2,7 @@ import { env } from '../../../config/env.js';
 import { llmUnavailable } from './errors.js';
 import { createGeminiProvider } from './gemini.provider.js';
 import { createDemoProvider } from './mock.provider.js';
+import { scriptedMockFromEnv } from './scripted-mock.js';
 import type { LlmProvider } from './types.js';
 
 export function makeLlmProvider(
@@ -17,7 +18,7 @@ export function makeLlmProvider(
     | 'LLM_DEBUG_LOG'
   >,
 ): LlmProvider {
-  if (config.LLM_PROVIDER === 'mock') return createDemoProvider();
+  if (config.LLM_PROVIDER === 'mock') return scriptedMockFromEnv() ?? createDemoProvider();
   if (!config.GEMINI_API_KEY || !config.LLM_MODEL)
     return {
       name: 'unconfigured',

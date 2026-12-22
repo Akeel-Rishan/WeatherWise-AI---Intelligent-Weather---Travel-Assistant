@@ -8,6 +8,7 @@ type WeatherAdvice = {
   low?: number | null;
   uvMax?: number | null;
   gustMax?: number | null;
+  fog?: boolean;
   unit: 'celsius' | 'fahrenheit';
 };
 export const adviceCopy = {
@@ -32,6 +33,8 @@ export function buildAdviceItems(input: WeatherAdvice): AdviceItem[] {
       'safety',
       'Be careful outdoors and check official local weather warnings for strong gusts.',
     );
+  else if (input.fog)
+    add('safety', 'Check official local weather warnings and road conditions for fog.');
   if ((input.rainChanceMax ?? 0) >= g.rainChance || (input.rainTotalMm ?? 0) >= g.rainMm)
     add('umbrella', 'Carry an umbrella or rain jacket.');
   if ((input.rainChanceMax ?? 0) >= g.indoorChance)

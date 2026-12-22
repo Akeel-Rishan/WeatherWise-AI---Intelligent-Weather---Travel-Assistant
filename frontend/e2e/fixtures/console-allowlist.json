@@ -1,0 +1,6 @@
+[
+  {
+    "pattern": "^The resource http://(?:localhost|127\\.0\\.0\\.1):[0-9]+/_next/static/chunks/[^ ]+\\.css was preloaded using link preload but not used",
+    "reason": "The production Next build preloads CSS for conditional client components. Chromium reports unused preloads after the load event."
+  }
+]

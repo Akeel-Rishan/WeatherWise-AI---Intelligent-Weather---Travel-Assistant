@@ -148,9 +148,14 @@ export async function resolveLocationRef(
   preferredCountry?: string,
 ): Promise<LocationResolution> {
   if (ref.latitude !== undefined && ref.longitude !== undefined) {
+    const choice = ctx.locationChoice;
+    const confirmed =
+      choice &&
+      roundCoordinate(ref.latitude, 4) === choice.latitude &&
+      roundCoordinate(ref.longitude, 4) === choice.longitude;
     return {
       status: 'resolved',
-      location: coordinatePlace(ref.latitude, ref.longitude, ref.name),
+      location: confirmed ? choice : coordinatePlace(ref.latitude, ref.longitude, ref.name),
       resolvedBy: 'coordinates',
       alternatives: [],
       sources: [],

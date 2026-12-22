@@ -176,3 +176,86 @@ jobs:
       - if: github.event_name == 'pull_request'
         continue-on-error: true
         uses: actions/dependency-review-action@v4
+
+  e2e-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+      - run: node frontend/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - run: npm run build --prefix backend
+      - run: npm run test:e2e:smoke
+      - run: npm run e2e:traceability
+      - if: always()
+        run: node frontend/e2e/scripts/ci-summary.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-smoke
+          path: |
+            reports/e2e/
+            docs/testing/e2e-traceability.md
+
+  ai-eval-deterministic:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm run eval:ai:det -- --report-dir reports/ai-eval
+      - if: always()
+        run: |
+          if test -f reports/ai-eval/report.md; then
+            sed '/^## Latency distribution/,$d' reports/ai-eval/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-deterministic
+          path: reports/ai-eval/

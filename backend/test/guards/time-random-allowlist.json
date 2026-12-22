@@ -7,31 +7,15 @@
     "count": 1,
     "reason": "Reads the wall clock at a request, platform or formatting boundary."
   },
-  "src/modules/activities/plan.service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
   "src/modules/ai/ai.controller.ts": {
     "count": 1,
     "reason": "Reads the wall clock at a request, platform or formatting boundary."
-  },
-  "src/modules/ai/chat/chat.service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
   },
   "src/modules/ai/llm/errors.ts": {
     "count": 1,
     "reason": "Reads the wall clock at a request, platform or formatting boundary."
   },
   "src/modules/ai/llm/gemini.provider.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
-  "src/modules/ai/summary/summary.service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
-  "src/modules/destinations/compare.service.ts": {
     "count": 1,
     "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
   },
@@ -46,29 +30,5 @@
   "src/modules/history/history.repository.ts": {
     "count": 1,
     "reason": "Reads the wall clock at a request, platform or formatting boundary."
-  },
-  "src/modules/history/history.schemas.ts": {
-    "count": 1,
-    "reason": "Reads the wall clock at a request, platform or formatting boundary."
-  },
-  "src/modules/travel/overview/service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
-  "src/modules/travel/plan.service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
-  "src/modules/weather/historical.schemas.ts": {
-    "count": 1,
-    "reason": "Reads the wall clock at a request, platform or formatting boundary."
-  },
-  "src/modules/weather/historical.service.ts": {
-    "count": 1,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
-  },
-  "src/modules/weather/weather.service.ts": {
-    "count": 2,
-    "reason": "Supplies or consumes the default clock for request processing and provider timestamps."
   }
 }

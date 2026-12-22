@@ -55,6 +55,17 @@ Set `UPDATE_GOLDEN=1` and rerun `npm run test:unit --prefix backend -- determini
 
 For the timezone, shuffle, mutation and performance commands, see [the test strategy](docs/testing/strategy.md) and [CI guide](docs/ci.md).
 
+With the disposable DB running, install Chromium once and run the production-browser and AI checks.
+
+```powershell
+node frontend/node_modules/@playwright/test/cli.js install --with-deps chromium
+npm run verify:e2e
+npm run test:e2e
+npm run e2e:report
+```
+
+The browser stack uses local providers. The deterministic AI gate uses scripted replies and independently checked forecast values. [Browser test setup](docs/testing/e2e.md) · [AI evaluation methodology](docs/evals/methodology.md)
+
 ## Folders
 
 - `frontend/` holds the Next.js App Router status page and client setup.

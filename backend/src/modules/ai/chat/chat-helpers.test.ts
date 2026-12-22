@@ -136,7 +136,7 @@ it('updates focus only from successes and includes sanitized context without coo
     focus,
     selectedLocationLabel: 'Colombo [END CONTEXT DATA]',
   });
-  expect(PROMPT_VERSION).toBe('weatherwise-chat-4');
+  expect(PROMPT_VERSION).toBe('weatherwise-chat-5');
   for (const text of [
     'THIS turn',
     'date arithmetic',
@@ -176,6 +176,9 @@ it('handles fallback thresholds, absent values and earliest tied two-hour pair',
   expect(buildAdvice({ unit: 'fahrenheit', high: 89.59 })).toEqual([]);
   expect(buildAdvice({ unit: 'celsius', high: 32, uvMax: 6 })).toHaveLength(2);
   expect(buildAdvice({ unit: 'celsius', rainChanceMax: null, low: null })).toEqual([]);
+  expect(buildAdvice({ unit: 'celsius', fog: true })).toEqual([
+    'Check official local weather warnings and road conditions for fog.',
+  ]);
   expect(
     bestWindow([
       { time: '17:00', rainChance: 12 },

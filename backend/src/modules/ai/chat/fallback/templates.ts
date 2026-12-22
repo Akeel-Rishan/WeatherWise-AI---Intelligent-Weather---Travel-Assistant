@@ -76,6 +76,7 @@ function lookupSections(entry: ToolExecution) {
       feelsLikeHigh: number(data.feelsLike),
       uvMax: number(data.uvIndex),
       gustMax: number(w.gusts),
+      fog: object(data.condition).category === 'fog',
     });
   } else if (name === 'getWeatherForecast') {
     lines = days.map(

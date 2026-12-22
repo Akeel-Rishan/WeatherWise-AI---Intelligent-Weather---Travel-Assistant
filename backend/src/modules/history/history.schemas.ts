@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { z } from 'zod';
 
 import { env } from '../../config/env.js';
@@ -55,7 +56,7 @@ export function savedDateIssues(range: { startDate: string; endDate: string }) {
   return validateDateRange(range, {
     minDate: env.HISTORICAL_MIN_DATE,
     maxDays: env.HISTORICAL_MAX_RANGE_DAYS,
-    utcToday: new Date().toISOString().slice(0, 10),
+    utcToday: currentTime().toISOString().slice(0, 10),
   });
 }
 

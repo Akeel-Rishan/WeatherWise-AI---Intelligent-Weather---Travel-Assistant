@@ -8,17 +8,21 @@ import { Sidebar } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
 import { RouteFocus } from '@/components/layout/route-focus';
 import { useShellInsets } from '@/hooks/use-shell-insets';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/stores/ui-store';
+import { useLocationStore } from '@/stores/location-store';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const isAssistant = usePathname() === '/assistant';
+  const hydrated = useHydrated(useLocationStore.persist);
   useShellInsets(isAssistant);
 
   return (
     <div
       data-app-shell
+      data-hydrated={hydrated || undefined}
       data-assistant-shell={isAssistant || undefined}
       className={cn(
         'flex flex-col motion-safe:transition-[padding-left] motion-safe:duration-(--motion-base)',

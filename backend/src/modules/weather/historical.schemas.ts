@@ -1,3 +1,4 @@
+import { currentTime } from '../../lib/clock.js';
 import { z } from 'zod';
 
 import { env } from '../../config/env.js';
@@ -141,4 +142,4 @@ export function historicalQueryAt(now: () => Date) {
   });
 }
 
-export const historicalValidation = { query: historicalQueryAt(() => new Date()) };
+export const historicalValidation = { query: historicalQueryAt(currentTime) };

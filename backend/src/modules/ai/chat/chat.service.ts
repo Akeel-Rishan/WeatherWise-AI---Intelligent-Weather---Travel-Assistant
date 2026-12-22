@@ -1,3 +1,4 @@
+import { currentTime } from '../../../lib/clock.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { env } from '../../../config/env.js';
 import { AppError } from '../../../utils/AppError.js';
@@ -38,7 +39,7 @@ export function createChatService({
   config,
   provider,
   tools,
-  now = () => new Date(),
+  now = currentTime,
   store = createSessionStore({
     ttlMs: config.AI_SESSION_TTL_MS,
     maxSessions: config.AI_MAX_SESSIONS,

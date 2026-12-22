@@ -17,7 +17,23 @@
     "install:all": "npm install && cd backend && npm install && cd .. && cd frontend && npm install",
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",
-    "db:migrate": "npm run db:migrate --prefix backend --"
+    "db:migrate": "npm run db:migrate --prefix backend --",
+    "e2e:stack": "node frontend/e2e/scripts/stack.mjs",
+    "e2e:stack:down": "node frontend/e2e/scripts/stack.mjs --down",
+    "test:e2e": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/playwright.config.ts --project=chromium-desktop --project=chromium-mobile --grep \"@smoke|@journey\"",
+    "test:e2e:smoke": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/playwright.config.ts --project=chromium-desktop --project=chromium-mobile --grep \"@smoke\"",
+    "test:e2e:full": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/playwright.config.ts",
+    "test:e2e:ui": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/playwright.config.ts --ui",
+    "e2e:report": "node frontend/node_modules/@playwright/test/cli.js show-report reports/e2e/html",
+    "e2e:trace": "node frontend/node_modules/@playwright/test/cli.js show-trace",
+    "e2e:traceability": "node frontend/e2e/scripts/trace-matrix.mjs",
+    "eval:ai": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/run.ts",
+    "eval:ai:det": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/run.ts --provider mock",
+    "eval:ai:live": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/run.ts --provider live",
+    "eval:ai:docs": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/docs.ts",
+    "eval:ai:review": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/review.ts",
+    "eval:ai:review:summarize": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/review.ts --summarize",
+    "verify:e2e": "npm run test:e2e:smoke && npm run e2e:traceability && npm run eval:ai:det"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

@@ -1,3 +1,4 @@
+import { currentTime } from '../../../lib/clock.js';
 import { env } from '../../../config/env.js';
 import { LruTtlCache } from '../../../lib/cache.js';
 import { AppError } from '../../../utils/AppError.js';
@@ -54,7 +55,7 @@ export function createSummaryService({
   overview = getOverview,
   provider = getLlmProvider,
   config = env,
-  clock = () => new Date(),
+  clock = currentTime,
   budgetClock = Date.now,
   onDraft,
 }: {

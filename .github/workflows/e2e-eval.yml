@@ -1,0 +1,191 @@
+name: Browser journeys and live AI evaluation
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  e2e-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+      E2E_BLOB_REPORT: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+      - run: node frontend/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - run: npm run test:e2e:full -- --shard=${{ matrix.shard }}/2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-blob-${{ matrix.shard }}
+          path: reports/e2e/blob/
+
+  e2e-merge:
+    if: always() && !cancelled()
+    needs: [e2e-full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --prefix frontend
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e2e-blob-*
+          path: reports/e2e/merge
+          merge-multiple: true
+      - name: Merge Playwright artifacts
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: reports/e2e/html
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: reports/e2e/junit.xml
+          PLAYWRIGHT_JSON_OUTPUT_FILE: reports/e2e/results.json
+        run: |
+          if compgen -G 'reports/e2e/merge/*.zip' > /dev/null; then
+            node frontend/node_modules/@playwright/test/cli.js merge-reports --reporter html,junit,json reports/e2e/merge
+            node frontend/e2e/scripts/ci-summary.mjs
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-merged
+          path: |
+            reports/e2e/html
+            reports/e2e/junit.xml
+            reports/e2e/results.json
+
+  e2e-cross-browser:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      E2E_CROSS_BROWSER: '1'
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-cross-${{ runner.os }}-${{ hashFiles('frontend/package-lock.json') }}
+      - run: node frontend/node_modules/@playwright/test/cli.js install --with-deps firefox webkit
+      - run: npm run test:e2e:full -- --project=webkit-smoke --project=firefox-smoke
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-cross-browser
+          path: reports/e2e/
+
+  ai-eval-live:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: ai-eval
+    permissions:
+      contents: read
+      issues: write
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weatherwise_test
+          POSTGRES_PASSWORD: weatherwise_test_local
+          POSTGRES_DB: weatherwise_test
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U weatherwise_test -d weatherwise_test"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --prefix backend
+      - id: evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: npm run eval:ai:live -- --repeats 2 --max-runtime-ms 1320000 --write-summary --allow-skip --report-dir reports/ai-eval-live
+      - if: always()
+        run: |
+          if test -f reports/ai-eval-live/report.md; then
+            npm run eval:ai:review -- --report reports/ai-eval-live --n 20 --seed 1
+            sed '/^## Latency distribution/,$d' reports/ai-eval-live/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-eval-live
+          path: reports/ai-eval-live/
+      - if: failure() && steps.evaluation.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! test -f reports/ai-eval-live/summary.json; then exit 0; fi
+          node -e 'const s=require("./reports/ai-eval-live/summary.json"); const failed=s.thresholds.filter(x=>!x.passed); const categories=Object.entries(s.metrics.categories).filter(([_,c])=>c.passed<c.total); console.log("Run: "+process.env.GITHUB_SERVER_URL+"/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+process.env.GITHUB_RUN_ID); for(const x of failed) console.log("- "+x.metric+" "+x.value+" (target "+x.operator+" "+x.target+")"); for(const [k,c] of categories) console.log("- "+k+" "+c.passed+"/"+c.total);' > reports/ai-eval-live/issue.md
+          issue=$(gh issue list --state open --search '"Live AI evaluation thresholds" in:title' --json number --jq '.[0].number // empty')
+          if test -n "$issue"; then
+            gh issue comment "$issue" --body-file reports/ai-eval-live/issue.md
+          else
+            gh issue create --title "Live AI evaluation thresholds" --body-file reports/ai-eval-live/issue.md
+          fi

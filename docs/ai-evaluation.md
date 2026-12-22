@@ -1,5 +1,7 @@
 # AI chat evaluation
 
+The formal Phase 7.2 gate runs from the repository root with `npm run eval:ai:det` or `npm run eval:ai:live`. Both profiles use synthetic weather and geocoding. See the [methodology](evals/methodology.md), [questions](evals/questions.md), and [deterministic baseline](evals/summary.md). The commands below describe the earlier exploratory evaluator in `backend/`.
+
 From `backend/`, run the opt-in Gemini evaluation with a valid `GEMINI_API_KEY` and your configured `LLM_MODEL`:
 
 ```sh

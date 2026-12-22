@@ -4,8 +4,9 @@ import { fakeUpstream } from '../fakes/fake-upstream.js';
 
 export async function buildTestApp(
   overrides: Partial<typeof import('../../src/config/env.js').env> = {},
+  { world = false } = {},
 ) {
-  const upstream = await fakeUpstream();
+  const upstream = await fakeUpstream({ world });
   try {
     const { env } = await import('../../src/config/env.js');
     const saved = { ...env };

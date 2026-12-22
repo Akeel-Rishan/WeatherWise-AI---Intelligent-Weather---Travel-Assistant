@@ -1,4 +1,6 @@
-import { READINESS_TIMEOUT_MS } from '../../config/constants.js';
+import { buildInfo } from '../../config/build-info.js';
+import { env } from '../../config/env.js';
+import { isDraining } from '../../lib/lifecycle.js';
 import { prisma } from '../../db/prisma.js';
 import { AppError } from '../../utils/AppError.js';
 import type { LivenessData, ReadinessData } from './health.schemas.js';
@@ -9,22 +11,29 @@ export function getLiveness(): LivenessData {
     service: 'weatherwise-api',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
+    ...buildInfo,
   };
 }
 
 export async function getReadiness(): Promise<ReadinessData> {
+  if (isDraining()) throw AppError.unavailable('The server is shutting down.');
   const startedAt = performance.now();
   let timer: NodeJS.Timeout | undefined;
 
   try {
     const timeout = new Promise<never>((_resolve, reject) => {
-      timer = setTimeout(() => reject(new Error('Database check timed out')), READINESS_TIMEOUT_MS);
+      timer = setTimeout(
+        () => reject(new Error('Database check timed out')),
+        env.READINESS_DB_TIMEOUT_MS,
+      );
     });
     await Promise.race([prisma.$queryRaw`SELECT 1`, timeout]);
+    const latencyMs = Math.round(performance.now() - startedAt);
     return {
       status: 'ok',
       database: 'up',
-      latencyMs: Math.round(performance.now() - startedAt),
+      latencyMs,
+      databaseTiming: { latencyMs },
     };
   } catch {
     throw AppError.unavailable('The database is unavailable.', { database: 'down' });

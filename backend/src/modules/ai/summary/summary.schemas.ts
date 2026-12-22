@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { coordinatesSchema, temperatureUnit, weatherUnits } from '../../weather/weather.schemas.js';
-export const summaryQuery = coordinatesSchema.extend({ unit: temperatureUnit.default('celsius') });
+export const summaryQuery = coordinatesSchema.extend({
+  unit: temperatureUnit.default('celsius'),
+  mode: z.literal('template').optional(),
+});
 export const summaryDevBody = z.strictObject({
   ...summaryQuery.shape,
   nowIso: z.iso.datetime({ offset: true }).optional(),

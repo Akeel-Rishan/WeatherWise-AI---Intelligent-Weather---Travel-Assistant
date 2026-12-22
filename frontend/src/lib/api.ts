@@ -2,11 +2,8 @@ import { z } from 'zod';
 
 import { ApiError, type ApiErrorBody, type ApiSuccess } from '@/types/api';
 import { isAborted } from '@/lib/errors';
-
-export const apiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(
-  /\/+$/,
-  '',
-);
+import { apiUrl, backendWarmup, ensureBackendReady } from '@/lib/backend-warmup';
+export { apiUrl };
 
 const apiErrorBody = z.object({
   code: z.string(),
@@ -74,12 +71,16 @@ export async function requestApi<T>(
   const controller = new AbortController();
   const cancel = () => controller.abort();
   signal?.addEventListener('abort', cancel, { once: true });
-  const timer = setTimeout(cancel, timeoutMs);
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
+    const warmup = ensureBackendReady({ signal });
+    if (warmup) await warmup;
     signal?.throwIfAborted();
+    timer = setTimeout(cancel, timeoutMs);
     const response = await fetch(`${apiUrl}${path}`, { ...init, signal: controller.signal });
     const result = await read(response, controller.signal);
     controller.signal.throwIfAborted();
+    if (response.ok) backendWarmup.succeeded();
     return result;
   } catch (error) {
     if (signal?.aborted || (isAborted(error) && !controller.signal.aborted))

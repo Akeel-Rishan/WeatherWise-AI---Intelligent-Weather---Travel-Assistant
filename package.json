@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=20.19.0"
+    "node": "22.x"
   },
   "scripts": {
     "verify": "npm run verify --prefix backend && npm run lint --prefix frontend && node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.json && npm run test --prefix frontend && npm run build --prefix frontend",
@@ -33,7 +33,10 @@
     "eval:ai:docs": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/docs.ts",
     "eval:ai:review": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/review.ts",
     "eval:ai:review:summarize": "node backend/node_modules/tsx/dist/cli.mjs backend/scripts/eval/review.ts --summarize",
-    "verify:e2e": "npm run test:e2e:smoke && npm run e2e:traceability && npm run eval:ai:det"
+    "verify:e2e": "npm run test:e2e:smoke && npm run e2e:traceability && npm run eval:ai:det",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:node": "node scripts/check-node.mjs",
+    "test:e2e:live": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/live/playwright.config.ts"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

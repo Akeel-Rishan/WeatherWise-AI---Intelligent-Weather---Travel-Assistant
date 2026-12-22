@@ -21,7 +21,8 @@ export type ChatSettings = ChatDependencies['config'] &
     | 'AI_DAILY_MESSAGE_CAP'
     | 'AI_MAX_CONCURRENT_LLM'
     | 'AI_MAX_USER_MESSAGE_CHARS'
-  >;
+  > &
+  Partial<Pick<typeof env, 'AI_GLOBAL_DAILY_MESSAGE_CAP' | 'AI_ENABLED'>>;
 export type StartOptions = {
   ip: string;
   signal: AbortSignal;
@@ -53,6 +54,12 @@ export function createChatService({
   store?: SessionStore;
 }) {
   const daily = createDailyCap(config.AI_DAILY_MESSAGE_CAP, () => now().getTime());
+  const globalDaily = createDailyCap(
+    config.AI_GLOBAL_DAILY_MESSAGE_CAP ?? 2000,
+    () => now().getTime(),
+    'The assistant has reached its daily limit. Weather data is still available.',
+  );
+  let globalDailyRejected = 0;
   const gate = createConcurrencyGate(config.AI_MAX_CONCURRENT_LLM);
   const active = new Map<string, AbortController>();
   const latencies: number[] = [];
@@ -79,6 +86,12 @@ export function createChatService({
         },
       ]);
     daily.check(options.ip);
+    try {
+      globalDaily.check('all');
+    } catch (error) {
+      globalDailyRejected++;
+      throw error;
+    }
     const releaseSlot = gate.acquire();
     const session = existing ?? store.create();
     if (!session) {
@@ -92,6 +105,7 @@ export function createChatService({
     }
     store.touch(session);
     daily.increment(options.ip);
+    globalDaily.increment('all');
     const reset = Boolean(input.sessionId && !existing);
     const deleted = new AbortController();
     active.set(session.id, deleted);
@@ -193,6 +207,8 @@ export function createChatService({
       return {
         sessions: store.size,
         messagesTotal,
+        globalDailyMessages: globalDaily.count('all'),
+        globalDailyRejected,
         fallbackTotal,
         groundingFailTotal,
         avgLatencyMs: latencies.length

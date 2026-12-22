@@ -7,7 +7,13 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    exclude: [...configDefaults.exclude, 'e2e/a11y/**', 'e2e/specs/**'],
+    exclude: [
+      ...configDefaults.exclude,
+      'e2e/a11y/**',
+      'e2e/specs/**',
+      'e2e/live/**',
+      'scripts/production-config.test.mjs',
+    ],
     setupFiles: ['./vitest.setup.ts'],
   },
 });

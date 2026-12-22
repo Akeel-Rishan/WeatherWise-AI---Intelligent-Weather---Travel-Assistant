@@ -23,7 +23,7 @@ export type LlmResponse = {
   usage?: { inputTokens: number; outputTokens: number };
 };
 export interface LlmProvider {
-  name: 'gemini' | 'mock' | 'unconfigured';
+  name: 'gemini' | 'mock' | 'unconfigured' | 'disabled-by-config';
   model: string | null;
   isConfigured(): boolean;
   generate(request: LlmRequest): Promise<LlmResponse>;

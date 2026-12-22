@@ -13,6 +13,9 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+    : undefined,
   title: { default: 'WeatherWise AI', template: '%s · WeatherWise AI' },
   description: 'Know the Weather. Plan Smarter. Travel Better.',
 };

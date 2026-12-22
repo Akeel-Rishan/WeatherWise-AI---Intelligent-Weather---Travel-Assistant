@@ -8,7 +8,9 @@ function createClient() {
   const development = env.NODE_ENV === 'development';
   const adapter = new PrismaPg({
     connectionString: env.DATABASE_URL,
-    connectionTimeoutMillis: 1_500,
+    max: env.DATABASE_POOL_MAX,
+    connectionTimeoutMillis: env.NODE_ENV === 'production' ? 12_000 : 1_500,
+    idleTimeoutMillis: 30_000,
   });
   const client = new PrismaClient({
     adapter,

@@ -27,7 +27,12 @@ export function AboutStatusRows({
         {[
           ['API', apiState],
           ['AI assistant', aiState],
-          ['App version', version],
+          [
+            'App version',
+            process.env.NEXT_PUBLIC_COMMIT_SHA && process.env.NEXT_PUBLIC_COMMIT_SHA !== 'dev'
+              ? `${version} · ${process.env.NEXT_PUBLIC_COMMIT_SHA.slice(0, 7)}`
+              : version,
+          ],
         ].map(([label, value]) => (
           <div
             key={label}

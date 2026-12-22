@@ -1,0 +1,52 @@
+name: Production synthetic check
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-synthetic
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: vars.PRODUCTION_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    env:
+      LIVE_API_URL: ${{ vars.PROD_API_URL }}
+      LIVE_WEB_URL: ${{ vars.PROD_WEB_URL }}
+      LIVE_WARMUP_MAX_MS: '120000'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --prefix backend
+      - id: probe
+        run: |
+          set -o pipefail
+          npm run smoke:live --prefix backend | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-verification
+          path: reports/live/
+      - if: failure() && steps.probe.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh run list --workflow synthetic-check.yml --status completed --branch main --limit 5 --json databaseId,conclusion --jq "map(select(.databaseId != $GITHUB_RUN_ID and (.conclusion == \"success\" or .conclusion == \"failure\")))[0].conclusion // empty")
+          test "$previous" = failure || exit 0
+          title="Production synthetic smoke failed twice"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          issue=$(gh issue list --search "$title in:title" --state open --json number --jq '.[0].number // empty')
+          if test -n "$issue"; then
+            gh issue comment "$issue" --body "Still failing. Latest run: $run"
+          else
+            gh issue create --title "$title" --body "Two completed runs failed. Latest run: $run"
+          fi

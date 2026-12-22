@@ -1,4 +1,5 @@
 import { apiUrl, readApiError, readApiJson } from '@/lib/api';
+import { backendWarmup, ensureBackendReady } from '@/lib/backend-warmup';
 import { isAborted } from '@/lib/errors';
 import { ApiError } from '@/types/api';
 import { chatEventSchema, type ChatEvent, type ChatRequest } from '@/types/chat';
@@ -93,7 +94,7 @@ export async function streamChatMessage(
   const controller = new AbortController();
   const cancel = () => controller.abort();
   let idle: ReturnType<typeof setTimeout> | undefined;
-  const hard = setTimeout(cancel, 40_000);
+  let hard: ReturnType<typeof setTimeout> | undefined;
   const watch = () => {
     clearTimeout(idle);
     idle = setTimeout(cancel, 45_000);
@@ -105,7 +106,10 @@ export async function streamChatMessage(
   controller.signal.addEventListener('abort', stopReader, { once: true });
   signal?.addEventListener('abort', cancel, { once: true });
   try {
+    const warmup = ensureBackendReady({ signal });
+    if (warmup) await warmup;
     signal?.throwIfAborted();
+    hard = setTimeout(cancel, 40_000);
     watch();
     const init = chatRequestInit(body);
     const response = await fetch(apiUrl + '/api/ai/chat/stream', {
@@ -120,6 +124,7 @@ export async function streamChatMessage(
     ) {
       throw readApiError(response, await readApiJson(response, controller.signal));
     }
+    backendWarmup.succeeded();
     if (!response.body?.getReader)
       return await sendChatMessage(body, { signal: controller.signal });
     reader = response.body.getReader();

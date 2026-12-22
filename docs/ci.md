@@ -16,7 +16,9 @@ For live runs, open repository **Settings → Environments**, create `ai-eval`, 
 
 ## Backend and frontend CI
 
-Standard verification uses Node 20 from `.nvmrc`, lockfile installs and a disposable PostgreSQL 16 service. The optional live evaluation uses its environment credentials.
+Production deployment is opt-in through `PRODUCTION_DEPLOY_ENABLED=true`. After CI succeeds on main, the deploy workflow verifies the tip, applies migrations using the GitHub production environment's DIRECT_URL, then submits the exact SHA to Render's deploy hook. Vercel builds through Git integration. After both hosts report the expected SHA, the workflow runs API and browser smoke and publishes artifacts. A scheduled read-only check runs every six hours. [Deployment environment and setup](deployment/runbook.md)
+
+Standard verification uses Node 22 from `.nvmrc`, lockfile installs and a disposable PostgreSQL 16 service. The optional live evaluation uses its environment credentials. Frontend production builds require an HTTPS NEXT_PUBLIC_API_URL, and CI supplies an inert example origin.
 
 | Job                     | Checks                                                                       | Expected duration including install |
 | ----------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |

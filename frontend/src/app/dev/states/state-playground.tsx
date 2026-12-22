@@ -11,6 +11,7 @@ import { ComparePlayground } from '@/components/compare/compare-playground';
 import { TripPlayground } from '@/components/trip/trip-playground';
 import { ErrorState, type ErrorStateVariant } from '@/components/feedback/error-state';
 import { OfflineBanner } from '@/components/feedback/offline-banner';
+import { BackendWarmupBanner } from '@/components/feedback/backend-warmup-banner';
 import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
 import { StaleDataBanner } from '@/components/feedback/stale-data-banner';
 import { showUnitSwitchFailure } from '@/components/feedback/unit-switch-toast';
@@ -76,6 +77,8 @@ export function StatePlayground() {
   return (
     <AppShell>
       <div className="grid min-w-0 grid-cols-1 gap-6">
+        <BackendWarmupBanner preview={{ status: 'warming', since: 0 }} />
+        <BackendWarmupBanner preview={{ status: 'failed', since: 0 }} />
         <header className="grid gap-3">
           <h1 className="text-2xl font-semibold">Frontend states</h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-content-muted">

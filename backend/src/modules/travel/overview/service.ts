@@ -20,7 +20,7 @@ export function createTripOverviewService({
   config = env,
   clock = currentTime,
 } = {}) {
-  const cache = new LruTtlCache<TripOverview>(1024);
+  const cache = new LruTtlCache<TripOverview>(config.NODE_ENV === 'production' ? 128 : 1024);
   const budget = createSummaryBudget(config.AI_TRIP_OVERVIEW_MAX_GENERATIONS_PER_HOUR, Date.now);
   const gate = createSummaryGate(config.AI_SUMMARY_MAX_CONCURRENT);
   const metrics = {
@@ -77,7 +77,8 @@ export function createTripOverviewService({
           grounding,
         };
       }
-      if (skipLlm || !config.AI_TRIP_OVERVIEW_ENABLED) return fallback('disabled');
+      if (skipLlm || !config.AI_ENABLED || !config.AI_TRIP_OVERVIEW_ENABLED)
+        return fallback('disabled');
       const llm = provider();
       if (!llm.isConfigured()) return fallback('ai_unavailable');
       const release = gate.acquire();

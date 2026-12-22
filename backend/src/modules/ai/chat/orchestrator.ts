@@ -47,7 +47,8 @@ export type ChatRunConfig = Pick<
   | 'AI_MAX_TOOL_CALLS_PER_REQUEST'
   | 'AI_GROUNDING_ENABLED'
   | 'AI_FALLBACK_ENABLED'
->;
+> &
+  Partial<Pick<typeof env, 'AI_ENABLED'>>;
 export type ChatDependencies = {
   provider: LlmProvider;
   tools: ChatTools;
@@ -157,9 +158,10 @@ export async function runChatTurn({
           : undefined,
     emit: onEvent,
   });
-  const reserve = config.AI_FALLBACK_ENABLED
-    ? Math.min(4500, Math.floor(config.AI_CHAT_TIMEOUT_MS / 4))
-    : 0;
+  const reserve =
+    config.AI_FALLBACK_ENABLED || config.AI_ENABLED === false
+      ? Math.min(4500, Math.floor(config.AI_CHAT_TIMEOUT_MS / 4))
+      : 0;
   const deadline = AbortSignal.any([signal, AbortSignal.timeout(config.AI_CHAT_TIMEOUT_MS)]);
   const aiDeadline = AbortSignal.any([
     deadline,
@@ -209,7 +211,8 @@ export async function runChatTurn({
   }
   async function degraded(reason: DegradedReason) {
     signal.throwIfAborted();
-    if (!config.AI_FALLBACK_ENABLED) throw reason === 'deadline' ? llmTimeout() : llmBadResponse();
+    if (!config.AI_FALLBACK_ENABLED && config.AI_ENABLED !== false)
+      throw reason === 'deadline' ? llmTimeout() : llmBadResponse();
     grounding =
       reason === 'grounding_failed' ? { ...grounding, status: 'unverified' } : noGrounding;
     let output: Awaited<ReturnType<typeof runFallback>>;
@@ -233,6 +236,7 @@ export async function runChatTurn({
     }
     return finish(output.text, 'fallback', reason, output.clarification);
   }
+  if (config.AI_ENABLED === false) return degraded('ai_unavailable');
   const fixed = fixedReply(message);
   if (fixed) return finish(fixed, 'ai', null, null);
   if (!locationChoice && comparison && comparison.places.length < 2)

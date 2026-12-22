@@ -18,6 +18,18 @@ export const test = base.extend<{ app: App }>({
   app: async ({ page, context }, runFixture) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    const violations: string[] = [];
+    await page.exposeFunction('recordWeatherWisePolicyViolation', (directive: string) => {
+      violations.push(directive);
+    });
+    await page.addInitScript(() => {
+      const record = Reflect.get(window, 'recordWeatherWisePolicyViolation') as (
+        directive: string,
+      ) => Promise<void>;
+      window.addEventListener('securitypolicyviolation', (event) => {
+        void record(event.effectiveDirective);
+      });
+    });
     page.on('console', (message) => {
       if (!['warning', 'error'].includes(message.type())) return;
       const text = message.text();
@@ -47,6 +59,7 @@ export const test = base.extend<{ app: App }>({
       },
     });
     expect(errors, 'Browser console, dialog and network diagnostics').toEqual([]);
+    expect(violations, 'Content security policy diagnostics').toEqual([]);
   },
 });
 

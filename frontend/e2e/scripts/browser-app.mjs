@@ -5,6 +5,8 @@ const cwd = fileURLToPath(new URL('../../', import.meta.url));
 const env = {
   ...process.env,
   NODE_ENV: 'production',
+  WEATHERWISE_E2E_BUILD: '1',
+  NEXT_PUBLIC_WARMUP_MAX_MS: '8000',
   NEXT_TELEMETRY_DISABLED: '1',
   NEXT_PUBLIC_API_URL: 'http://localhost:4100',
   NEXT_PUBLIC_MAP_TILE_URL: 'http://localhost:4110/tiles/{z}/{x}/{y}.png',

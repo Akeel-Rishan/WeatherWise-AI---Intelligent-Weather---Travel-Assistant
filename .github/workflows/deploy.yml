@@ -1,0 +1,125 @@
+name: Deploy production
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      skip_migrate:
+        description: Skip migration after an operator has verified the schema
+        type: boolean
+        default: false
+      skip_smoke:
+        description: Verify both commits without the live smoke
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: vars.PRODUCTION_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/main
+      - id: commit
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SHA"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+  migrate:
+    needs: gate
+    if: inputs.skip_migrate != true
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    concurrency:
+      group: production-migrate
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+      - run: npm ci --prefix backend
+      - run: npm run db:migrate:deploy --prefix backend
+        env:
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
+  deploy-backend:
+    needs: [gate, migrate]
+    if: always() && !cancelled() && needs.gate.result == 'success' && (needs.migrate.result == 'success' || (needs.migrate.result == 'skipped' && inputs.skip_migrate == true))
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+      - run: node scripts/render-deploy.mjs
+        env:
+          DEPLOY_SHA: ${{ needs.gate.outputs.sha }}
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+  verify:
+    needs: [gate, deploy-backend]
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: write
+    env:
+      DEPLOY_SHA: ${{ needs.gate.outputs.sha }}
+      PROD_API_URL: ${{ vars.PROD_API_URL }}
+      PROD_WEB_URL: ${{ vars.PROD_WEB_URL }}
+      LIVE_API_URL: ${{ vars.PROD_API_URL }}
+      LIVE_WEB_URL: ${{ vars.PROD_WEB_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: |
+          set -o pipefail
+          node scripts/deploy-verify.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: inputs.skip_smoke != true
+        run: npm ci --prefix backend && npm ci --prefix frontend
+      - if: inputs.skip_smoke != true
+        run: node frontend/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - if: inputs.skip_smoke != true
+        run: |
+          set -o pipefail
+          npm run smoke:live --prefix backend | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run test:e2e:live
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-verification
+          path: reports/live/
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Deployment verification failed for $DEPLOY_SHA"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          issue=$(gh issue list --search "$title in:title" --state open --json number --jq '.[0].number // empty')
+          if test -n "$issue"; then
+            gh issue comment "$issue" --body "Verification failed again. Run and artifacts: $run"
+          else
+            gh issue create --title "$title" --body "See the verification log and artifacts: $run"
+          fi

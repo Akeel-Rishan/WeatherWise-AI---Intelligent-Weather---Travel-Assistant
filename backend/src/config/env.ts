@@ -1,4 +1,13 @@
 import { z } from 'zod';
+import { productionConfigIssues } from './production-guards.js';
+
+const production = process.env.NODE_ENV === 'production';
+const deployment = productionConfigIssues(process.env);
+if (deployment.errors.length)
+  throw new Error(
+    'Invalid production configuration:\n' +
+      deployment.errors.map((error) => '- ' + error).join('\n'),
+  );
 
 const postgresUrl = z
   .url()
@@ -14,6 +23,24 @@ const postgresUrl = z
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  TRUST_PROXY: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(5)
+    .default(production ? 1 : 0),
+  CORS_ORIGINS: z.string().optional(),
+  CORS_ALLOW_VERCEL_PREVIEWS: z.stringbool().default(false),
+  CORS_VERCEL_PREVIEW_PATTERN: z.string().optional(),
+  DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(5),
+  READINESS_DB_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .max(30_000)
+    .default(production ? 5_000 : 1_000),
+  AI_ENABLED: z.stringbool().default(true),
+  AI_GLOBAL_DAILY_MESSAGE_CAP: z.coerce.number().int().nonnegative().default(2000),
   CORS_ORIGIN: z
     .url({ protocol: /^https?$/ })
     .pipe(
@@ -46,7 +73,11 @@ const envSchema = z.object({
     ),
   UPSTREAM_TIMEOUT_MS: z.coerce.number().int().positive().max(60_000).default(5_000),
   GEOCODE_CACHE_TTL_MS: z.coerce.number().int().positive().default(86_400_000),
-  GEOCODE_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(1_000),
+  GEOCODE_CACHE_MAX_ENTRIES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(production ? 500 : 1_000),
   ENABLE_NOMINATIM_FALLBACK: z.stringbool().default(true),
   LOCATION_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
   OPEN_METEO_FORECAST_URL: z
@@ -54,7 +85,11 @@ const envSchema = z.object({
     .default('https://api.open-meteo.com/v1/forecast'),
   WEATHER_CACHE_TTL_MS: z.coerce.number().int().positive().default(600_000),
   WEATHER_STALE_MAX_MS: z.coerce.number().int().nonnegative().default(21_600_000),
-  WEATHER_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(500),
+  WEATHER_CACHE_MAX_ENTRIES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(production ? 200 : 500),
   WEATHER_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
   OPEN_METEO_ARCHIVE_URL: z
     .url({ protocol: /^https?$/ })
@@ -65,7 +100,11 @@ const envSchema = z.object({
   HISTORICAL_CACHE_TTL_MS: z.coerce.number().int().positive().default(2_592_000_000),
   HISTORICAL_RECENT_CACHE_TTL_MS: z.coerce.number().int().positive().default(3_600_000),
   HISTORICAL_STALE_MAX_MS: z.coerce.number().int().nonnegative().default(2_592_000_000),
-  HISTORICAL_CACHE_MAX_ENTRIES: z.coerce.number().int().positive().default(200),
+  HISTORICAL_CACHE_MAX_ENTRIES: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(production ? 75 : 200),
   HISTORICAL_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(30),
   RAINY_DAY_THRESHOLD_MM: z.coerce.number().nonnegative().default(1),
   LLM_PROVIDER: z.enum(['gemini', 'mock']).default('gemini'),
@@ -94,7 +133,11 @@ const envSchema = z.object({
   AI_DAILY_MESSAGE_CAP: z.coerce.number().int().nonnegative().default(200),
   AI_MAX_CONCURRENT_LLM: z.coerce.number().int().positive().default(4),
   AI_SESSION_TTL_MS: z.coerce.number().int().positive().default(1_800_000),
-  AI_MAX_SESSIONS: z.coerce.number().int().positive().default(500),
+  AI_MAX_SESSIONS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(production ? 150 : 500),
   AI_MAX_TURNS_PER_SESSION: z.coerce.number().int().positive().default(30),
   AI_HISTORY_TURNS: z.coerce.number().int().nonnegative().default(6),
   AI_MAX_USER_MESSAGE_CHARS: z.coerce.number().int().positive().default(1000),
@@ -138,3 +181,4 @@ export const env = {
   ...result.data,
   ENABLE_AI_DEV_ROUTES: result.data.NODE_ENV !== 'production' && result.data.ENABLE_AI_DEV_ROUTES,
 };
+export const productionWarnings = deployment.warnings;

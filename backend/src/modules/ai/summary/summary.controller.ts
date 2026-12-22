@@ -6,7 +6,11 @@ export const summaryRequest = { query: summaryQuery };
 export const summaryDevRequest = { body: summaryDevBody };
 
 export const getSummary: ValidatedHandler<typeof summaryRequest> = async (_req, res) => {
-  const { response, status } = await summaryService.getSummary(res.locals.validated.query);
+  const { mode, ...query } = res.locals.validated.query;
+  const { response, status } = await summaryService.getSummary({
+    ...query,
+    skipLlm: mode === 'template',
+  });
   res.set('X-Cache', status).json({ success: true, data: response });
 };
 

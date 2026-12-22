@@ -56,13 +56,15 @@ openApiRegistry.registerPath({
       successEnvelope(
         z.object({
           available: z.boolean(),
-          provider: z.enum(['gemini', 'mock', 'unconfigured']),
+          provider: z.enum(['gemini', 'mock', 'unconfigured', 'disabled-by-config']),
           model: z.string().nullable(),
           tools: z.array(z.string()),
           limits: z.object({ maxToolCallsPerRequest: z.number().int().positive() }),
           metrics: z.object({
             sessions: z.number(),
             messagesTotal: z.number(),
+            globalDailyMessages: z.number(),
+            globalDailyRejected: z.number(),
             fallbackTotal: z.number(),
             groundingFailTotal: z.number(),
             avgLatencyMs: z.number(),

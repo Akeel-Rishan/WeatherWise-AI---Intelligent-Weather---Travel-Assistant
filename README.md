@@ -4,7 +4,7 @@ Know the Weather. Plan Smarter. Travel Better.
 
 ## Prerequisites
 
-Node.js 20.19 or newer on a supported LTS release, npm, Git, and Docker with Compose.
+Node.js 22.x, npm, Git, and Docker with Compose.
 
 ## Run locally
 
@@ -65,6 +65,10 @@ npm run e2e:report
 ```
 
 The browser stack uses local providers. The deterministic AI gate uses scripted replies and independently checked forecast values. [Browser test setup](docs/testing/e2e.md) · [AI evaluation methodology](docs/evals/methodology.md)
+
+## Deployment
+
+Vercel serves the frontend, Render serves the API, and Neon stores shared history. Public URLs are configured during setup. The ordered runbook covers the first migration, exact CORS origin, commit verification and rollback. [Deployment runbook](docs/deployment/runbook.md) · [Environment matrix](docs/deployment/environment.md) · [Live smoke](docs/deployment/live-smoke.md)
 
 ## Folders
 

@@ -69,6 +69,44 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+it('uses the disabled fallback without consulting the model', async () => {
+  const generate = vi.fn(async () => reply);
+  const { app } = appWith(
+    {
+      name: 'mock',
+      model: 'test',
+      isConfigured: () => true,
+      generate,
+    },
+    { AI_ENABLED: false, AI_FALLBACK_ENABLED: false },
+  );
+  const response = await request(app).post('/api/ai/chat').send(selected).expect(200);
+  expect(response.body.data.mode).toBe('fallback');
+  expect(generate).not.toHaveBeenCalled();
+});
+
+it('enforces a process-wide chat cap across two trusted client addresses', async () => {
+  const proxy = env.TRUST_PROXY;
+  env.TRUST_PROXY = 1;
+  let system: ReturnType<typeof appWith>;
+  try {
+    system = appWith(undefined, { AI_DAILY_MESSAGE_CAP: 3, AI_GLOBAL_DAILY_MESSAGE_CAP: 1 });
+  } finally {
+    env.TRUST_PROXY = proxy;
+  }
+  const submit = (ip: string) =>
+    request(system.app).post('/api/ai/chat').set('X-Forwarded-For', ip).send(selected);
+  await submit('198.51.100.25').expect(200);
+  const capped = await submit('198.51.100.26').expect(429).expect('Retry-After', '75600');
+  expect(capped.body.error.message).toBe(
+    'The assistant has reached its daily limit. Weather data is still available.',
+  );
+  expect(system.service.metrics()).toMatchObject({
+    globalDailyMessages: 1,
+    globalDailyRejected: 1,
+  });
+});
+
 it('accepts chat requests, persists a session, resets unknown ids, and deletes idempotently', async () => {
   const { app, service } = appWith();
   const first = await request(app).post('/api/ai/chat').send(selected).expect(200);

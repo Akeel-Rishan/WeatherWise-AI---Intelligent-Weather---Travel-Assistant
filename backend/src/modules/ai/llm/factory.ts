@@ -16,12 +16,14 @@ export function makeLlmProvider(
     | 'LLM_TEMPERATURE'
     | 'LLM_MAX_OUTPUT_TOKENS'
     | 'LLM_DEBUG_LOG'
-  >,
+  > &
+    Partial<Pick<typeof env, 'AI_ENABLED'>>,
 ): LlmProvider {
-  if (config.LLM_PROVIDER === 'mock') return scriptedMockFromEnv() ?? createDemoProvider();
-  if (!config.GEMINI_API_KEY || !config.LLM_MODEL)
+  if (config.AI_ENABLED !== false && config.LLM_PROVIDER === 'mock')
+    return scriptedMockFromEnv() ?? createDemoProvider();
+  if (config.AI_ENABLED === false || !config.GEMINI_API_KEY || !config.LLM_MODEL)
     return {
-      name: 'unconfigured',
+      name: config.AI_ENABLED === false ? 'disabled-by-config' : 'unconfigured',
       model: null,
       isConfigured: () => false,
       async generate() {

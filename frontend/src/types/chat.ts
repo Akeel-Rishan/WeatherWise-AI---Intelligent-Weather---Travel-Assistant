@@ -337,7 +337,7 @@ export const chatResponseSchema = session.extend({
 export type ChatResponse = z.infer<typeof chatResponseSchema>;
 export const aiStatusSchema = z.object({
   available: z.boolean(),
-  provider: z.enum(['gemini', 'mock', 'unconfigured']),
+  provider: z.enum(['gemini', 'mock', 'unconfigured', 'disabled-by-config']),
   model: z.string().nullable(),
   tools: z.array(z.string()),
   limits: z.object({ maxToolCallsPerRequest: count }),

@@ -42,6 +42,8 @@ Remove-Item Env:E2E_INCLUDE_PERF
 
 ## Test seams
 
+The production rehearsal build sets NEXT_PUBLIC_WARMUP_MAX_MS=8000 and uses an explicit loopback build context. J21 holds the first health response, checks the delayed banner, then verifies that weather and summary requests proceed in order. Browser tests capture report-only CSP diagnostics alongside console errors. [Production smoke](../deployment/live-smoke.md)
+
 | Seam                                          | Behavior and verification                                                                                                                                                                                                                                                                    |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `backend/src/lib/clock.ts`                    | Services use a single clock seam for forecast dates and metadata. `CLOCK_FIXED_ISO` applies only in `test`. `clock.test.ts` proves validation and real clock behavior in development and production. Cache expiry still measures elapsed time.                                               |

@@ -28,7 +28,8 @@ type Config = Pick<
   | 'AI_SUMMARY_MAX_CONCURRENT'
   | 'AI_GROUNDING_ENABLED'
   | 'LLM_TEMPERATURE'
->;
+> &
+  Partial<Pick<typeof env, 'AI_ENABLED' | 'NODE_ENV'>>;
 type Options = {
   lat: number;
   lon: number;
@@ -66,7 +67,7 @@ export function createSummaryService({
   budgetClock?: () => number;
   onDraft?: (draft: ReturnType<typeof verifySummary>, attempt: number) => void;
 } = {}) {
-  const cache = new LruTtlCache<Cached>(2048);
+  const cache = new LruTtlCache<Cached>(config.NODE_ENV === 'production' ? 256 : 2048);
   const budget = createSummaryBudget(config.AI_SUMMARY_MAX_GENERATIONS_PER_HOUR, budgetClock);
   const gate = createSummaryGate(config.AI_SUMMARY_MAX_CONCURRENT);
   const counters = {
@@ -95,7 +96,7 @@ export function createSummaryService({
       local.localDate,
       local.period,
       ...(pinnedNow ? ['pinned', local.localTime] : []),
-      ...(skipLlm ? ['template'] : []),
+      ...(skipLlm || config.AI_ENABLED === false ? ['template'] : []),
     ].join(':');
     async function load(): Promise<Cached> {
       counters.summariesGenerated++;
@@ -143,7 +144,8 @@ export function createSummaryService({
         if (reason === 'budget') counters.summaryBudgetHits++;
         return result(buildTemplateSummary(facts), 'template', reason, grounding);
       }
-      if (!config.AI_SUMMARY_ENABLED || skipLlm) return fallback('disabled');
+      if (config.AI_ENABLED === false || !config.AI_SUMMARY_ENABLED || skipLlm)
+        return fallback('disabled');
       const llm = provider();
       if (!llm.isConfigured()) return fallback('ai_unavailable');
       const release = gate.acquire();

@@ -1,7 +1,11 @@
 import { AppError } from '../../../utils/AppError.js';
 
 const dayMs = 86_400_000;
-export function createDailyCap(max: number, now = Date.now) {
+export function createDailyCap(
+  max: number,
+  now = Date.now,
+  message = 'Daily message limit reached. Try again tomorrow.',
+) {
   const counts = new Map<string, number>();
   let day = -1;
   function getDay(ip: string) {
@@ -15,13 +19,14 @@ export function createDailyCap(max: number, now = Date.now) {
   return {
     check(ip: string) {
       if (max && getDay(ip) >= max)
-        throw new AppError('RATE_LIMITED', 'Daily message limit reached. Try again tomorrow.', {
+        throw new AppError('RATE_LIMITED', message, {
           retryAfterSeconds: Math.max(1, Math.ceil(((day + 1) * dayMs - now()) / 1000)),
         });
     },
     increment(ip: string) {
       if (max) counts.set(ip, getDay(ip) + 1);
     },
+    count: getDay,
   };
 }
 

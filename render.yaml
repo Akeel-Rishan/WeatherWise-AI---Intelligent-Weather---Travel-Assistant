@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: weatherwise-api
+    runtime: node
+    region: singapore
+    # Upgrade to starter for always-on service.
+    plan: free
+    branch: main
+    rootDir: backend
+    buildFilter:
+      paths:
+        - backend/**
+        - .nvmrc
+        - render.yaml
+    autoDeployTrigger: off
+    # Prisma and TypeScript are build tools. Prune them after compiling.
+    buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev --omit=optional
+    startCommand: node --max-old-space-size=384 dist/index.js
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: '1'
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_POOL_MAX
+        value: '5'
+      - key: READINESS_DB_TIMEOUT_MS
+        value: '5000'
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: AI_ENABLED
+        value: 'true'
+      - key: AI_GLOBAL_DAILY_MESSAGE_CAP
+        value: '2000'
+      - key: ENABLE_AI_DEV_ROUTES
+        value: 'false'
+      - key: CORS_ALLOW_VERCEL_PREVIEWS
+        value: 'false'
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: NOMINATIM_USER_AGENT
+        sync: false

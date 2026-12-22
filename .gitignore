@@ -7,7 +7,7 @@ coverage/
 next-env.d.ts
 *.log
 .env*
-!.env.example
+!.env*.example
 /backend/src/generated/
 /backend/evals/summary-report-*.json
 /reports/

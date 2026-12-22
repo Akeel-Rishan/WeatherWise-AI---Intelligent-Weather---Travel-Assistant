@@ -12,7 +12,7 @@
 
 ## `GET /api/ai/status`
 
-Returns the standard success envelope. `data` contains `available`, `provider` (`gemini`, `mock`, or `unconfigured`), `model`, the six `tools`, and `limits.maxToolCallsPerRequest`. Availability describes local configuration. This endpoint sends no request to Gemini and returns no credentials.
+Returns the standard success envelope. `data` contains `available`, `provider` (`gemini`, `mock`, `unconfigured`, or `disabled-by-config`), `model`, registered tools and `limits.maxToolCallsPerRequest`. Metrics include `globalDailyMessages` and `globalDailyRejected`. `AI_ENABLED=false` uses deterministic answers and templates, and `mode=template` requests a deterministic daily summary for one call. Status sends no request to Gemini and returns no credentials. The separate process-wide chat cap returns HTTP 429 and Retry-After until UTC midnight.
 
 ## Development routes
 

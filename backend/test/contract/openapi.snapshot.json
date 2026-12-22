@@ -5240,6 +5240,12 @@
                             "fallbackTotal": {
                               "type": "number"
                             },
+                            "globalDailyMessages": {
+                              "type": "number"
+                            },
+                            "globalDailyRejected": {
+                              "type": "number"
+                            },
                             "groundingFailTotal": {
                               "type": "number"
                             },
@@ -5280,6 +5286,8 @@
                           "required": [
                             "sessions",
                             "messagesTotal",
+                            "globalDailyMessages",
+                            "globalDailyRejected",
                             "fallbackTotal",
                             "groundingFailTotal",
                             "avgLatencyMs",
@@ -5305,7 +5313,8 @@
                           "enum": [
                             "gemini",
                             "mock",
-                            "unconfigured"
+                            "unconfigured",
+                            "disabled-by-config"
                           ],
                           "type": "string"
                         },
@@ -5397,6 +5406,17 @@
               "enum": [
                 "celsius",
                 "fahrenheit"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "enum": [
+                "template"
               ],
               "type": "string"
             }
@@ -6987,10 +7007,26 @@
                   "properties": {
                     "data": {
                       "properties": {
+                        "commit": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "environment": {
+                          "enum": [
+                            "production",
+                            "development",
+                            "test"
+                          ],
+                          "type": "string"
+                        },
                         "service": {
                           "enum": [
                             "weatherwise-api"
                           ],
+                          "type": "string"
+                        },
+                        "startedAt": {
+                          "format": "date-time",
                           "type": "string"
                         },
                         "status": {
@@ -7006,13 +7042,21 @@
                         "uptime": {
                           "minimum": 0,
                           "type": "number"
+                        },
+                        "version": {
+                          "minLength": 1,
+                          "type": "string"
                         }
                       },
                       "required": [
                         "status",
                         "service",
                         "uptime",
-                        "timestamp"
+                        "timestamp",
+                        "version",
+                        "commit",
+                        "startedAt",
+                        "environment"
                       ],
                       "type": "object"
                     },
@@ -7088,6 +7132,18 @@
                           ],
                           "type": "string"
                         },
+                        "databaseTiming": {
+                          "properties": {
+                            "latencyMs": {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "latencyMs"
+                          ],
+                          "type": "object"
+                        },
                         "latencyMs": {
                           "minimum": 0,
                           "type": "number"
@@ -7102,7 +7158,8 @@
                       "required": [
                         "status",
                         "database",
-                        "latencyMs"
+                        "latencyMs",
+                        "databaseTiming"
                       ],
                       "type": "object"
                     },

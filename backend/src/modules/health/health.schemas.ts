@@ -16,12 +16,17 @@ const livenessData = z.object({
   service: z.literal('weatherwise-api'),
   uptime: z.number().nonnegative(),
   timestamp: z.iso.datetime(),
+  version: z.string().min(1),
+  commit: z.string().min(1),
+  startedAt: z.iso.datetime(),
+  environment: z.enum(['production', 'development', 'test']),
 });
 
 const readinessData = z.object({
   status: z.literal('ok'),
   database: z.literal('up'),
   latencyMs: z.number().nonnegative(),
+  databaseTiming: z.object({ latencyMs: z.number().nonnegative() }),
 });
 
 export const livenessResponse = successEnvelope(livenessData);

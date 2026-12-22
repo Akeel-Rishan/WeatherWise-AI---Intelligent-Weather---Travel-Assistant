@@ -94,13 +94,19 @@ export function normalizeError(error: unknown, isOnline = true): AppErrorView {
     });
   if (status === 429 || code === 'RATE_LIMITED' || code === 'RATE_LIMIT_EXCEEDED') {
     const seconds = error.retryAfterSeconds ?? 15;
+    const daily =
+      error.message ===
+      'The assistant has reached its daily limit. Weather data is still available.';
     return errorView('rate-limited', {
       ...metadata,
       retryAfterSeconds: seconds,
       retryAt: error.receivedAt + seconds * 1000,
-      message: seconds
-        ? `Please wait ${seconds} ${seconds === 1 ? 'second' : 'seconds'} and try again.`
-        : 'Please try again.',
+      ...(daily ? { title: 'The assistant has reached its daily limit.' } : {}),
+      message: daily
+        ? 'Weather data is still available. Try the assistant again after midnight UTC.'
+        : seconds
+          ? `Please wait ${seconds} ${seconds === 1 ? 'second' : 'seconds'} and try again.`
+          : 'Please try again.',
     });
   }
   if (status === 400 || code === 'VALIDATION_ERROR') {

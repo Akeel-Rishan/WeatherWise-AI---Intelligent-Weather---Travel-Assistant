@@ -8,6 +8,7 @@ import { pinoHttp } from 'pino-http';
 
 import { API_PREFIX, JSON_BODY_LIMIT, REQUEST_ID_HEADER } from './config/constants.js';
 import { env } from './config/env.js';
+import { originPolicy } from './config/cors.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFound } from './middleware/notFound.js';
 import { requestId } from './middleware/requestId.js';
@@ -17,6 +18,12 @@ import { logger } from './utils/logger.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', env.TRUST_PROXY);
+  const acceptsOrigin = originPolicy(
+    env.CORS_ORIGINS ?? env.CORS_ORIGIN,
+    env.CORS_ALLOW_VERCEL_PREVIEWS,
+    env.CORS_VERCEL_PREVIEW_PATTERN,
+  );
 
   app.use(requestId);
   app.use(
@@ -46,9 +53,14 @@ export function createApp() {
     },
   );
   app.use(helmet());
+  app.use((_req, res, next) => {
+    res.vary('Origin');
+    next();
+  });
   app.use(
     cors({
-      origin: env.CORS_ORIGIN,
+      origin: (origin, callback) => callback(null, Boolean(origin && acceptsOrigin(origin))),
+      maxAge: 600,
       exposedHeaders: [REQUEST_ID_HEADER, 'X-Cache', 'Content-Disposition', 'Retry-After'],
     }),
   );
@@ -59,6 +71,7 @@ export function createApp() {
       limit: env.RATE_LIMIT_MAX,
       standardHeaders: 'draft-8',
       legacyHeaders: false,
+      skip: (req) => req.path === API_PREFIX + '/health',
       handler: (_req, _res, next) => {
         next(new AppError('RATE_LIMITED', 'Too many requests. Try again later.'));
       },

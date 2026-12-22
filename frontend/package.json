@@ -4,16 +4,16 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20.19.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "node ./node_modules/next/dist/bin/next dev",
     "check:about": "node scripts/check-about.mjs",
-    "prebuild": "node scripts/check-about.mjs --prebuild",
+    "prebuild": "node scripts/validate-env.mjs && node scripts/check-about.mjs --prebuild",
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start",
     "lint": "node ./node_modules/eslint/bin/eslint.js . --max-warnings 0",
-    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test": "node ./node_modules/vitest/vitest.mjs run && node --test scripts/production-config.test.mjs",
     "audit:a11y": "node scripts/run-a11y.mjs",
     "audit:a11y:quick": "node scripts/run-a11y.mjs --quick",
     "audit:report": "node scripts/a11y-report.mjs",

@@ -33,3 +33,7 @@ The live region announces “1 record found”, “N records found”, “No rec
 ## Motion and weather effects
 
 The development playground has a Weather effects section with seven conditions. Expand a condition to see each intensity in playing, paused and static modes. The samples use the shared effect renderer and respect the browser's reduced-motion preference. The stress samples show a long place name, a negative temperature, a long action label, 500-character notes and a 50-message transcript. See [Motion and weather effects](motion.md).
+
+## Server wake-up
+
+The first API call, including streaming chat and CSV exports, shares a background health probe. After 2.5 seconds the shell displays an accessible wait banner. The default production budget is 90 seconds. After failure, the original call proceeds with its usual timeout and the banner offers a retry. The state playground previews waiting and failed states.

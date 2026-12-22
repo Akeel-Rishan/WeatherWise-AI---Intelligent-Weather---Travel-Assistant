@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
 import { OfflineBanner } from '@/components/feedback/offline-banner';
+import { BackendWarmupBanner } from '@/components/feedback/backend-warmup-banner';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Topbar } from '@/components/layout/topbar';
 import { RouteFocus } from '@/components/layout/route-focus';
@@ -39,6 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sidebar />
       <Topbar />
       <OfflineBanner />
+      <BackendWarmupBanner />
       <div className="app-canvas min-h-0 min-w-0 flex-1">
         <main
           id="main-content"

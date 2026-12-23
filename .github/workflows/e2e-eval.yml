@@ -50,7 +50,7 @@ jobs:
       - run: node frontend/node_modules/@playwright/test/cli.js install --with-deps chromium
       - run: npm run test:e2e:full -- --shard=${{ matrix.shard }}/2
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-blob-${{ matrix.shard }}
           path: reports/e2e/blob/
@@ -82,7 +82,7 @@ jobs:
             node frontend/e2e/scripts/ci-summary.mjs
           fi
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-merged
           path: |
@@ -127,7 +127,7 @@ jobs:
       - run: node frontend/node_modules/@playwright/test/cli.js install --with-deps firefox webkit
       - run: npm run test:e2e:full -- --project=webkit-smoke --project=firefox-smoke
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-cross-browser
           path: reports/e2e/
@@ -173,7 +173,7 @@ jobs:
             sed '/^## Latency distribution/,$d' reports/ai-eval-live/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ai-eval-live
           path: reports/ai-eval-live/

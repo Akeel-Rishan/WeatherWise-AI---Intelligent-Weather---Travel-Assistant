@@ -66,7 +66,7 @@ jobs:
       - if: matrix.zone == 'UTC'
         run: npm run test:unit --prefix backend -- --coverage --reporter=default --reporter=github-actions --reporter=junit --outputFile.junit=../reports/testing/final/unit.xml
       - if: always() && matrix.zone == 'UTC'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-unit-results
           path: reports/testing/final
@@ -110,7 +110,7 @@ jobs:
       - run: npm run test:contract --prefix backend
       - run: npm run test:drift --prefix backend
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openapi-contract
           path: |
@@ -151,7 +151,7 @@ jobs:
             cat ../docs/testing/final-coverage.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-merged-coverage
           path: reports/testing/final
@@ -237,7 +237,7 @@ jobs:
       - if: always()
         run: node frontend/e2e/scripts/ci-summary.mjs
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-smoke
           path: |
@@ -276,7 +276,7 @@ jobs:
             sed '/^## Latency distribution/,$d' reports/ai-eval/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ai-eval-deterministic
           path: reports/ai-eval/

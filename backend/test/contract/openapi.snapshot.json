@@ -2454,15 +2454,28 @@
       }
     }
   },
+  "externalDocs": {
+    "description": "API conventions, examples, and error handling",
+    "url": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant/blob/main/docs/api/index.md"
+  },
   "info": {
-    "description": "Know the Weather. Plan Smarter. Travel Better.",
+    "contact": {
+      "name": "Mohamed Rishan Akeel",
+      "url": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant#readme"
+    },
+    "description": "Weather forecasts, saved history, deterministic planning, and a grounded assistant. This public demo has no account authentication.",
+    "license": {
+      "identifier": "MIT",
+      "name": "MIT"
+    },
     "title": "WeatherWise AI API",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "openapi": "3.1.0",
   "paths": {
     "/api/activities": {
       "get": {
+        "description": "Activity ratings are computed from forecast conditions and the selected activity weights.",
         "responses": {
           "200": {
             "content": {
@@ -3864,9 +3877,13 @@
     },
     "/api/ai/chat": {
       "post": {
+        "description": "Replies can include weather cards, clarification, or deterministic fallback. Sessions are instance-local.",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "message": "Will it rain in Colombo today?"
+              },
               "schema": {
                 "additionalProperties": false,
                 "properties": {
@@ -4931,6 +4948,9 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "message": "Will it rain in Colombo today?"
+              },
               "schema": {
                 "additionalProperties": false,
                 "properties": {
@@ -5134,6 +5154,7 @@
     },
     "/api/ai/sessions/{id}": {
       "delete": {
+        "description": "Replies can include weather cards, clarification, or deterministic fallback. Sessions are instance-local.",
         "parameters": [
           {
             "in": "path",
@@ -7210,6 +7231,7 @@
     },
     "/api/history": {
       "get": {
+        "description": "Records are shared. The saved snapshot already contains weather readings in its selected temperature unit.",
         "parameters": [
           {
             "in": "query",
@@ -7534,9 +7556,23 @@
         ]
       },
       "post": {
+        "description": "Records use completed local dates. Date, unit and coordinate changes can fetch a replacement snapshot.",
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "endDate": "2026-12-10",
+                "location": {
+                  "admin1": "Western Province",
+                  "country": "Sri Lanka",
+                  "latitude": 6.9271,
+                  "longitude": 79.8612,
+                  "name": "Colombo"
+                },
+                "notes": "PRD example",
+                "startDate": "2026-12-01",
+                "unit": "celsius"
+              },
               "schema": {
                 "allOf": [
                   {
@@ -8011,6 +8047,7 @@
     },
     "/api/history/{id}": {
       "delete": {
+        "description": "Records use completed local dates. Date, unit and coordinate changes can fetch a replacement snapshot.",
         "parameters": [
           {
             "in": "path",
@@ -8210,6 +8247,7 @@
         ]
       },
       "get": {
+        "description": "Records are shared. The saved snapshot already contains weather readings in its selected temperature unit.",
         "parameters": [
           {
             "in": "path",
@@ -8577,6 +8615,7 @@
         ]
       },
       "patch": {
+        "description": "Records use completed local dates. Date, unit and coordinate changes can fetch a replacement snapshot.",
         "parameters": [
           {
             "in": "path",
@@ -8592,6 +8631,9 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "notes": "Updated notes for review"
+              },
               "schema": {
                 "allOf": [
                   {
@@ -9092,6 +9134,7 @@
     },
     "/api/history/{id}/export": {
       "get": {
+        "description": "Returns the selected file format. The filename and media type are carried in standard response headers.",
         "parameters": [
           {
             "in": "path",
@@ -9351,6 +9394,7 @@
     },
     "/api/history/{id}/refresh": {
       "post": {
+        "description": "Records use completed local dates. Date, unit and coordinate changes can fetch a replacement snapshot.",
         "parameters": [
           {
             "in": "path",
@@ -10426,6 +10470,7 @@
     },
     "/api/travel/plan": {
       "post": {
+        "description": "Calendar dates use the destination timezone. Scores and packing suggestions are computed from forecast data.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -12143,6 +12188,7 @@
     },
     "/api/travel/plan/overview": {
       "post": {
+        "description": "Calendar dates use the destination timezone. Scores and packing suggestions are computed from forecast data.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -12423,6 +12469,7 @@
     },
     "/api/travel/window": {
       "get": {
+        "description": "Calendar dates use the destination timezone. Scores and packing suggestions are computed from forecast data.",
         "parameters": [
           {
             "in": "query",
@@ -12608,6 +12655,7 @@
     },
     "/api/weather/current": {
       "get": {
+        "description": "Calendar dates and forecast hours follow the resolved local timezone. Temperature unit affects presentation.",
         "parameters": [
           {
             "in": "query",
@@ -12785,6 +12833,7 @@
     },
     "/api/weather/forecast": {
       "get": {
+        "description": "Calendar dates and forecast hours follow the resolved local timezone. Temperature unit affects presentation.",
         "parameters": [
           {
             "in": "query",
@@ -12969,6 +13018,7 @@
     },
     "/api/weather/historical": {
       "get": {
+        "description": "Use completed local calendar dates in YYYY-MM-DD format. Temperature unit affects presentation.",
         "parameters": [
           {
             "in": "query",
@@ -13285,6 +13335,7 @@
     },
     "/api/weather/historical/export": {
       "get": {
+        "description": "Returns the selected file format. The filename and media type are carried in standard response headers.",
         "parameters": [
           {
             "in": "query",
@@ -13617,6 +13668,7 @@
     },
     "/api/weather/hourly": {
       "get": {
+        "description": "Calendar dates and forecast hours follow the resolved local timezone. Temperature unit affects presentation.",
         "parameters": [
           {
             "in": "query",
@@ -13807,6 +13859,7 @@
     },
     "/api/weather/overview": {
       "get": {
+        "description": "Calendar dates and forecast hours follow the resolved local timezone. Temperature unit affects presentation.",
         "parameters": [
           {
             "in": "query",

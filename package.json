@@ -1,9 +1,11 @@
 {
   "name": "weatherwise-ai",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "engines": {
-    "node": "22.x"
+    "node": "22.x",
+    "npm": ">=10 <12"
   },
   "scripts": {
     "verify": "npm run verify --prefix backend && npm run lint --prefix frontend && node frontend/node_modules/typescript/bin/tsc --noEmit -p frontend/tsconfig.json && npm run test --prefix frontend && npm run build --prefix frontend",
@@ -14,7 +16,7 @@
     "lint": "npm run lint --prefix backend && npm run lint --prefix frontend",
     "test": "npm run test --prefix backend && npm run test --prefix frontend",
     "format": "npm run format --prefix backend && npm run format --prefix frontend",
-    "install:all": "npm install && cd backend && npm install && cd .. && cd frontend && npm install",
+    "install:all": "npm ci && npm ci --prefix backend && npm ci --prefix frontend",
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down",
     "db:migrate": "npm run db:migrate --prefix backend --",
@@ -36,9 +38,50 @@
     "verify:e2e": "npm run test:e2e:smoke && npm run e2e:traceability && npm run eval:ai:det",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:node": "node scripts/check-node.mjs",
-    "test:e2e:live": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/live/playwright.config.ts"
+    "test:e2e:live": "node frontend/node_modules/@playwright/test/cli.js test -c frontend/e2e/live/playwright.config.ts",
+    "setup": "node --experimental-strip-types scripts/docs/setup.ts",
+    "doctor": "node --experimental-strip-types scripts/docs/setup.ts --doctor",
+    "db:studio": "npm run db:studio --prefix backend",
+    "docs:lint": "node node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs && node node_modules/cspell/bin.mjs --no-progress --no-summary",
+    "docs:links": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts links",
+    "docs:check": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts check",
+    "docs:generate": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts generate",
+    "docs:api": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts api",
+    "docs:cookbook": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/cookbook.ts",
+    "docs:rehearse": "node --experimental-strip-types scripts/docs/rehearse.ts",
+    "docs:licenses": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts licenses",
+    "check:env": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts env",
+    "media:capture": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/media.ts",
+    "demo:seed": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/demo.ts seed",
+    "demo:reset": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/demo.ts reset",
+    "demo:check": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/demo.ts check",
+    "demo:script:check": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts demo-check",
+    "demo:srt": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts srt",
+    "submission:check": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts submission",
+    "release:notes": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts release-notes",
+    "release:zip": "node backend/node_modules/tsx/dist/cli.mjs scripts/docs/main.ts release-zip",
+    "test:docs": "node backend/node_modules/typescript/bin/tsc -p tsconfig.docs.json && node backend/node_modules/eslint/bin/eslint.js -c scripts/docs/eslint.config.mjs scripts/docs --max-warnings 0 && node backend/node_modules/tsx/dist/cli.mjs --test scripts/docs/tooling.test.ts"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
-  }
+    "concurrently": "^9.2.1",
+    "cspell": "9.6.4",
+    "markdownlint-cli2": "0.24.2"
+  },
+  "description": "Weather and travel planner with a grounded assistant.",
+  "license": "MIT",
+  "author": "Mohamed Rishan Akeel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant.git"
+  },
+  "homepage": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant#readme",
+  "bugs": {
+    "url": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant/issues"
+  },
+  "keywords": [
+    "weather",
+    "travel",
+    "forecast",
+    "assistant"
+  ]
 }

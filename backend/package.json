@@ -1,10 +1,11 @@
 {
   "name": "weatherwise-api",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": "22.x"
+    "node": "22.x",
+    "npm": ">=10 <12"
   },
   "scripts": {
     "predev": "npm run db:generate",
@@ -44,6 +45,7 @@
     "db:generate": "node ./node_modules/prisma/build/index.js generate",
     "db:migrate": "node ./node_modules/prisma/build/index.js migrate dev",
     "db:deploy": "node ./node_modules/prisma/build/index.js migrate deploy",
+    "db:status": "node ./node_modules/prisma/build/index.js migrate status",
     "db:migrate:deploy": "node ./node_modules/tsx/dist/cli.mjs scripts/migrate-deploy.ts",
     "db:maintenance": "node ./node_modules/tsx/dist/cli.mjs scripts/db-maintenance.ts",
     "smoke:live": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-live.ts",
@@ -51,7 +53,8 @@
     "db:studio": "node ./node_modules/prisma/build/index.js studio",
     "smoke:geocoding": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-geocoding.ts",
     "smoke:weather": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-weather.ts",
-    "smoke:historical": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-historical.ts"
+    "smoke:historical": "node ./node_modules/tsx/dist/cli.mjs scripts/smoke-historical.ts",
+    "docs:api": "node ./node_modules/tsx/dist/cli.mjs ../scripts/docs/main.ts api"
   },
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "9.3.0",
@@ -100,5 +103,23 @@
     "@prisma/config": {
       "effect": "3.22.1"
     }
-  }
+  },
+  "description": "Express API and deterministic planning engines for WeatherWise AI.",
+  "license": "MIT",
+  "author": "Mohamed Rishan Akeel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant.git",
+    "directory": "backend"
+  },
+  "homepage": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant#readme",
+  "bugs": {
+    "url": "https://github.com/Akeel-Rishan/WeatherWise-AI---Intelligent-Weather---Travel-Assistant/issues"
+  },
+  "keywords": [
+    "weather",
+    "travel",
+    "forecast",
+    "assistant"
+  ]
 }

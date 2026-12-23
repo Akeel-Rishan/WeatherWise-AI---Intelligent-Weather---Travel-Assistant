@@ -1,0 +1,9 @@
+name: Feature request
+description: Describe a workflow the app could support
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: User goal and current workaround
+    validations:
+      required: true

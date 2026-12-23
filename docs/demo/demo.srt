@@ -1,0 +1,109 @@
+1
+00:00:00,000 --> 00:00:05,000
+WeatherWise brings the forecast, outdoor
+planning, and an assistant together. Here
+
+2
+00:00:05,000 --> 00:00:10,000
+is the dashboard for Colombo, with
+conditions and a short forecast summary.
+
+3
+00:00:10,000 --> 00:00:15,000
+Search shows matching places with their
+regions, so London in Ontario is easy to
+
+4
+00:00:15,000 --> 00:00:20,000
+distinguish. You can also enter
+coordinates, try a postal code or
+
+5
+00:00:20,000 --> 00:00:25,000
+landmark, or choose your current location.
+
+6
+00:00:25,000 --> 00:00:31,500
+Pick a day to inspect its hours. The
+temperature and rain charts show how the
+
+7
+00:00:31,500 --> 00:00:38,000
+forecast changes across the day, with a
+data table available for each chart.
+
+8
+00:00:38,000 --> 00:00:44,667
+I asked about spending a weekend in Ella
+with friends. The assistant can retrieve
+
+9
+00:00:44,667 --> 00:00:51,333
+forecast data and use the planner. Details
+shows what it used. If the model is
+
+10
+00:00:51,333 --> 00:00:58,000
+unavailable, the app can present an answer
+directly from the weather data.
+
+11
+00:00:58,000 --> 00:01:02,000
+Compare the same dates and activity across
+destinations. The planner computes scores
+
+12
+00:01:02,000 --> 00:01:06,000
+and rankings from forecast data. The trip
+planner also builds an itinerary and a
+
+13
+00:01:06,000 --> 00:01:10,000
+packing checklist.
+
+14
+00:01:10,000 --> 00:01:17,333
+Explorer answers a different question,
+what the weather was like. I can inspect
+
+15
+00:01:17,333 --> 00:01:24,667
+the readings, save the date range with a
+note, and revisit it later. Export
+
+16
+00:01:24,667 --> 00:01:32,000
+downloads a CSV with the daily data so I
+can continue working in a spreadsheet.
+
+17
+00:01:32,000 --> 00:01:37,000
+Drop a pin to see the weather at a point
+and set that place for the dashboard. The
+
+18
+00:01:37,000 --> 00:01:42,000
+map also has keyboard-friendly controls.
+
+19
+00:01:42,000 --> 00:01:45,333
+The About page credits the developer, PM
+Accelerator, and the data providers. The
+
+20
+00:01:45,333 --> 00:01:48,667
+repository includes browser tests,
+evaluation results, accessibility
+
+21
+00:01:48,667 --> 00:01:52,000
+evidence, and deployment instructions.
+
+22
+00:01:52,000 --> 00:01:56,000
+Try WeatherWise AI, or open the repository
+to see how the forecast and planning
+
+23
+00:01:56,000 --> 00:02:00,000
+features work.

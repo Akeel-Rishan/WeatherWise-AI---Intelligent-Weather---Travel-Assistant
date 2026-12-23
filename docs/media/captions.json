@@ -1,0 +1,46 @@
+{
+  "dashboard-light.jpg": {
+    "alt": "Dashboard for Colombo in light theme",
+    "caption": "Dashboard · light"
+  },
+  "dashboard-dark.jpg": {
+    "alt": "Dashboard for Colombo in dark theme",
+    "caption": "Dashboard · dark"
+  },
+  "dashboard-mobile.jpg": {
+    "alt": "Dashboard for Colombo on a mobile viewport",
+    "caption": "Dashboard · mobile"
+  },
+  "assistant.jpg": {
+    "alt": "Weather assistant response and details",
+    "caption": "Assistant"
+  },
+  "forecast-charts.jpg": {
+    "alt": "Temperature and precipitation chart panels",
+    "caption": "Forecast charts"
+  },
+  "history-explorer.jpg": {
+    "alt": "Historical weather explorer with a completed range",
+    "caption": "Historical explorer"
+  },
+  "saved-records.jpg": {
+    "alt": "Saved historical weather records",
+    "caption": "Saved records"
+  },
+  "destination-comparison.jpg": {
+    "alt": "Destination comparison and suitability result",
+    "caption": "Destination comparison"
+  },
+  "trip-plan.jpg": {
+    "alt": "Daily trip plan with a packing checklist",
+    "caption": "Trip and packing"
+  },
+  "map.jpg": {
+    "alt": "Map view and its loading or key availability state",
+    "caption": "Map"
+  },
+  "about.jpg": {
+    "alt": "WeatherWise AI About and attribution",
+    "caption": "About"
+  }
+}

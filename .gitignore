@@ -13,3 +13,12 @@ next-env.d.ts
 /reports/
 /backend/evals/reports/
 /backend/.stryker-tmp/
+/docs/submission/gate-report.md
+/weatherwise-ai-v*.zip
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+Desktop.ini
+/docs/media/*.mp4
+/docs/media/*.mov

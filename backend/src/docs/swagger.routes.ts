@@ -2,10 +2,10 @@ import { Router } from 'express';
 import swaggerUi from 'swagger-ui-express';
 
 import { API_PREFIX } from '../config/constants.js';
-import { buildOpenApiDocument } from './openapi.js';
+import { apiVersion, buildOpenApiDocument } from './openapi.js';
 
 const options = {
-  customSiteTitle: 'WeatherWise AI API',
+  customSiteTitle: `WeatherWise AI API · ${apiVersion}`,
   swaggerOptions: { url: `${API_PREFIX}/docs.json`, validatorUrl: null },
 };
 

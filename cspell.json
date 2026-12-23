@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "files": ["*.md", "docs/**/*.md"],
+  "ignorePaths": ["docs/submission/gate-report.md", "node_modules/**", "reports/**"],
+  "ignoreRegExpList": ["MarkdownCodeBlock", "MarkdownInlineCode", "Urls", "HexValues", "HtmlEntities", "/<!--[^]*?-->/g", "/\u0060[^\u0060]+\u0060/g"],
+  "dictionaryDefinitions": [
+    {"name":"weatherwise","path":"docs/.cspell/project-words.txt","addWords":true}
+  ],
+  "dictionaries": ["weatherwise"]
+}

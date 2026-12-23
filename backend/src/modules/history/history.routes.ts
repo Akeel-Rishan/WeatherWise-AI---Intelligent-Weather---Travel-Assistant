@@ -203,6 +203,7 @@ openApiRegistry.registerPath({
           schema: createRecordBody.openapi({
             example: { location, ...dateRange, unit: 'celsius', notes: 'PRD example' },
           }),
+          example: { location, ...dateRange, unit: 'celsius', notes: 'PRD example' },
         },
       },
     },
@@ -258,6 +259,7 @@ openApiRegistry.registerPath({
           schema: patchRecordBody.openapi({
             example: { endDate: '2026-12-12', notes: 'Extended the date range' },
           }),
+          example: { notes: 'Updated notes for review' },
         },
       },
     },

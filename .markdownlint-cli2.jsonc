@@ -1,0 +1,14 @@
+{
+  "globs": ["*.md", "docs/**/*.md"],
+  "ignores": ["docs/submission/gate-report.md"],
+  "config": {
+    "default": false,
+    "MD013": false,
+    "MD024": { "siblings_only": true },
+    "MD025": true,
+    "MD033": false,
+    "MD040": true,
+    "MD041": true,
+    "MD045": true
+  }
+}

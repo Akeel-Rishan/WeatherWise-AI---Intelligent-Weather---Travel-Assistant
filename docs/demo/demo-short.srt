@@ -1,0 +1,29 @@
+1
+00:00:00,000 --> 00:00:08,000
+WeatherWise combines forecasts, outdoor
+planning, and weather answers in one app.
+
+2
+00:00:08,000 --> 00:00:18,000
+Ask about a weekend in Ella. The assistant
+uses approved tools and shows details
+
+3
+00:00:18,000 --> 00:00:28,000
+behind its reply. Weather data can still
+be shown if the model is unavailable.
+
+4
+00:00:28,000 --> 00:00:38,000
+Explore past weather for a place and date
+range. Save a result, revisit it in Saved
+
+5
+00:00:38,000 --> 00:00:48,000
+records, and download the daily figures as
+a CSV.
+
+6
+00:00:48,000 --> 00:00:56,000
+Try the app or visit the repository for
+instructions, tests, and data sources.

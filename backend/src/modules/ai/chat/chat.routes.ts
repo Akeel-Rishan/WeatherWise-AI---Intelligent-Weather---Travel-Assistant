@@ -60,7 +60,14 @@ const errorResponses = {
   503: commonErrors[503],
   504: commonErrors[504],
 };
-const body = { content: { 'application/json': { schema: chatBody } } };
+const body = {
+  content: {
+    'application/json': {
+      schema: chatBody,
+      example: { message: 'Will it rain in Colombo today?' },
+    },
+  },
+};
 openApiRegistry.registerPath({
   method: 'post',
   path: '/api/ai/chat',

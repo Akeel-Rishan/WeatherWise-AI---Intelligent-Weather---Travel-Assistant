@@ -12,6 +12,7 @@ export default defineConfig({
       'e2e/a11y/**',
       'e2e/specs/**',
       'e2e/live/**',
+      'e2e/media/**',
       'scripts/production-config.test.mjs',
     ],
     setupFiles: ['./vitest.setup.ts'],

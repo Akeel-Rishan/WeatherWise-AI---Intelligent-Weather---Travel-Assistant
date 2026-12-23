@@ -14,7 +14,7 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -31,7 +31,7 @@ jobs:
   backend-static:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -54,7 +54,7 @@ jobs:
     env:
       TZ: ${{ matrix.zone }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -88,7 +88,7 @@ jobs:
       DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
       NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v7
@@ -135,7 +135,7 @@ jobs:
       DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
       NOMINATIM_USER_AGENT: 'WeatherWiseAI/1.0 (contact: test@example.invalid)'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -161,7 +161,7 @@ jobs:
     env:
       NEXT_PUBLIC_API_URL: https://api.example.invalid
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -176,7 +176,7 @@ jobs:
   security-info:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -216,7 +216,7 @@ jobs:
     env:
       DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -262,7 +262,7 @@ jobs:
     env:
       DATABASE_URL_TEST: postgresql://weatherwise_test:weatherwise_test_local@127.0.0.1:5433/weatherwise_test
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

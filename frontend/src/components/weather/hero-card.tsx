@@ -6,7 +6,7 @@ import type { ReactNode, Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { focusLocationSearch } from '@/lib/focus-location-search';
-import { getCountryFlagEmoji, secondaryLabel } from '@/lib/format-location';
+import { secondaryLabel } from '@/lib/format-location';
 import {
   formatPercent,
   formatTemp,
@@ -84,7 +84,6 @@ export function HeroCard({
   const { current, daily, meta, location: forecastLocation } = weather;
   const unitSymbol = meta.units.temperature;
   const today = daily.find((day) => day.isToday);
-  const flag = getCountryFlagEmoji(location.countryCode);
   const secondary = secondaryLabel(location);
   const temperature = formatWeatherNumber(current.temperature);
   const wind = formatWind(current.wind.speed, meta.units.wind);
@@ -105,9 +104,9 @@ export function HeroCard({
         <>
           <span
             aria-hidden="true"
-            className="mr-1 grid size-9 shrink-0 place-items-center rounded-xl border bg-card/70 text-base sm:size-10"
+            className="mr-1 grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground sm:size-10"
           >
-            {flag ?? <MapPin className="size-4 text-brand-text" />}
+            <MapPin className="size-5" strokeWidth={1.75} />
           </span>
           <div className="min-w-0 flex-1">
             <h2
@@ -166,19 +165,14 @@ export function HeroCard({
         </>
       }
       condition={
-        <div className="relative grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 lg:w-auto lg:max-w-full lg:gap-6">
-          <div className="relative isolate grid place-items-center lg:p-3">
-            <span
-              aria-hidden="true"
-              className="weather-orb absolute -z-10 size-[115%] rounded-full"
-            />
-            <WeatherIcon
-              condition={current.condition}
-              size="xl"
-              className="text-[var(--weather-tint)]"
-            />
-          </div>
+        <div className="grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
+          <WeatherIcon
+            condition={current.condition}
+            size="xl"
+            className="text-[var(--weather-tint)]"
+          />
           <div className="min-w-0">
+            <p className="mb-1 text-xs font-medium text-content-muted">Current conditions</p>
             <p className="text-lg leading-tight font-semibold sm:text-xl lg:text-2xl">
               {current.condition.label}
             </p>

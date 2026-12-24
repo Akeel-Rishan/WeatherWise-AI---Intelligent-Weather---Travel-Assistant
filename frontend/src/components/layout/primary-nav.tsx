@@ -27,10 +27,10 @@ export function PrimaryNav({
               onClick={onNavigate}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium whitespace-nowrap transition-colors',
+                'relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors',
                 isActive
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  ? 'bg-accent font-semibold text-accent-foreground before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary'
+                  : 'text-content-muted hover:bg-muted hover:text-foreground',
                 collapsed && 'justify-center px-0',
               )}
             >

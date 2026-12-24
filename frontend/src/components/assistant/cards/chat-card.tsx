@@ -1,6 +1,6 @@
+import { MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { SavedDataBadge } from '@/components/weather/last-updated';
-import { getCountryFlagEmoji } from '@/lib/format-location';
 import { unitSymbol } from '@/lib/chat/card-adapters';
 import type { Card } from '@/types/chat';
 import { CardActions } from './card-actions';
@@ -15,7 +15,6 @@ export function ChatCard({
   children: ReactNode;
 }) {
   const name = card.location?.displayName.text;
-  const flag = getCountryFlagEmoji(card.location?.countryCode ?? null);
   const fetched = card.meta.fetchedAt
     ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(
         new Date(card.meta.fetchedAt),
@@ -26,15 +25,18 @@ export function ChatCard({
       aria-label={[card.title, name, summary, card.meta.stale ? 'Saved data' : null]
         .filter(Boolean)
         .join(' · ')}
-      className="min-w-0 overflow-hidden rounded-2xl border bg-background/75"
+      className="min-w-0 overflow-hidden rounded-lg border bg-background/75"
     >
       <div className="flex flex-wrap items-start justify-between gap-2 border-b bg-muted/35 px-4 py-3">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold">{card.title}</h2>
           {name && (
-            <p className="truncate text-xs text-content-muted" title={name}>
-              {flag && <span aria-hidden>{flag} </span>}
-              {name}
+            <p
+              className="flex min-w-0 items-center gap-1.5 text-xs text-content-muted"
+              title={name}
+            >
+              <MapPin aria-hidden="true" className="size-3.5 shrink-0" strokeWidth={1.75} />
+              <span className="min-w-0 truncate">{name}</span>
             </p>
           )}
         </div>

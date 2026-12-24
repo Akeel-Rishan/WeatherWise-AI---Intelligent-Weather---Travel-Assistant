@@ -3,8 +3,8 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export const heroChipClass =
-  'flex min-h-14 min-w-0 items-center gap-2 rounded-xl border bg-card/75 px-2.5 py-1.5 max-[359px]:min-h-16 sm:px-3';
-export const heroReadingSize = 'min-h-[10.75rem] lg:min-h-[12rem]';
+  'flex min-h-14 min-w-0 items-center gap-2 rounded-lg border bg-card/75 px-2.5 py-1.5 max-[359px]:min-h-16 sm:px-3';
+export const heroReadingSize = 'min-h-40 sm:min-h-44';
 export const statCardSize = 'min-h-44';
 export const statWideClass = 'md:col-span-2';
 export const statFullRowClass = 'col-span-2';
@@ -50,15 +50,17 @@ export function WeatherHeroLayout({
       )}
       {...props}
     >
-      <header className="flex min-h-16 min-w-0 items-center gap-1 pt-1 sm:gap-2">{header}</header>
-      <div className="grid gap-2 pb-3 sm:gap-3 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+      <header className="flex min-h-16 min-w-0 items-center gap-1 border-b py-2 sm:gap-2">
+        {header}
+      </header>
+      <div className="grid gap-3 py-3 sm:grid-cols-2 sm:items-center sm:gap-5 lg:grid-cols-[1.05fr_0.95fr]">
         <div
           data-hero-reading
           className={cn('flex min-w-0 flex-col justify-center', heroReadingSize)}
         >
           {reading}
         </div>
-        <div className="weather-condition relative isolate flex min-h-24 min-w-0 items-center lg:min-h-[12rem] lg:justify-center">
+        <div className="weather-condition relative isolate flex min-h-24 min-w-0 items-center rounded-xl border bg-card/60 p-3 sm:min-h-32 sm:p-4 lg:p-5">
           {condition}
         </div>
       </div>
@@ -68,7 +70,6 @@ export function WeatherHeroLayout({
       <footer className="mt-3 flex min-h-12 flex-wrap items-center gap-x-2 border-t pt-1 text-xs text-content-muted sm:gap-x-3">
         {footer}
       </footer>
-      {/* The future AI summary belongs after the footer. */}
     </article>
   );
 }

@@ -1,4 +1,3 @@
-import { Sparkles } from 'lucide-react';
 import { StarterCards } from './starter-cards';
 
 export function EmptyState({
@@ -11,17 +10,11 @@ export function EmptyState({
   onSend: (value: string) => void;
 }) {
   return (
-    <section className="mx-auto w-full py-4 sm:py-8">
-      <span className="mb-3 grid size-11 place-items-center rounded-xl bg-primary/10 text-brand-text">
-        <Sparkles className="size-5" aria-hidden="true" />
-      </span>
-      <h2 className="max-w-xl text-xl leading-tight font-semibold tracking-tight sm:text-3xl">
+    <section className="w-full py-4 sm:py-8">
+      <h2 className="max-w-xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
         Ask about the weather, your plans, or your trip
       </h2>
-      <p className="mt-2 text-sm text-content-muted">
-        Check forecasts, plan what to pack, or look back at past weather.
-      </p>
-      <p className="mt-1 mb-4 text-xs text-content-muted">
+      <p className="mt-2 mb-5 max-w-prose text-sm leading-relaxed text-pretty text-content-muted sm:mb-6">
         {location
           ? `Questions without a place use ${location}.`
           : 'Include a place in your question to get local weather.'}

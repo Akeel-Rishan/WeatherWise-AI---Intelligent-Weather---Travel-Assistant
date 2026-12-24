@@ -51,9 +51,10 @@ export function HeroSkeleton() {
         </>
       }
       condition={
-        <div className="flex items-center gap-3 lg:gap-6">
-          <SkeletonCircle className="size-16 sm:size-20 lg:size-[clamp(6rem,10vw,9rem)]" />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <SkeletonCircle className="size-14 sm:size-16 lg:size-20" />
           <div className="grid gap-2">
+            <Skeleton className="h-3 w-24" />
             <Skeleton className="h-5 w-24" />
             <Skeleton className="h-3 w-28" />
           </div>

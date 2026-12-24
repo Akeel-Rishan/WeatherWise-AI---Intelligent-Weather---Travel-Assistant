@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { MessagesSquare } from 'lucide-react';
 import { memo } from 'react';
 import { SectionErrorBoundary } from '@/components/feedback/section-error-boundary';
 import { unitSymbol } from '@/lib/chat/card-adapters';
@@ -62,13 +62,13 @@ export const AssistantMessage = memo(function AssistantMessage({
   return (
     <article
       aria-label="Assistant replied"
-      className="group flex min-w-0 max-w-[90%] items-start gap-2 sm:max-w-[95%] sm:gap-3"
+      className="group flex min-w-0 max-w-3xl items-start gap-2 sm:gap-3"
     >
-      <span className="grid size-7 shrink-0 place-items-center rounded-lg border border-primary/20 bg-linear-to-br from-primary/15 to-brand-cyan/20 text-brand-text sm:size-8">
-        <Sparkles aria-hidden="true" className="size-4" />
+      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground sm:size-8">
+        <MessagesSquare aria-hidden="true" className="size-4" strokeWidth={1.75} />
       </span>
       <div className="min-w-0 flex-1 space-y-1">
-        <div className="space-y-3 rounded-2xl rounded-tl-md border bg-card p-2.5 shadow-xs sm:p-4">
+        <div className="space-y-3 rounded-xl rounded-tl-sm border bg-card p-3 sm:p-4">
           <DegradedNotice response={response} />
           <MessageText text={response.reply.text} />
           {!blocked && clarification && (

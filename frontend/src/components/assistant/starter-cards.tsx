@@ -1,10 +1,21 @@
-import { Activity, Clock, CloudRain, Compass, History, Luggage, Scale, Shirt } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  CloudRain,
+  Compass,
+  Footprints,
+  History,
+  Luggage,
+  Scale,
+  Shirt,
+} from 'lucide-react';
+import { useId } from 'react';
 import { getStarters } from '@/lib/chat/starters';
 
 const icons = {
   rain: CloudRain,
   clothing: Shirt,
-  sports: Activity,
+  sports: Footprints,
   timing: Clock,
   travel: Compass,
   compare: Scale,
@@ -20,30 +31,44 @@ export function StarterCards({
   disabled: boolean;
   onSend: (value: string) => void;
 }) {
+  const headingId = useId();
   return (
-    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-      {getStarters(hasLocation).map((item) => {
-        const Icon = icons[item.id];
-        return (
-          <button
-            key={item.id}
-            type="button"
-            disabled={disabled}
-            onClick={() => onSend(item.text)}
-            className="group flex min-h-14 min-w-0 items-start gap-2 rounded-xl border bg-card p-2.5 text-left shadow-xs hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
-          >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-brand-text">
-              <Icon className="size-4" aria-hidden="true" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-xs font-semibold text-content-muted">
-                {item.category}
-              </span>
-              <span className="block text-sm leading-snug font-medium">{item.label}</span>
-            </span>
-          </button>
-        );
-      })}
-    </div>
+    <section aria-labelledby={headingId}>
+      <h3 id={headingId} className="mb-2 text-sm font-semibold">
+        Suggested questions
+      </h3>
+      <ul className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
+        {getStarters(hasLocation).map((item) => {
+          const Icon = icons[item.id];
+          return (
+            <li key={item.id} className="min-w-0 bg-card">
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => onSend(item.text)}
+                className="group flex h-full min-h-16 w-full min-w-0 items-center gap-3 px-3 py-2.5 text-left hover:bg-accent focus-visible:-outline-offset-2 disabled:opacity-60 sm:px-4"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-content-muted">
+                  <Icon className="size-4" aria-hidden="true" strokeWidth={1.75} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-medium text-content-muted">
+                    {item.category}
+                  </span>
+                  <span className="block text-sm leading-snug font-semibold wrap-anywhere">
+                    {item.label}
+                  </span>
+                </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-content-muted group-hover:text-brand-text"
+                  strokeWidth={1.75}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

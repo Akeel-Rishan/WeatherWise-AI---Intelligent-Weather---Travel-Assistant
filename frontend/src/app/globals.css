@@ -265,14 +265,6 @@ button,
     );
 }
 
-.weather-orb {
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--weather-tint, var(--weather-cloud)) 13%, transparent),
-    transparent 70%
-  );
-}
-
 .forecast-scroll {
   scrollbar-width: none;
 }

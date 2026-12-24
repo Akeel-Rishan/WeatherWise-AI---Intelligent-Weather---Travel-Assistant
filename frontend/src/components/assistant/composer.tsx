@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUp, Square } from 'lucide-react';
+import { SendHorizontal, Square } from 'lucide-react';
 import { useRef, type KeyboardEvent, type RefObject } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -51,7 +51,7 @@ export function Composer({
   return (
     <footer data-assistant-composer className="shrink-0 pt-2 pb-[env(safe-area-inset-bottom)]">
       <form
-        className="rounded-2xl border bg-card p-2 shadow-sm focus-within:border-primary"
+        className="rounded-xl border border-input bg-card p-2 focus-within:border-primary"
         onSubmit={(event) => {
           event.preventDefault();
           submit();
@@ -99,11 +99,11 @@ export function Composer({
                   <Button
                     type="submit"
                     size="icon"
-                    className="size-11 rounded-xl"
+                    className="size-11 rounded-lg"
                     aria-label="Send message"
                     disabled={!canSend}
                   >
-                    <ArrowUp aria-hidden="true" />
+                    <SendHorizontal aria-hidden="true" strokeWidth={1.75} />
                   </Button>
                 </span>
               </TooltipTrigger>

@@ -1,8 +1,8 @@
-import { Compass, History, Info, LayoutDashboard, Map, Sparkles } from 'lucide-react';
+import { Compass, History, Info, LayoutDashboard, Map, MessagesSquare } from 'lucide-react';
 
 export const navigation = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/assistant', label: 'AI Assistant', icon: Sparkles },
+  { href: '/assistant', label: 'AI Assistant', icon: MessagesSquare },
   { href: '/travel-planner', label: 'Travel Planner', icon: Compass },
   { href: '/map', label: 'Weather Map', icon: Map },
   { href: '/history', label: 'Weather History', icon: History },

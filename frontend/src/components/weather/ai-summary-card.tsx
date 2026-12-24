@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, Info, Sparkles } from 'lucide-react';
+import { ArrowRight, FileText, Info } from 'lucide-react';
 import Link from 'next/link';
 import { useId } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -49,8 +49,8 @@ export function AiSummaryCard({ data, updating = false }: { data: AiSummary; upd
         />
       )}
       <header className="flex flex-wrap items-center gap-2">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-primary/15 bg-primary/10 text-brand-text">
-          <Sparkles className="size-4" aria-hidden="true" />
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-secondary-foreground">
+          <FileText className="size-4" aria-hidden="true" strokeWidth={1.75} />
         </span>
         <div className="mr-auto">
           <p className="text-xs text-content-muted">Weather summary</p>
@@ -93,7 +93,7 @@ export function AiSummaryCard({ data, updating = false }: { data: AiSummary; upd
               return (
                 <li
                   key={tip.id}
-                  className="flex max-w-full items-start gap-1.5 rounded-xl border bg-muted/40 px-2.5 py-1.5 text-xs leading-snug"
+                  className="flex max-w-full items-start gap-2 rounded-md bg-muted px-2.5 py-1.5 text-sm leading-snug"
                 >
                   <Icon aria-hidden="true" className="size-4 shrink-0 text-brand-text" />
                   <span>{tip.text}</span>
@@ -129,7 +129,7 @@ export function AiSummaryCard({ data, updating = false }: { data: AiSummary; upd
           className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-md font-semibold text-brand-text hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           href={'/assistant?q=' + encodeURIComponent(questions[data.period])}
         >
-          Ask a follow-up <ArrowUpRight aria-hidden="true" className="size-4" />
+          Ask a follow-up <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
         </Link>
       </footer>
     </section>

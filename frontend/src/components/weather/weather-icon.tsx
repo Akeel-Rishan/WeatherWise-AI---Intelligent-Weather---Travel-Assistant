@@ -6,7 +6,7 @@ const sizes = {
   sm: 'size-4',
   md: 'size-6',
   lg: 'size-10',
-  xl: 'size-16 sm:size-20 lg:size-[clamp(6rem,10vw,9rem)]',
+  xl: 'size-14 sm:size-16 lg:size-20',
 };
 
 export function WeatherIcon({

@@ -4,7 +4,7 @@ import {
   CloudSun,
   Map,
   Scale,
-  Sparkles,
+  MessagesSquare,
   Timer,
   Waypoints,
 } from 'lucide-react';
@@ -14,7 +14,7 @@ import { CAPABILITIES } from '@/content/about';
 
 const icons = {
   weather: CloudSun,
-  assistant: Sparkles,
+  assistant: MessagesSquare,
   trip: Waypoints,
   activities: Timer,
   compare: Scale,

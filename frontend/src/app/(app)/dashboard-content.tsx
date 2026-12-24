@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutDashboard, MapPin } from 'lucide-react';
+import { ArrowRight, LayoutDashboard, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -43,36 +43,46 @@ function EmptyLocation({ onSelect }: { onSelect: () => void }) {
   }
 
   return (
-    <Card className="items-center gap-0 rounded-2xl px-4 py-8 text-center shadow-xs sm:px-8 sm:py-12">
-      <span className="grid size-11 place-items-center rounded-xl border bg-accent text-accent-foreground">
-        <MapPin aria-hidden="true" className="size-5" />
-      </span>
-      <h2 className="mt-4 text-xl font-semibold sm:text-2xl">
-        Where do you want the forecast for?
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-content-muted">
-        No location permission needed. Just search for a place.
-      </p>
-      <div className="mt-5 w-full max-w-md text-left">
-        <LocationSearch variant="inline" showGeolocate onSelect={onSelect} />
-      </div>
-      <GeolocateButton className="mt-3" onSelect={onSelect} />
-      <div className="mt-6 w-full max-w-xl">
-        <h3 className="mb-2 text-xs font-semibold text-content-muted">Popular destinations</h3>
-        <div className="flex flex-wrap justify-center gap-2">
-          {popularLocations.map((location) => (
-            <Button
-              key={location.id}
-              type="button"
-              variant="secondary"
-              className="min-h-11 rounded-full px-4"
-              onClick={() => selectPreset(location)}
-            >
-              {location.name}
-            </Button>
-          ))}
+    <Card className="grid gap-0 rounded-2xl p-0 shadow-xs xl:grid-cols-2">
+      <section className="flex min-w-0 flex-col justify-center px-4 py-6 sm:p-8">
+        <h2 className="max-w-sm text-2xl leading-tight font-semibold text-balance sm:text-3xl">
+          Where do you want the forecast for?
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-pretty text-content-muted">
+          Search by city, postal code, or coordinates.
+        </p>
+        <div className="mt-5 w-full max-w-md">
+          <LocationSearch variant="inline" showGeolocate onSelect={onSelect} />
         </div>
-      </div>
+        <GeolocateButton className="mt-3 self-start" onSelect={onSelect} />
+      </section>
+      <section className="min-w-0 rounded-b-2xl border-t bg-muted/60 px-4 py-5 sm:px-8 sm:py-6 xl:rounded-l-none xl:rounded-r-2xl xl:border-t-0 xl:border-l">
+        <h3 className="mb-3 text-sm font-semibold">Popular destinations</h3>
+        <ul className="grid gap-x-3 sm:grid-cols-2">
+          {popularLocations.map((location) => (
+            <li key={location.id} className="min-w-0 border-t">
+              <Button
+                type="button"
+                variant="ghost"
+                className="group h-auto min-h-11 w-full justify-start gap-2 rounded-md px-2 py-2 text-left whitespace-normal"
+                onClick={() => selectPreset(location)}
+              >
+                <MapPin
+                  aria-hidden="true"
+                  className="shrink-0 text-content-muted"
+                  strokeWidth={1.75}
+                />
+                <span className="min-w-0 flex-1 wrap-anywhere">{location.name}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="shrink-0 text-content-muted group-hover:text-brand-text"
+                  strokeWidth={1.75}
+                />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </section>
     </Card>
   );
 }

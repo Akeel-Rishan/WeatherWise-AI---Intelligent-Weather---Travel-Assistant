@@ -8,6 +8,7 @@ import { useSettingsStore } from '@/stores/settings-store';
 import { answer, clarification, fallback, withMessageId } from '@/test/fixtures/chat/fixtures';
 import { ApiError } from '@/types/api';
 import type { ChatEvent, ChatResponse } from '@/types/chat';
+import { AssistantHeader } from './assistant-header';
 import { AssistantPage } from './assistant-page';
 
 const mocks = vi.hoisted(() => ({
@@ -170,6 +171,28 @@ it('shows the unavailable banner and keeps past replies in their original unit',
   act(() => useSettingsStore.setState({ temperatureUnit: 'fahrenheit' }));
   expect(screen.getByText('Shown in °C')).toBeVisible();
   expect(screen.getAllByText('27.8°C').length).toBeGreaterThan(0);
+});
+
+it('confirms a long conversation reset and restores focus when cancelled', async () => {
+  const onNewChat = vi.fn();
+  render(
+    <AssistantHeader count={8} onNewChat={onNewChat}>
+      {null}
+    </AssistantHeader>,
+  );
+  const trigger = screen.getByRole('button', { name: 'New chat' });
+
+  fireEvent.click(trigger);
+  const dialog = screen.getByRole('alertdialog', { name: 'Start a new chat?' });
+  const cancel = within(dialog).getByRole('button', { name: 'Cancel' });
+  expect(cancel).toHaveFocus();
+  fireEvent.keyDown(cancel, { key: 'Escape' });
+  await waitFor(() => expect(trigger).toHaveFocus());
+  expect(onNewChat).not.toHaveBeenCalled();
+
+  fireEvent.click(trigger);
+  fireEvent.click(screen.getByRole('button', { name: 'Start new' }));
+  await waitFor(() => expect(onNewChat).toHaveBeenCalledOnce());
 });
 
 it('keeps an open conversation on session reset and offers the daily-limit state without retry', async () => {

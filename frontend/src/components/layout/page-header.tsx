@@ -16,17 +16,17 @@ export function PageHeader({
   titleClassName?: string;
 }) {
   return (
-    <div className="motion-reveal mb-6 flex items-start gap-3.5 sm:mb-8 sm:gap-4">
+    <div className="motion-reveal mb-5 flex items-start gap-3 border-b pb-4 sm:mb-6 sm:gap-4 sm:pb-5">
       {mark ??
         (Icon && (
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl border bg-card text-brand-text shadow-xs sm:size-12">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground sm:size-11">
             <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
           </span>
         ))}
       <div className="min-w-0">
         <h1
           className={cn(
-            'text-[1.625rem] leading-tight font-semibold sm:text-[2rem]',
+            'text-2xl leading-tight font-semibold text-balance sm:text-3xl',
             titleClassName,
           )}
         >

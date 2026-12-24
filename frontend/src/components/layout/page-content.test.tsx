@@ -1,12 +1,14 @@
 import { render, screen } from '@testing-library/react';
-import { CloudSun, Sparkles } from 'lucide-react';
+import { CloudSun, MessagesSquare } from 'lucide-react';
 import { expect, test } from 'vitest';
 
 import { ComingSoon } from '@/components/layout/coming-soon';
 import { PageHeader } from '@/components/layout/page-header';
 
 test('renders the page title and description under a single level-one heading', () => {
-  render(<PageHeader title="AI Assistant" description="Ask about the weather." icon={Sparkles} />);
+  render(
+    <PageHeader title="AI Assistant" description="Ask about the weather." icon={MessagesSquare} />,
+  );
   expect(screen.getByRole('heading', { level: 1, name: 'AI Assistant' })).toBeVisible();
   expect(screen.getByText('Ask about the weather.')).toBeVisible();
 });

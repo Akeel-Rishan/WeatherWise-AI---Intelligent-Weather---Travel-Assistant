@@ -63,8 +63,10 @@ const userMarker = divIcon({
   iconAnchor: [10, 10],
 });
 
+type MapSession = { map: LeafletMap; active: boolean };
+
 function MapInteractions({
-  map,
+  session,
   animate,
   onCommands,
   onPin,
@@ -72,20 +74,24 @@ function MapInteractions({
   onPanLimits,
   target,
 }: Pick<WeatherMapProps, 'onCommands' | 'onPin' | 'onZoom' | 'onPanLimits' | 'target'> & {
-  map: LeafletMap;
+  session: MapSession;
   animate: boolean;
 }) {
+  const { map } = session;
   const camera = useRef<{ map: LeafletMap; key: string } | null>(null);
   useEffect(() => {
+    if (!session.active) return;
     const click = ({ latlng }: LeafletMouseEvent) => onPin?.(normalizePoint(latlng), map.getZoom());
     map.on('click', click);
     return () => {
       map.off('click', click);
     };
-  }, [map, onPin]);
+  }, [map, onPin, session]);
 
   useEffect(() => {
+    if (!session.active) return;
     const container = map.getContainer();
+    const initialCenter = normalizePoint(map.getCenter());
     const readLimits = () => {
       const bounds = map.getBounds();
       return mapPanLimits({
@@ -96,18 +102,25 @@ function MapInteractions({
       });
     };
     const update = () => {
+      if (!session.active) return;
       onZoom?.(map.getZoom());
       onPanLimits?.(readLimits());
     };
     map.on('moveend', update);
-    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+    const observer = new ResizeObserver(() => {
+      if (session.active) map.invalidateSize({ pan: false });
+    });
     observer.observe(container);
     onCommands?.({
-      zoomIn: () => map.zoomIn(1, { animate }),
-      zoomOut: () => map.zoomOut(1, { animate }),
-      center: () => normalizePoint(map.getCenter()),
+      zoomIn: () => {
+        if (session.active) map.zoomIn(1, { animate });
+      },
+      zoomOut: () => {
+        if (session.active) map.zoomOut(1, { animate });
+      },
+      center: () => (session.active ? normalizePoint(map.getCenter()) : initialCenter),
       pan: (direction) => {
-        if (readLimits().includes(direction)) return;
+        if (!session.active || readLimits().includes(direction)) return;
         const { x, y } = map.getSize();
         const [dx, dy] = panOffset(direction, x, y);
         map.panBy([dx, dy], { animate });
@@ -119,35 +132,37 @@ function MapInteractions({
       observer.disconnect();
       onCommands?.(null);
     };
-  }, [animate, map, onCommands, onPanLimits, onZoom]);
+  }, [animate, map, onCommands, onPanLimits, onZoom, session]);
 
   useEffect(() => {
-    if (!target) return;
+    if (!session.active || !target) return;
     const { point, revision, zoom } = target;
     const key = `${toPinParam(point)}:${zoom}:${revision}`;
     if (camera.current?.map === map && camera.current.key === key) return;
     camera.current = { map, key };
     map.setView(mapCenter(point), zoom, { animate: false });
-  }, [map, target]);
+  }, [map, session, target]);
 
   return null;
 }
 
 function MapMarker({
-  map,
+  session,
   point,
   icon,
   title,
   accuracyMeters,
 }: {
-  map: LeafletMap;
+  session: MapSession;
   point: MapPoint;
   icon: DivIcon;
   title: string;
   accuracyMeters?: number;
 }) {
+  const { map } = session;
   const { lat, lon } = point;
   useEffect(() => {
+    if (!session.active) return;
     const position = mapCenter({ lat, lon });
     const accuracy =
       accuracyMeters &&
@@ -162,28 +177,30 @@ function MapMarker({
       if (accuracy) accuracy.remove();
       pin.remove();
     };
-  }, [accuracyMeters, icon, lat, lon, map, title]);
+  }, [accuracyMeters, icon, lat, lon, map, session, title]);
   return null;
 }
 
 function PointPopup({
-  map,
+  session,
   animate,
   point,
   children,
   onClose,
 }: {
-  map: LeafletMap;
+  session: MapSession;
   animate: boolean;
   point: MapPoint;
   children: ReactNode;
   onClose: () => void;
 }) {
+  const { map } = session;
   const [content] = useState(() => document.createElement('div'));
   const container = map.getContainer();
   const { lat, lon } = point;
 
   useEffect(() => {
+    if (!session.active) return;
     const overlay = createPopup({
       offset: [0, -22],
       autoPan: animate,
@@ -198,18 +215,26 @@ function PointPopup({
       .setLatLng(mapCenter({ lat, lon }))
       .setContent(content)
       .openOn(map);
-    const observer = new ResizeObserver(() => overlay.update());
+    const observer = new ResizeObserver(() => {
+      if (session.active) overlay.update();
+    });
     observer.observe(content);
     return () => {
       observer.disconnect();
       overlay.remove();
     };
-  }, [animate, content, lat, lon, map]);
+  }, [animate, content, lat, lon, map, session]);
 
   useEffect(() => {
+    if (!session.active) return;
     const surface = container.closest('[data-weather-map-surface]') ?? container;
     function onEscape(event: Event) {
-      if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || event.defaultPrevented)
+      if (
+        !session.active ||
+        !(event instanceof KeyboardEvent) ||
+        event.key !== 'Escape' ||
+        event.defaultPrevented
+      )
         return;
       event.preventDefault();
       onClose();
@@ -217,7 +242,7 @@ function PointPopup({
     }
     surface.addEventListener('keydown', onEscape);
     return () => surface.removeEventListener('keydown', onEscape);
-  }, [container, onClose]);
+  }, [container, onClose, session]);
 
   return createPortal(
     <div className="relative pr-7">
@@ -257,7 +282,7 @@ export function OpenStreetMap({
   const instructionsId = useId();
   const animate = shouldAnimate(usePrefersReducedMotion());
   const online = useOnlineStatus();
-  const [map, setMap] = useState<LeafletMap | null>(null);
+  const [session, setSession] = useState<MapSession | null>(null);
   const [hasTiles, setHasTiles] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -294,8 +319,13 @@ export function OpenStreetMap({
         zoomAnimation: motion,
         fadeAnimation: motion,
       });
-      setMap(instance);
+      const nextSession = { map: instance, active: true };
+      setHasTiles(false);
+      setFailed(false);
+      setSession(nextSession);
       return () => {
+        // Effects from the previous render may still run after React replaces the ref.
+        nextSession.active = false;
         instance.remove();
       };
     },
@@ -303,7 +333,7 @@ export function OpenStreetMap({
   );
 
   useEffect(() => {
-    if (!map) return;
+    if (!session?.active) return;
     let tileError = false;
     const layer = tileLayer(MAP_TILE_URL, {
       noWrap: true,
@@ -317,14 +347,18 @@ export function OpenStreetMap({
         tileerror: () => {
           tileError = true;
         },
-        tileload: () => setHasTiles(true),
-        load: () => setFailed(tileError),
+        tileload: () => {
+          if (session.active) setHasTiles(true);
+        },
+        load: () => {
+          if (session.active) setFailed(tileError);
+        },
       })
-      .addTo(map);
+      .addTo(session.map);
     return () => {
       layer.remove();
     };
-  }, [attempt, map]);
+  }, [attempt, session]);
 
   useEffect(() => {
     if (!online || hasTiles || failed) return;
@@ -346,10 +380,10 @@ export function OpenStreetMap({
           ? 'Use the arrow keys to move the map.'
           : 'Use the arrow keys or pan buttons to move the map.'}
       </p>
-      {map && (
+      {session && (
         <>
           <MapInteractions
-            map={map}
+            session={session}
             animate={animate}
             target={previewTarget ?? target}
             onPin={onPin}
@@ -359,18 +393,18 @@ export function OpenStreetMap({
           />
           {selected && selectedPoint && (
             <MapMarker
-              map={map}
+              session={session}
               point={selectedPoint}
               icon={selectedMarker}
               title={selected.name}
             />
           )}
           {!preview && pin && (
-            <MapMarker map={map} point={pin} icon={droppedMarker} title="Dropped pin" />
+            <MapMarker session={session} point={pin} icon={droppedMarker} title="Dropped pin" />
           )}
           {!preview && user && (
             <MapMarker
-              map={map}
+              session={session}
               point={user.point}
               icon={userMarker}
               accuracyMeters={user.accuracyMeters}
@@ -380,7 +414,7 @@ export function OpenStreetMap({
           {!preview && popup && popupPoint && (
             <PointPopup
               key={`${popup.owner}:${popup.revision}`}
-              map={map}
+              session={session}
               animate={animate}
               point={popupPoint}
               onClose={() => onPopupClose?.(popup.owner)}

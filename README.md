@@ -84,8 +84,8 @@ The API resolves place names and calendar dates. Planning rules compute suitabil
 | Backend | [Helmet](https://helmetjs.github.io) | HTTP security headers |
 | AI | [Google Gemini API](https://ai.google.dev) | Text generation through a provider-independent interface |
 | Data and maps | [Open-Meteo](https://open-meteo.com) | Forecasts, archived weather, and place search |
-| Data and maps | [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview) | Interactive map and dashboard preview |
-| Data and maps | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Place data returned by Nominatim |
+| Data and maps | [Google Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview) | Optional interactive basemap and dashboard preview |
+| Data and maps | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Default map tiles via Leaflet and place data returned by Nominatim |
 | Data and maps | [Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | Fallback place search and reverse geocoding |
 | Quality | [Vitest](https://vitest.dev) | Frontend and backend automated tests |
 | Quality | [Testing Library](https://testing-library.com) | Interface and interaction tests |
@@ -94,7 +94,7 @@ The API resolves place names and calendar dates. Planning rules compute suitabil
 | Quality | [axe-core](https://www.deque.com/axe/) | Automated accessibility checks |
 <!-- generated:tech-stack:end -->
 
-Forecast and archive data come from Open-Meteo. OpenStreetMap contributors provide place data retrieved through Nominatim. The interactive map uses Google Maps JavaScript API. [Data and library notices](docs/third-party-notices.md)
+Forecast and archive data come from Open-Meteo. OpenStreetMap contributors provide the default map tiles and the place data retrieved through Nominatim. Google Maps is available with configuration. [Data and library notices](docs/third-party-notices.md)
 
 ## Quick start
 

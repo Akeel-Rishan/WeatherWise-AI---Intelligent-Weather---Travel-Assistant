@@ -5,24 +5,12 @@ import { useEffect, useRef } from 'react';
 
 import { useMapResize } from '@/hooks/use-map-resize';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
-import { mapCenter } from '@/lib/map/camera';
+import { mapCenter, mapPanLimits, panOffset } from '@/lib/map/camera';
 import { shouldAnimate } from '@/lib/motion';
-import { DEFAULT_MAP_VIEW, MAP_RESTRICTION, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
+import { DEFAULT_MAP_VIEW, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
 import { normalizePoint, toPinParam } from '@/lib/map/geo';
 
-import type { MapTarget, PanDirection, WeatherMapProps } from './map-types';
-
-const panVectors = {
-  north: [0, -1],
-  south: [0, 1],
-  west: [-1, 0],
-  east: [1, 0],
-} as const;
-
-export function panOffset(direction: PanDirection, width: number, height: number) {
-  const [x, y] = panVectors[direction];
-  return [x * Math.round(width * 0.35), y * Math.round(height * 0.35)] as const;
-}
+import type { MapTarget, WeatherMapProps } from './map-types';
 
 export function MapViewController({
   target,
@@ -49,14 +37,7 @@ export function MapViewController({
     const listener = map.addListener('zoom_changed', updateZoom);
     const readLimits = () => {
       const bounds = map.getBounds?.()?.toJSON();
-      if (!bounds) return [];
-      const edges = MAP_RESTRICTION.latLngBounds;
-      const limits: PanDirection[] = [];
-      if (bounds.north >= edges.north - 0.001) limits.push('north');
-      if (bounds.south <= edges.south + 0.001) limits.push('south');
-      if (bounds.west <= edges.west + 0.001) limits.push('west');
-      if (bounds.east >= edges.east - 0.001) limits.push('east');
-      return limits;
+      return bounds ? mapPanLimits(bounds) : [];
     };
     const idle = map.addListener('idle', () => onPanLimits?.(readLimits()));
     onCommands?.({

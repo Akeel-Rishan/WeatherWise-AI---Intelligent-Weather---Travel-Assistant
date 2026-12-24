@@ -58,7 +58,7 @@ The production rehearsal build sets NEXT_PUBLIC_WARMUP_MAX_MS=8000 and uses an e
 | Existing provider URL configuration           | Forecast, archive, Open-Meteo geocoding and Nominatim already accept environment URLs. The test launcher supplies loopback origins for those providers.                                                                                                                                      |
 | App shell hydration marker                    | `data-hydrated` reflects the existing persisted location store’s readiness. Browser helpers wait for it before interaction.                                                                                                                                                                  |
 
-The shipped map uses Google Maps JavaScript. The sandbox can serve neutral PNG tiles for fixture tests. Google’s loader and map rendering are outside the isolated run, so the map journey covers its missing-key UI and accessible alternatives.
+The sandbox serves neutral PNG tiles to the OpenStreetMap renderer. The map journey checks a tile response, a center pin, point weather, Escape, and focus return with no Google key. Google’s loader and map rendering are outside the isolated run.
 
 ## Fixtures and debugging
 

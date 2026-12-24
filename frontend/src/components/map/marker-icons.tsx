@@ -1,8 +1,11 @@
+export const markerPinPath =
+  'M16 1C8.3 1 2 7.3 2 15c0 10 14 23 14 23s14-13 14-23C30 7.3 23.7 1 16 1Z';
+
 export function MarkerPin({ variant }: { variant: 'selected' | 'pin' }) {
   return (
     <span className={`wx-marker wx-marker-${variant}`} aria-hidden="true">
       <svg viewBox="0 0 32 40" width="32" height="40">
-        <path d="M16 1C8.3 1 2 7.3 2 15c0 10 14 23 14 23s14-13 14-23C30 7.3 23.7 1 16 1Z" />
+        <path d={markerPinPath} />
         <circle cx="16" cy="15" r="4" />
       </svg>
     </span>

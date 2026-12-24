@@ -7,7 +7,11 @@ Purpose — Weather map reference and evidence.
 Last verified against: `a4c16e7` on 2026-12-23.
 <!-- generated:verified:end -->
 
-## Google Maps setup
+## OpenStreetMap setup
+
+Open `/map` to use OpenStreetMap without a key. The dashboard preview uses the same provider. Standard tiles come from OpenStreetMap's public tile service with visible attribution. `NEXT_PUBLIC_MAP_TILE_URL` can point to another compatible raster tile endpoint. Use a provider suited to your traffic if the public service's light-use limits are unsuitable. [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
+
+## Optional Google Maps setup
 
 1. Create or select a Google Cloud project, link billing, and enable **Maps JavaScript API**. [Google setup guide](https://developers.google.com/maps/documentation/javascript/get-api-key)
 2. Create a browser API key. Under application restrictions, choose **Websites** and allow `http://localhost:3000/*` and your production domain. Under API restrictions, allow **Maps JavaScript API**. Use separate keys for local and production where practical. [Key restrictions](https://developers.google.com/maps/api-security-best-practices)
@@ -25,7 +29,7 @@ The dashboard starts loading the preview within 200 px of the viewport when a lo
 
 ## Using the map
 
-Open `/map?pin=latitude,longitude` to share a temporary pin. Clicked coordinates use four decimal places and longitude in `[-180, 180)`. A click at the antimeridian uses `-180`. The map uses Google’s strict bounds with latitude from −85° to 85°. The weather API and dashboard share an overview cache by two-decimal coordinate cell and unit. Reverse lookup uses the WeatherWise backend and runs independently of weather fetching. An unnamed or unavailable lookup leaves a usable **Dropped pin**.
+Open `/map?pin=latitude,longitude` to share a temporary pin. Clicked coordinates use four decimal places and longitude in `[-180, 180)`. A click at the antimeridian uses `-180`. The map uses latitude bounds from −85° to 85°. The weather API and dashboard share an overview cache by two-decimal coordinate cell and unit. Reverse lookup uses the WeatherWise backend and runs independently of weather fetching. An unnamed or unavailable lookup leaves a usable **Dropped pin**.
 
 Focus the map to pan with the arrow keys and zoom with `+`/`−`. **Drop pin at map center** is a keyboard alternative to clicking. Escape closes an open popup while focus is in the map. **Clear pin** is also available in the details panel. On touch screens, drag inside the map to pan and start page scrolling on the details panel or the surrounding margins. The dashboard preview allows dragging and pinch zoom, with wheel scrolling reserved for the page.
 
@@ -35,6 +39,6 @@ The Google logo and attribution links stay in their native positions. Map panes 
 
 ## Troubleshooting
 
-- **API key or Map ID not configured.** Verify the variable names and restart or rebuild the frontend. Search and details for the selected location or a shared pin remain available.
+- **OpenStreetMap loads when you expected Google.** Verify the Google environment variables and restart or rebuild the frontend.
 - **Check the key and billing.** Verify billing, the Maps JavaScript API restriction, and the exact origin you use locally or in production. Reload the page after changing Google Cloud credentials or restrictions. The SDK is shared for the life of a document.
 - **Check your connection.** Allow the Maps script and tiles to load. **Retry map** remounts the provider. A map that was already loaded can keep accepting pins offline and request weather when the connection returns.

@@ -25,15 +25,24 @@ test('[US-03][F03] selects and clears tomorrow’s forecast @journey', async ({ 
   await expect(tomorrow).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('[US-13][F10] keeps map instructions and controls usable when Google Maps is unavailable @journey', async ({
+test('[US-13][F10] loads OpenStreetMap tiles and opens point weather without a Google key @journey', async ({
   app,
   page,
 }) => {
+  await seedStorage(page, popularLocations[0]);
+  const tile = page.waitForResponse(
+    (response) => new URL(response.url()).pathname.startsWith('/tiles/') && response.ok(),
+  );
   await app.goto('/map');
+  await tile;
   await expect(page.getByRole('heading', { name: 'Weather Map', exact: true })).toBeVisible();
-  await expect(
-    page.getByText('Map unavailable: API key not configured', { exact: true }),
-  ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Drop pin at map center' })).toBeDisabled();
-  await expect(page.getByRole('combobox', { name: 'Location search' })).toBeEditable();
+  await expect(page.getByRole('link', { name: /OpenStreetMap contributors/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Drop pin at map center' }).click();
+  await expect(page).toHaveURL(/\?pin=/);
+  const close = page.getByRole('button', { name: 'Close popup' });
+  await expect(close).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Set as my location' }).first()).toBeEnabled();
+  await close.press('Escape');
+  await expect(close).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Interactive weather map' })).toBeFocused();
 });

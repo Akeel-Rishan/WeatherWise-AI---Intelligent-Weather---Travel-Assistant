@@ -36,6 +36,7 @@ vi.mock('@/lib/map/constants', async (original) => ({
   GOOGLE_MAPS: mocks.config,
 }));
 vi.mock('next-themes', () => ({ useTheme: () => ({ resolvedTheme: mocks.theme }) }));
+vi.mock('./open-street-map', () => ({ OpenStreetMap: () => <p>OpenStreetMap fallback</p> }));
 vi.mock('@/hooks/use-prefers-reduced-motion', () => ({
   usePrefersReducedMotion: () => mocks.reduced,
 }));
@@ -131,15 +132,14 @@ afterEach(() => {
 });
 
 describe('the Google map renderer', () => {
-  it('keeps the SDK unmounted when the browser key or map ID is missing', () => {
+  it('opens OpenStreetMap when the browser key or map ID is missing', async () => {
     mocks.config.apiKey = '';
     const view = render(withRegion(<WeatherMapInner {...props} />));
-    expect(screen.getByRole('status')).toHaveTextContent('Map unavailable: API key not configured');
-    expect(screen.getByText('Use the search or the panel.')).toBeVisible();
+    expect(await screen.findByText('OpenStreetMap fallback')).toBeVisible();
     mocks.config.apiKey = 'mock-browser-key';
     mocks.config.mapId = '';
     view.rerender(withRegion(<WeatherMapInner {...props} />));
-    expect(screen.getByRole('status')).toHaveTextContent('Map unavailable: Map ID not configured');
+    expect(screen.getByText('OpenStreetMap fallback')).toBeVisible();
     expect(mocks.providerMounted).not.toHaveBeenCalled();
   });
 

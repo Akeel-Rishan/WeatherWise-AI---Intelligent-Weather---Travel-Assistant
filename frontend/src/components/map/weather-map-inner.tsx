@@ -1,6 +1,7 @@
 'use client';
 
 import { APIProvider, Map, useAdvancedMarkerRef, type MapEvent } from '@vis.gl/react-google-maps';
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 
@@ -8,7 +9,13 @@ import '@/styles/google-map-theme.css';
 
 import { useOnlineStatus } from '@/hooks/use-online-status';
 import { mapCamera, mapCenter } from '@/lib/map/camera';
-import { GOOGLE_MAPS, MAP_RESTRICTION, MAX_ZOOM, MIN_ZOOM } from '@/lib/map/constants';
+import {
+  GOOGLE_MAPS,
+  MAP_LOAD_TIMEOUT_MS,
+  MAP_RESTRICTION,
+  MAX_ZOOM,
+  MIN_ZOOM,
+} from '@/lib/map/constants';
 import { normalizePoint } from '@/lib/map/geo';
 
 import { MapClickHandler } from './map-click-handler';
@@ -23,17 +30,23 @@ import { UserMarker } from './user-marker';
 import { useMapsAuthFailure } from './use-maps-auth-failure';
 
 const libraries = ['marker'];
-const MAP_LOAD_TIMEOUT_MS = 15_000;
+const OpenStreetMap = dynamic(
+  () => import('./open-street-map').then((module) => module.OpenStreetMap),
+  {
+    ssr: false,
+    loading: () => <MapSkeleton />,
+  },
+);
 type LoadFailure = Extract<MapFailure, 'network' | 'auth'>;
 
 export function WeatherMapInner(props: WeatherMapProps) {
   const { apiKey, mapId } = GOOGLE_MAPS;
   return (
     <div className="relative isolate z-0 h-full min-w-0 overflow-hidden rounded-2xl border bg-muted">
-      {!apiKey || !mapId ? (
-        <MapStatusNotice failure={apiKey ? 'missing-id' : 'missing-key'} />
-      ) : (
+      {apiKey && mapId ? (
         <GoogleWeatherMap {...props} apiKey={apiKey} mapId={mapId} />
+      ) : (
+        <OpenStreetMap {...props} />
       )}
     </div>
   );

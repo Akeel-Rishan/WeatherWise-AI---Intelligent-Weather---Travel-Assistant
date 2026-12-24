@@ -7,7 +7,7 @@ Purpose — Recording checklist reference and evidence.
 Last verified against: `a4c16e7` on 2026-12-23.
 <!-- generated:verified:end -->
 
-1. Use the production URL. Run `npm run demo:check` about two minutes before recording. Confirm weather, history, a map key if needed, and an available assistant result.
+1. Use the production URL. Run `npm run demo:check` about two minutes before recording. Confirm weather, history, map tiles, and an available assistant result.
 2. Open a clean browser at 1920 × 1080 or 1280 × 720 and 100% zoom. Hide bookmarks and extensions. Silence notifications and close private tabs. Use light theme, Colombo and °C.
 3. Set OBS, Loom, QuickTime or Windows Game Bar to 30 fps at 1080p when available. Disable system audio. Test the microphone and move the cursor deliberately.
 4. Read [the script](script.md) twice. Record narration separately if that makes it easier to trim waits. Keep a pause after navigating and use the per-shot fallback if a provider is slow.
@@ -27,4 +27,4 @@ Last verified against: `a4c16e7` on 2026-12-23.
 | About | 10 | |
 | Close | 8 | |
 
-If production is unavailable, use the [deterministic browser stack](../testing/e2e.md) and label the footage **Demo environment — synthetic weather data**. Use the map’s missing-key state when Google render access is unavailable. Keep recordings out of Git.
+If production is unavailable, use the [deterministic browser stack](../testing/e2e.md) and label the footage **Demo environment — synthetic weather data**. OpenStreetMap supports the map shot without a Google Maps key. Keep recordings out of Git.

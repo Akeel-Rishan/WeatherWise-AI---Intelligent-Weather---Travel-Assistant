@@ -40,7 +40,7 @@ if (!preflight) {
   }
   const phrase =
     target === 'local'
-      ? 'Current captures use deterministic synthetic weather data. The map shows the local missing-key state.'
+      ? 'Current captures use deterministic synthetic weather data and fixture map tiles.'
       : 'Current captures use the hosted application and its providers.';
   const document = read('docs/media/README.md');
   write('docs/media/README.md', document.replace(/^Current captures.*$/mu, phrase));

@@ -273,14 +273,14 @@ export const TECH_STACK = [
       },
       {
         name: 'Google Maps JavaScript API',
-        purpose: 'Interactive map and dashboard preview',
+        purpose: 'Optional interactive basemap and dashboard preview',
         url: 'https://developers.google.com/maps/documentation/javascript/overview',
         pkg: '@vis.gl/react-google-maps',
         scope: 'frontend',
       },
       {
         name: 'OpenStreetMap',
-        purpose: 'Place data returned by Nominatim',
+        purpose: 'Default map tiles via Leaflet and place data returned by Nominatim',
         url: 'https://www.openstreetmap.org/copyright',
       },
       {
@@ -355,7 +355,7 @@ export const DATA_SOURCES = [
   },
   {
     name: 'OpenStreetMap contributors',
-    usedFor: 'Place data used by Nominatim.',
+    usedFor: 'Default basemap tiles and place data used by Nominatim.',
     attribution: '© OpenStreetMap contributors',
     licenseLabel: 'ODbL',
     licenseUrl: 'https://www.openstreetmap.org/copyright',
@@ -370,7 +370,7 @@ export const DATA_SOURCES = [
   },
   {
     name: 'Google Maps',
-    usedFor: 'The interactive basemap and dashboard preview.',
+    usedFor: 'The interactive basemap and dashboard preview when Google Maps is configured.',
     attribution: 'Google Maps JavaScript API',
     url: 'https://developers.google.com/maps/documentation/javascript/overview',
   },

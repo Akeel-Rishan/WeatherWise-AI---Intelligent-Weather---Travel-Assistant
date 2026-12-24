@@ -456,6 +456,7 @@ The application source is [MIT licensed](../LICENSE). The following inventory co
 | frontend | `node_modules/get-nonce` | 1.0.1 | MIT | regular | Allowed |
 | frontend | `node_modules/immer` | 11.2.15 | MIT | regular | Allowed |
 | frontend | `node_modules/internmap` | 2.0.3 | ISC | regular | Allowed |
+| frontend | `node_modules/leaflet` | 1.9.4 | BSD-2-Clause | regular | Allowed |
 | frontend | `node_modules/lucide-react` | 0.562.0 | ISC | regular | Allowed |
 | frontend | `node_modules/nanoid` | 3.3.20 | MIT | regular | Allowed |
 | frontend | `node_modules/next` | 16.5.3 | MIT | regular | Allowed |

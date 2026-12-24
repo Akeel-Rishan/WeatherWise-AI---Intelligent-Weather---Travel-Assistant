@@ -11,6 +11,9 @@ export const MAP_RESTRICTION = {
   strictBounds: true,
 };
 export const CLICK_THROTTLE_MS = 400;
+export const MAP_LOAD_TIMEOUT_MS = 15_000;
+export const MAP_TILE_URL =
+  process.env.NEXT_PUBLIC_MAP_TILE_URL?.trim() || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 export const GOOGLE_MAPS = {
   apiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim(),
   mapId:

@@ -7,7 +7,7 @@ Purpose — Map reference and evidence.
 Last verified against: `a4c16e7` on 2026-12-23.
 <!-- generated:verified:end -->
 
-Use Google Maps JavaScript when a restricted key is present. Drop a pin for point weather or use the keyboard-friendly controls. The no-key state links back to usable app paths.
+OpenStreetMap powers the map and dashboard preview without an API key. When a restricted Google Maps key and map ID are configured, WeatherWise uses Google Maps. Either provider supports pin weather and the app's keyboard-friendly map controls.
 
 [Feature details](../weather-map.md)
 

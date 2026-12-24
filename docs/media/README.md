@@ -1,10 +1,10 @@
 # Media capture
 
-Run `npm run media:capture -- --target local` against the deterministic test stack. Local screenshots use synthetic demo data. Hosted capture is opt-in using the configured live URLs. The local no-key map shows its availability state.
+Run `npm run media:capture -- --target local` against the deterministic test stack. Local screenshots use synthetic demo data and fixture tiles for the OpenStreetMap renderer. Hosted capture is opt-in using the configured live URLs.
 
 Current captures use deterministic synthetic weather data. The map shows the local missing-key state.
 
-For authenticated hosting previews or live captures, first check the public origin and stage the tagged recorder data. The live assistant capture sends one weather question. The live map uses its configured Google key and opens the point panel when the center-pin control is available.
+For authenticated hosting previews or live captures, first check the public origin and stage the tagged recorder data. The live assistant capture sends one weather question. The map uses the configured provider and opens the point panel when the center-pin control is available.
 
 | Image | Caption |
 | --- | --- |

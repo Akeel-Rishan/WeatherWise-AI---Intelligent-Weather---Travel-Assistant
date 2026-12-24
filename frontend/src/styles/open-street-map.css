@@ -1,0 +1,35 @@
+.wx-osm {
+  isolation: isolate;
+  background: var(--muted);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.wx-osm:focus-visible {
+  outline-offset: -4px;
+}
+
+.dark .wx-osm .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.8);
+}
+
+.wx-osm .leaflet-popup-content-wrapper,
+.wx-osm .leaflet-popup-tip {
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.wx-osm .leaflet-popup-content {
+  margin: 12px;
+  max-width: min(280px, calc(100vw - 96px));
+  overscroll-behavior: contain;
+}
+
+.wx-osm .leaflet-popup-content p {
+  margin: 0;
+}
+
+.wx-osm .leaflet-popup-content a {
+  color: var(--brand-text);
+}
